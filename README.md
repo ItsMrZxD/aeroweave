@@ -1,18 +1,22 @@
-# AEROWEAVE
+<p align="center">
+  <img src="docs/assets/aeroweave-logo.png" alt="AEROWEAVE" width="560">
+</p>
 
-**A virtual laboratory for testing autonomous drone and swarm algorithms.**
+<p align="center"><b>A virtual laboratory for testing autonomous drone and swarm algorithms.</b></p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
+  <img src="https://img.shields.io/badge/python-3.10%2B-blue.svg" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/dependencies-none-brightgreen.svg" alt="No dependencies">
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey.svg" alt="Windows | Linux">
+  <a href="../../actions/workflows/ci.yml"><img src="https://github.com/ItsMrZxD/aeroweave-public/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+</p>
 
 You write a drone controller in Python. A fast C++ engine flies one drone or a whole
 swarm through a 2D or 3D world with noisy sensors, radio, wind, obstacles and faults.
 AEROWEAVE records every run, measures it, compares controllers over many seeds, explains
 why a flight failed, searches for the situations that break it, and turns a whole test
 campaign into reproducible, hash-chained evidence. No hardware required.
-
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
-![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)
-![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen.svg)
-![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey.svg)
-[![CI](https://github.com/ItsMrZxD/aeroweave-public/actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 
 ---
 
