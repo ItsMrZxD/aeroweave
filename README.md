@@ -7,16 +7,27 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-blue.svg" alt="Python 3.10+">
-  <img src="https://img.shields.io/badge/dependencies-none-brightgreen.svg" alt="No dependencies">
+  <img src="https://img.shields.io/badge/deps-no%20third--party-brightgreen.svg" alt="No third-party dependencies">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey.svg" alt="Windows | Linux">
-  <a href="../../actions/workflows/ci.yml"><img src="https://github.com/ItsMrZxD/aeroweave-public/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/ItsMrZxD/aeroweave-public/actions/workflows/ci.yml"><img src="https://github.com/ItsMrZxD/aeroweave-public/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 </p>
 
 You write a drone controller in Python. A fast C++ engine flies one drone or a whole
-swarm through a 2D or 3D world with noisy sensors, radio, wind, obstacles and faults.
-AEROWEAVE records every run, measures it, compares controllers over many seeds, explains
-why a flight failed, searches for the situations that break it, and turns a whole test
-campaign into reproducible, hash-chained evidence. No hardware required.
+swarm through a 2D or full 3D world with noisy sensors, radio, wind, obstacles and faults —
+the *same seed reproducing the same run byte for byte*. No hardware required.
+
+Around that engine are three toolkits:
+
+- **A simulation lab** — record, measure and replay runs, compare controllers over many
+  seeds with real statistics, explain why a flight failed, and search for the situations
+  that break it.
+- **A counter-drone defense lab** — place a protected zone, send scripted or
+  bring-your-own intruders at it, and let detection → tracking → interception defenders
+  stop them, scored by how much leaked through.
+- **An autonomy assurance layer** — state requirements in temporal logic, inject fault
+  schedules, shrink failures to minimal counter-examples, gate version-to-version
+  regressions with paired statistics, and turn a whole campaign into reproducible,
+  hash-chained evidence.
 
 ---
 
@@ -39,10 +50,13 @@ campaign into reproducible, hash-chained evidence. No hardware required.
 
 ## What it is (and is not)
 
-**It is** multi-agent algorithm stress testing: many drones in a flat world (or, with the
-3D model, one with height) under noisy sensors, radio, wind, obstacles and faults — built
-so that the *same seed gives a byte-identical run* every time, which is what makes
-measuring, comparing and replaying trustworthy.
+**It is** multi-agent algorithm stress testing: one drone or a whole swarm, in a flat 2D
+world or a full 3D one (height, altitude, obstacles with height), under noisy sensors,
+radio, wind, obstacles and faults — built so that a run is *byte-for-byte reproducible*,
+which is what makes measuring, comparing and replaying trustworthy. That reproducibility
+holds for a given commit, engine binary and platform: runs match across Windows machines
+and compilers, while Linux is internally consistent but differs from Windows — the exact
+boundary is in the [Phase-0 findings](docs/p5-findings.md).
 
 **It is not** flight-dynamics validation. The 3D model is a point mass with a thrust
 vector, not a rotor model, and there is no sim-to-real evidence yet — results describe the
@@ -54,28 +68,35 @@ see [what was found and where it stops](docs/p5-findings.md).
 
 ## Why AEROWEAVE
 
-A normal drone simulator flies a drone. AEROWEAVE is built to *test the decision code*:
+Most drone simulators focus on flight dynamics — how the airframe behaves. AEROWEAVE
+focuses on the *decision code*: reproducible controller testing, statistical evaluation and
+systematic failure analysis.
 
 - **Reproducible.** Same scenario + controller + seed → the exact same run, with pinned
-  hashes guarding it across versions. A result is something you can replay and diff.
+  hashes guarding it across versions (within one platform — see the boundary above). A
+  result is something you can replay and diff.
 - **Measured, not eyeballed.** Runs scenarios × controllers × seeds and reports metrics
   with 95% confidence intervals and paired A/B comparisons — "is A better than B, and is
   that real or noise?"
 - **Failure-centric.** Replays a failure with each cause switched off to measure how much
   it mattered (counterfactuals), explains what happened before a crash, and *searches* for
   scenarios that break your controller.
-- **Zero dependencies.** Plain C++17, the Python standard library, and a single-file HTML
-  viewer. Nothing to install but a compiler and Python.
+- **No third-party dependencies.** Plain C++17, the Python *standard library* only, and a
+  single-file HTML viewer — no pip packages at runtime. All you install to build it is a
+  compiler and Python.
 - **Scales.** 10 to 1000 drones — see [speed notes](docs/scale.md).
 
 ## Install
 
 You need:
 
-- **Windows** or **Linux** (Windows matches the pinned run hashes)
+- **Windows** or **Linux** (the pinned run hashes are the Windows ones — see the
+  [reproducibility boundary](docs/p5-findings.md))
 - **g++** on `PATH` (tested with g++ 16.2, WinLibs 64-bit; `-std=c++17`)
 - **Python 3.10+** — no extra packages
-- **PowerShell 7** (`pwsh`), used as the build runner on both platforms
+- **PowerShell 7** (`pwsh`) — the build runner. It is free and cross-platform
+  ([install](https://learn.microsoft.com/powershell/scripting/install/installing-powershell));
+  on Linux it only drives the build, it is not needed to run the simulator afterwards.
 
 Build the engine from the repository root:
 
@@ -190,15 +211,87 @@ python run_search.py searches/<name>.json --save      # output in runs/searches/
 ```
 
 **Fly in 3D.** Put `"model": 3` in a scenario: altitude, a thrust-and-tilt multicopter,
-obstacles with height, a barometer and up/down range finders. The viewer gains a **Top / 3D**
-switch. Ready scenes are in `scenarios/3d/` — try `python examples/crossing_3d.py` and
+obstacles with height, a barometer and up/down range finders — swarms included. The viewer
+gains a **Top / 3D** switch. Ready scenes are in `scenarios/3d/` — try
+`python examples/crossing_3d.py` (20 drones crossing in 3D) and
 `python examples/climb_over.py`.
 
-**Turn a campaign into evidence.** The assurance layer states requirements in temporal
-logic (STL/MTL) with robustness margins, runs declarative fault schedules, shrinks failures
-to minimal counter-examples, gates version-to-version regressions with paired statistics,
-and emits a hash-chained report that states exactly what each number is valid for — and what
-it does not cover. See the [assurance layer](docs/guide.md#13-assurance-layer).
+**Build or import a 3D world.** Draw one in the browser world builder (open
+`editor/index.html`), or convert a model you already have — STL, OBJ, glTF/GLB, a PNG floor
+plan, or DXF — into a voxel world the engine can fly through:
+
+```powershell
+python tools/import_world.py building.obj -o worlds/building.json --cell 0.5
+```
+
+Sample worlds live in `worlds/`; `python examples/import_proof.py` flies two imported ones.
+
+**Train your own AI pilot.** A Gymnasium-style environment (`aeroweave.env`) wraps any
+scenario, and a dependency-free trainer learns a controller by cross-entropy search:
+
+```powershell
+python examples/train_pilot.py --out worlds/pilot.json   # train
+python examples/fly_pilot.py  worlds/pilot.json           # fly the trained policy
+```
+
+**Run a counter-drone defense lab.** Protect a zone against intruders: place defenders and
+let the built-in brain detect (radar / camera / acoustic posts), track (Kalman), decide and
+intercept — in **capture** mode (tag the intruder, keep flying) or **kamikaze** mode (both
+go down, one-for-one). Intruders can be the scripted ones that ship, or your own controller
+(see below). Metrics score leakage, time-to-tag and tracking quality, and a blind-spot
+search hunts for the gap that lets an intruder through.
+
+```powershell
+python examples/defend.py            # defenders vs. a scripted intruder
+python examples/defense_bench.py     # the frozen defense benchmark, with 95% CIs
+```
+
+**Bring your own everything.** A controller is just a Python class — drop in your own for a
+drone, the whole fleet, or an intruder. A trained policy file loads the same way
+(`tools/load_policy.py`). To run your own attacker against the defense lab, add an
+`"attackers"` block to the scenario; code-backed attackers import Python, so they only run
+when you explicitly pass `attackers="allow"`.
+
+**Turn a campaign into evidence.** The assurance layer is the part that makes a test result
+something you can hand to someone else and have them re-check:
+
+- **Requirements as logic.** Write what *must* hold — "never breach the zone", "reach the
+  goal within 40 s" — as Signal/Metric Temporal Logic. Each run gets a **robustness
+  margin**: not just pass/fail, but *how close* it came to failing.
+- **Fault schedules.** Declare exactly when wind gusts, GPS drops out or the radio jams,
+  so a failure is reproducible on demand.
+- **Minimal counter-examples.** When a run fails, a schema-aware shrinker (ddmin) strips it
+  to the smallest scenario that still fails — the core of the bug, nothing extra.
+- **Regression gates.** Compare two versions over paired common-random-number seeds with an
+  exact McNemar test and a non-inferiority margin: "did this change make it *reliably* worse,
+  or is that just noise?"
+- **Hash-chained evidence.** The whole campaign — inputs, claims, verdicts — is written to a
+  tamper-evident bundle with a byte-identical Markdown/HTML report. Every claim states its
+  validity domain and its defeaters; a one-millimetre edit breaks the chain. An offline
+  stdlib checker re-verifies it with no network and no AEROWEAVE install.
+
+It makes **no certification claims** — it produces reproducible evidence with explicit
+limits. Build and verify a bundle end to end:
+
+```powershell
+python examples/assurance_proof.py
+```
+
+```text
+1 campaign
+    gate: <verdict> (<n> flights)
+    head 7f3c…a19e                 # the pinned hash this bundle must reproduce
+    runs/assurance/bundle
+    claim counterexample: the smallest scenario where only the weaker version fails
+2 report      report.md / report.html are byte-identical on a rebuild
+3 again       the campaign re-runs to the same head hash
+4 tamper      a one-frame edit breaks the chain      (detected)
+5 offline     re-verified with the stdlib checker — no network, no install
+
+PROOF HOLDS
+```
+
+More in the [assurance layer guide](docs/guide.md#13-assurance-layer).
 
 ## Example gallery
 
@@ -213,6 +306,11 @@ Every file under `examples/` is a runnable controller. A few to start with:
 | `area_coverage.py` / `consensus.py` | Cooperative coverage and agreement. |
 | `stress_test.py` | ORCA under every fault (wind, GPS drift, jamming, dropouts). |
 | `crossing_3d.py` / `climb_over.py` | 3D flight (model 3). |
+| `import_proof.py` | Fly through two worlds imported from 3D model files. |
+| `train_pilot.py` / `fly_pilot.py` | Train a controller, then fly the trained policy. |
+| `defend.py` / `defense_bench.py` | Counter-drone defense, and its frozen benchmark. |
+| `defense_blindspot.py` | Search for the gap an intruder slips through, and close it. |
+| `byo_attacker.py` | Run the defense against your own intruder controller. |
 | `assurance_proof.py` | Build an evidence bundle and verify it end to end. |
 
 The guide has [the full list and what each one avoids](docs/guide.md#9-example-controllers).
