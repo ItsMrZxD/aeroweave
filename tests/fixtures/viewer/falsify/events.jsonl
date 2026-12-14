@@ -1,0 +1,4 @@
+{"t":6.0,"type":"fault","drone":1,"other":-1,"value":1.0,"fault":"gps_dropout"}
+{"t":7.92,"type":"goal_reached","drone":1,"other":-1,"value":0.0}
+{"t":10.8,"type":"fault_end","drone":1,"other":-1,"value":1.0,"fault":"gps_dropout"}
+{"t":11.0,"type":"end","drone":-1,"other":-1,"value":1.0}

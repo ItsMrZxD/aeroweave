@@ -1,0 +1,6 @@
+{"t":0.6,"type":"fault","drone":3,"other":-1,"value":9.0,"fault":"drone_failure"}
+{"t":1.8,"type":"collision","drone":3,"other":-1,"value":3.0,"what":"ground"}
+{"t":1.8,"type":"drone_lost","drone":3,"other":-1,"value":1.0,"reason":"crash"}
+{"t":2.0,"type":"goal_reached","drone":2,"other":-1,"value":0.0}
+{"t":2.4,"type":"goal_reached","drone":1,"other":-1,"value":0.0}
+{"t":3.0,"type":"end","drone":-1,"other":-1,"value":1.0}

@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "specs": [
+    {"id": "no-fly", "requirement": "REQ-NFZ-1",
+     "description": "No drone enters the no-fly zone.",
+     "stl": {"op": "always",
+             "arg": {"op": ">=", "signal": {"name": "zone_clearance", "zones": "no-fly"},
+                     "value": 0.0}}},
+    {"id": "on-time", "requirement": "REQ-MIS-1",
+     "description": "All eight waypoints are reached within 14 s. Deliberately tight: about the 70th percentile of the baseline Courier's finishing time over the profile, so the baseline misses it in roughly a third of cases across the whole profile (more than half under dropout, somewhat over a third under gusts).",
+     "stl": {"op": "eventually", "interval": [0, 14.0],
+             "arg": {"op": ">=", "signal": "waypoints_reached", "value": 8}}}
+  ]
+}

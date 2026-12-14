@@ -1,0 +1,78 @@
+{
+ "format": 1,
+ "name": "floorplan",
+ "model": 3,
+ "tags": {
+  "mission": "path",
+  "world": "imported"
+ },
+ "world": {
+  "file": "worlds/floorplan.json",
+  "ceiling": 12.0
+ },
+ "control_hz": 50,
+ "time_limit": 52.0,
+ "drone_types": {
+  "quad": {
+   "commands": "velocity",
+   "radius": 0.3,
+   "max_speed": 5,
+   "max_accel": 4,
+   "response_time": 0.2,
+   "drag": 0.1,
+   "sensors": {
+    "position_noise": 0.1,
+    "velocity_noise": 0.05,
+    "heading_noise": 0.02
+   },
+   "baro_noise": 0.05
+  }
+ },
+ "drones": [
+  {
+   "id": 0,
+   "type": "quad",
+   "x": 1.25,
+   "y": 15.25,
+   "z": 1.5,
+   "heading": 0
+  }
+ ],
+ "mission": {
+  "waypoints": [
+   {
+    "drone": 0,
+    "x": 21.25,
+    "y": 18.25,
+    "z": 1.5,
+    "radius": 1.0
+   },
+   {
+    "drone": 0,
+    "x": 37.25,
+    "y": 13.25,
+    "z": 1.5,
+    "radius": 1.0
+   },
+   {
+    "drone": 0,
+    "x": 37.75,
+    "y": 6.25,
+    "z": 1.5,
+    "radius": 1.0
+   }
+  ]
+ },
+ "end": {
+  "on_mission_done": true
+ },
+ "pass": {
+  "all_waypoints": true,
+  "max_collisions": 0
+ },
+ "_import": {
+  "note": "spawns and route planned by tools/import_world.py",
+  "altitude": 1.5,
+  "clearance": 0.9
+ }
+}

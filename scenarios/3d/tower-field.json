@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "name": "tower-field",
+  "model": 3,
+  "tags": {"mission": "path", "planning": "online", "world": "static"},
+  "world": {"width": 80, "height": 50, "ceiling": 30},
+  "control_hz": 50,
+  "time_limit": 40,
+  "obstacles": [
+    {"type": "rect", "x": 18, "y": 16, "w": 3, "h": 3, "z1": 25},
+    {"type": "rect", "x": 18, "y": 33, "w": 3, "h": 3, "z1": 25},
+    {"type": "rect", "x": 58, "y": 16, "w": 3, "h": 3, "z1": 25},
+    {"type": "rect", "x": 58, "y": 33, "w": 3, "h": 3, "z1": 25},
+    {"type": "rect", "x": 38, "y": 40, "w": 3, "h": 3, "z1": 25},
+    {"type": "rect", "x": 38, "y": 5, "w": 3, "h": 3, "z1": 25},
+    {"type": "rect", "x": 70, "y": 40, "w": 3, "h": 3, "z1": 25},
+    {"type": "rect", "x": 30, "y": 20, "w": 14, "h": 10, "z0": 6, "z1": 8},
+    {"type": "rect", "x": 46, "y": 6, "w": 8, "h": 8, "z1": 3}
+  ],
+  "drone_types": {
+    "quad": {
+      "commands": "velocity",
+      "radius": 0.3,
+      "max_speed": 8,
+      "max_accel": 4,
+      "response_time": 0.2,
+      "drag": 0.1,
+      "sensors": {
+        "position_noise": 0.3,
+        "velocity_noise": 0.1,
+        "heading_noise": 0.02,
+        "neighbour_range": 10
+      },
+      "baro_noise": 0.1,
+      "battery": {
+        "hover_drain": 0.01
+      }
+    }
+  },
+  "drones": [
+    {"id": 0, "type": "quad", "x": 5, "y": 10, "z": 8.0, "heading": 0.0},
+    {"id": 1, "type": "quad", "x": 5, "y": 25, "z": 3.0, "heading": 0.0},
+    {"id": 2, "type": "quad", "x": 5, "y": 45, "z": 15.0, "heading": 0.0}
+  ],
+  "mission": {
+    "waypoints": [
+      {"drone": 0, "x": 75, "y": 10, "z": 8.0, "radius": 1.5},
+      {"drone": 1, "x": 75, "y": 25, "z": 3.0, "radius": 1.5},
+      {"drone": 2, "x": 75, "y": 45, "z": 15.0, "radius": 1.5}
+    ]
+  },
+  "end": {"on_mission_done": true},
+  "pass": {"all_waypoints": true, "max_collisions": 0}
+}

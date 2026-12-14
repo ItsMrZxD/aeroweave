@@ -1,0 +1,64 @@
+{
+ "format": 1,
+ "name": "viewer-fixture",
+ "benchmark": null,
+ "scenarios": [
+  {
+   "name": "viewer-fixture",
+   "file": "tests/fixtures/viewer/scenario.json",
+   "tags": null
+  }
+ ],
+ "variants": [
+  {
+   "name": "base",
+   "patch": {}
+  }
+ ],
+ "controllers": [
+  {
+   "name": "naive",
+   "file": "examples/go_to_waypoint.py",
+   "class": "GoToWaypoint",
+   "args": {}
+  },
+  {
+   "name": "orca",
+   "file": "examples/orca.py",
+   "class": "Orca",
+   "args": {}
+  }
+ ],
+ "seeds": [
+  1,
+  2
+ ],
+ "cheat": false,
+ "record": "failures",
+ "compute_budget_ms": null,
+ "budget_mode": "log",
+ "rules": [
+  {
+   "metric": "success",
+   "stat": "rate",
+   "op": ">=",
+   "value": 0.95
+  }
+ ],
+ "blackbox_files": 2,
+ "counterfactual": false,
+ "record_every": 1,
+ "purpose": "exploratory",
+ "primary": [],
+ "run_timeout_s": 600,
+ "git_commit": "54ba08dd0d68f45e90f908522502ff44cd631668",
+ "engine": {
+  "name": "aeroweave-core",
+  "version": "0.2.0",
+  "api_version": 8,
+  "build_info": "g++ 16.2.0 -std=c++17 -O2 -ffp-contract=off, ucrt"
+ },
+ "python": "3.14.3",
+ "workers": 1,
+ "start_time": "2026-11-29T23:26:05-06:00"
+}

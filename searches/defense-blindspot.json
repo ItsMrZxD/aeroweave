@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "name": "defense-blindspot",
+  "note": "P4f blind-spot search: hunt a knob setting where the built-in defender leaks though it holds on defense-bench-1. Jams and displaces the single sensor, moves the intruder's bearing, adds wind. The example states a fix (a second clean sensor at the approach) and proves it closes the leak with a seed-paired before/after. Read by examples/defense_blindspot.py (a defense search, not a generic run_search definition).",
+  "base": "scenarios/benchmark/d01-single.json",
+  "knobs": [
+    {"name": "miss", "type": "float", "path": "/sensors/0/miss_prob", "min": 0.0, "max": 0.95},
+    {"name": "false_alarm", "type": "float", "path": "/sensors/0/false_alarm_rate", "min": 0.0, "max": 3.0},
+    {"name": "sensor_x", "type": "float", "path": "/sensors/0/x", "min": 35, "max": 90},
+    {"name": "intruder_y", "type": "float", "path": "/drones/1/y", "min": 10, "max": 50},
+    {"name": "wind", "type": "float", "path": "/wind/steady/0", "min": 0, "max": 3}
+  ],
+  "search_seed": 1,
+  "budget": 25,
+  "screen_seeds": [101, 102],
+  "confirm_seeds": {"start": 200, "count": 10},
+  "holdout_seeds": {"start": 300, "count": 20},
+  "leak_threshold": 0.5,
+  "fix": {
+    "note": "Add a second, unjammed radar covering the western approach the single post was moved away from.",
+    "sensor": {"id": "backup", "type": "radar", "x": 40, "y": 30, "z": 10, "range": 130, "angle_noise": 0.01, "range_noise": 0.3, "miss_prob": 0.05}
+  }
+}

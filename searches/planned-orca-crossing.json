@@ -1,0 +1,87 @@
+{
+  "format": 1,
+  "name": "planned-orca-crossing",
+  "note": "box1 is a searched obstacle: OrcaPlanned reads obstacles from the scenario (a known map), plans a path round them with a visibility graph and is pushed away from walls. Same knobs as robust-orca-crossing, to see what is left once the box alone cannot stall or crash it. radio_loss changes nothing for this controller, which never uses the radio. Wind is searched up to 2 m/s: on engine model 2 the quads (top airspeed 4 m/s) cannot cross into a stronger wind in time, so higher values only found impossible missions.",
+  "scenario": "scenarios/swarm-crossing.json",
+  "controller": {
+    "file": "examples/orca_planned.py",
+    "class": "OrcaPlanned"
+  },
+  "knobs": [
+    {
+      "name": "wind_speed",
+      "type": "float",
+      "path": "/wind/steady/0",
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "neighbour_miss",
+      "type": "float",
+      "path": "/drone_types/quad/sensors/neighbour_miss",
+      "min": 0,
+      "max": 0.6
+    },
+    {
+      "name": "radio_loss",
+      "type": "float",
+      "path": "/drone_types/quad/radio/loss",
+      "min": 0,
+      "max": 0.9
+    },
+    {
+      "name": "fault1",
+      "type": "fault",
+      "faults": [
+        "gps_dropout",
+        "motor_weak",
+        "radio_loss"
+      ],
+      "at": [
+        0,
+        15
+      ],
+      "duration": [
+        0.5,
+        5
+      ],
+      "strength": [
+        0.2,
+        1.0
+      ],
+      "drone": "any"
+    },
+    {
+      "name": "box1",
+      "type": "rect",
+      "x": [
+        20,
+        40
+      ],
+      "y": [
+        5,
+        35
+      ],
+      "w": [
+        1,
+        6
+      ],
+      "h": [
+        1,
+        6
+      ]
+    }
+  ],
+  "budget": 480,
+  "population": 24,
+  "screen_seeds": [
+    101,
+    102
+  ],
+  "screen": "resample",
+  "confirm": "equal",
+  "confirm_seeds": 20,
+  "confirm_top": 10,
+  "search_seed": 1,
+  "safety_gap": 1.0
+}

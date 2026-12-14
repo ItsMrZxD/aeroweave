@@ -1,0 +1,4 @@
+{"t":2.46,"type":"fault","drone":1,"other":-1,"value":10.0,"fault":"battery_drain"}
+{"t":2.46,"type":"tag","drone":1,"other":0,"value":1.94757572616271}
+{"t":2.465,"type":"drone_lost","drone":1,"other":-1,"value":2.0,"reason":"battery"}
+{"t":6.0,"type":"end","drone":-1,"other":-1,"value":1.0}

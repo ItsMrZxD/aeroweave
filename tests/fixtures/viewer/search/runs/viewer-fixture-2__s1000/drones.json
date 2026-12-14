@@ -1,0 +1,1 @@
+{"format":1,"drones":{"0":{"state":"active","lost_at":null,"lost_cause":null,"hit":null,"waypoints_done":1,"waypoints_total":1},"1":{"state":"active","lost_at":null,"lost_cause":null,"hit":null,"waypoints_done":1,"waypoints_total":1},"2":{"state":"crashed","lost_at":1.085,"lost_cause":"crash","hit":"obstacle","waypoints_done":0,"waypoints_total":1}}}

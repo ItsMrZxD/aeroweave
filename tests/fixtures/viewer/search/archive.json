@@ -1,0 +1,221 @@
+{
+ "format": 1,
+ "failures": [
+  {
+   "method": "ga",
+   "generation": 0,
+   "index": 0,
+   "genes": [
+    0.47123232612104754
+   ],
+   "knobs": {
+    "wind_x": 2.827393956726285
+   },
+   "badness": 1.6666666666666667,
+   "novelty": 1.0,
+   "descriptor": {
+    "x": 0.31556667970872915,
+    "y": 0.5001608275210749,
+    "t": 0.375,
+    "primary": "command_not_followed"
+   },
+   "primary": "command_not_followed",
+   "cluster": 0,
+   "terms": {
+    "fail": 1.0,
+    "incomplete": 0.33333333333333337,
+    "lost": 0.3333333333333333,
+    "gap": 0.0
+   }
+  },
+  {
+   "method": "ga",
+   "generation": 0,
+   "index": 1,
+   "genes": [
+    0.9373028509409117
+   ],
+   "knobs": {
+    "wind_x": 5.62381710564547
+   },
+   "badness": 1.6666666666666667,
+   "novelty": 0.23601879724096467,
+   "descriptor": {
+    "x": 0.31506491627091027,
+    "y": 0.5001684060686393,
+    "t": 0.36166666666666664,
+    "primary": "command_not_followed"
+   },
+   "primary": "command_not_followed",
+   "cluster": 1,
+   "terms": {
+    "fail": 1.0,
+    "incomplete": 0.33333333333333337,
+    "lost": 0.3333333333333333,
+    "gap": 0.0
+   }
+  },
+  {
+   "method": "ga",
+   "generation": 1,
+   "index": 2,
+   "genes": [
+    0.4819284639754432
+   ],
+   "knobs": {
+    "wind_x": 2.891570783852659
+   },
+   "badness": 1.6666666666666667,
+   "novelty": 0.00573540423815736,
+   "descriptor": {
+    "x": 0.31509466900722394,
+    "y": 0.5001618185857316,
+    "t": 0.37333333333333335,
+    "primary": "command_not_followed"
+   },
+   "primary": "command_not_followed",
+   "cluster": 0,
+   "terms": {
+    "fail": 1.0,
+    "incomplete": 0.33333333333333337,
+    "lost": 0.3333333333333333,
+    "gap": 0.0
+   }
+  },
+  {
+   "method": "ga",
+   "generation": 1,
+   "index": 3,
+   "genes": [
+    0.42814157648446227
+   ],
+   "knobs": {
+    "wind_x": 2.5688494589067736
+   },
+   "badness": 1.6666666666666667,
+   "novelty": 0.02163385551935659,
+   "descriptor": {
+    "x": 0.31517098260663645,
+    "y": 0.5001601256586752,
+    "t": 0.375,
+    "primary": "command_not_followed"
+   },
+   "primary": "command_not_followed",
+   "cluster": 0,
+   "terms": {
+    "fail": 1.0,
+    "incomplete": 0.33333333333333337,
+    "lost": 0.3333333333333333,
+    "gap": 0.0
+   }
+  },
+  {
+   "method": "random",
+   "generation": 0,
+   "index": 0,
+   "genes": [
+    0.47123232612104754
+   ],
+   "knobs": {
+    "wind_x": 2.827393956726285
+   },
+   "badness": 1.6666666666666667,
+   "novelty": 1.0,
+   "descriptor": {
+    "x": 0.31556667970872915,
+    "y": 0.5001608275210749,
+    "t": 0.375,
+    "primary": "command_not_followed"
+   },
+   "primary": "command_not_followed",
+   "cluster": 0,
+   "terms": {
+    "fail": 1.0,
+    "incomplete": 0.33333333333333337,
+    "lost": 0.3333333333333333,
+    "gap": 0.0
+   }
+  },
+  {
+   "method": "random",
+   "generation": 0,
+   "index": 1,
+   "genes": [
+    0.9373028509409117
+   ],
+   "knobs": {
+    "wind_x": 5.62381710564547
+   },
+   "badness": 1.6666666666666667,
+   "novelty": 0.23601879724096467,
+   "descriptor": {
+    "x": 0.31506491627091027,
+    "y": 0.5001684060686393,
+    "t": 0.36166666666666664,
+    "primary": "command_not_followed"
+   },
+   "primary": "command_not_followed",
+   "cluster": 1,
+   "terms": {
+    "fail": 1.0,
+    "incomplete": 0.33333333333333337,
+    "lost": 0.3333333333333333,
+    "gap": 0.0
+   }
+  },
+  {
+   "method": "random",
+   "generation": 1,
+   "index": 2,
+   "genes": [
+    0.9560342718892494
+   ],
+   "knobs": {
+    "wind_x": 5.736205631335496
+   },
+   "badness": 1.6666666666666667,
+   "novelty": 0.009401536393832993,
+   "descriptor": {
+    "x": 0.3152251340321347,
+    "y": 0.5001688525928526,
+    "t": 0.36166666666666664,
+    "primary": "command_not_followed"
+   },
+   "primary": "command_not_followed",
+   "cluster": 1,
+   "terms": {
+    "fail": 1.0,
+    "incomplete": 0.33333333333333337,
+    "lost": 0.3333333333333333,
+    "gap": 0.0
+   }
+  },
+  {
+   "method": "random",
+   "generation": 1,
+   "index": 3,
+   "genes": [
+    0.9478274870593494
+   ],
+   "knobs": {
+    "wind_x": 5.686964922356096
+   },
+   "badness": 1.6666666666666667,
+   "novelty": 0.004119088759687515,
+   "descriptor": {
+    "x": 0.3151549381178461,
+    "y": 0.5001686566858166,
+    "t": 0.36166666666666664,
+    "primary": "command_not_followed"
+   },
+   "primary": "command_not_followed",
+   "cluster": 1,
+   "terms": {
+    "fail": 1.0,
+    "incomplete": 0.33333333333333337,
+    "lost": 0.3333333333333333,
+    "gap": 0.0
+   }
+  }
+ ]
+}

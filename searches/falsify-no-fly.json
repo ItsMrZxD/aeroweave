@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "name": "falsify-no-fly",
+  "note": "Searches for the lowest robustness of the no-fly requirement (docs/p5-spec.md, P5c). BlindCourier has a seeded bug.",
+  "scenario": "scenarios/assurance/no-fly-round.json",
+  "controller": {"file": "examples/couriers.py", "class": "BlindCourier", "args": {}},
+  "objective": {"specs": "specs/no-fly.json", "spec": "no-fly", "scale": 3.0},
+  "knobs": [
+    {"name": "wind_east", "type": "float", "path": "/wind/steady/0", "min": -1, "max": 1},
+    {"name": "position_noise", "type": "float", "path": "/drone_types/quad/sensors/position_noise", "min": 0.1, "max": 0.8},
+    {"name": "fault1", "type": "fault", "faults": ["gps_dropout", "compass_drift", "motor_weak"],
+     "at": [0, 20], "duration": [0.5, 5], "strength": [0.2, 1.0], "drone": "any"},
+    {"name": "fault2", "type": "fault", "faults": ["gps_dropout", "gps_noise"],
+     "at": [0, 20], "duration": [0.5, 5], "strength": [0.5, 2.0], "drone": "all"}
+  ],
+  "budget": 72,
+  "population": 12,
+  "screen_seeds": [101, 102],
+  "screen": "resample",
+  "confirm_seeds": 20,
+  "confirm_top": 6,
+  "search_seed": 1
+}

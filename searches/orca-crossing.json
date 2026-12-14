@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "name": "orca-crossing",
+  "note": "No obstacle knob, kept as in M7 so results stay comparable (ORCA avoids obstacles since review fix round 2; robust-orca-crossing searches a box). radio_loss changes nothing for this controller, which never uses the radio. Wind is searched up to 2 m/s: on engine model 2 the quads (top airspeed 4 m/s) cannot cross into a stronger wind in time, so higher values only found impossible missions.",
+  "scenario": "scenarios/swarm-crossing.json",
+  "controller": {"file": "examples/orca.py", "class": "Orca", "args": {}},
+  "knobs": [
+    {"name": "wind_speed", "type": "float", "path": "/wind/steady/0", "min": 0, "max": 2},
+    {"name": "neighbour_miss", "type": "float", "path": "/drone_types/quad/sensors/neighbour_miss", "min": 0, "max": 0.6},
+    {"name": "radio_loss", "type": "float", "path": "/drone_types/quad/radio/loss", "min": 0, "max": 0.9},
+    {"name": "fault1", "type": "fault", "faults": ["gps_dropout", "motor_weak", "radio_loss"],
+     "at": [0, 15], "duration": [0.5, 5], "strength": [0.2, 1.0], "drone": "any"}
+  ],
+  "budget": 480,
+  "population": 24,
+  "screen_seeds": [101, 102],
+  "screen": "resample",
+  "confirm": "equal",
+  "confirm_seeds": 20,
+  "confirm_top": 10,
+  "search_seed": 1,
+  "safety_gap": 1.0
+}

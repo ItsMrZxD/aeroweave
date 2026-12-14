@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "name": "orca-faults-proof",
+  "scenarios": ["scenarios/swarm-crossing.json"],
+  "variants": [
+    {"name": "base"},
+    {"name": "gps_dropout", "patch": {"faults": [
+      {"chance_per_s": 0.02, "drone": "all", "fault": "gps_dropout", "duration": 2.0}]}},
+    {"name": "gps_noise", "patch": {"faults": [
+      {"at": 5.0, "drone": "all", "fault": "gps_noise", "strength": 3.0, "duration": 5.0}]}},
+    {"name": "neighbour_miss", "patch": {"drone_types": {"quad": {"sensors": {"neighbour_miss": 0.3}}}}},
+    {"name": "all_faults", "patch": {
+      "drone_types": {"quad": {"sensors": {"neighbour_miss": 0.3}}},
+      "faults": [
+        {"chance_per_s": 0.02, "drone": "all", "fault": "gps_dropout", "duration": 2.0},
+        {"at": 5.0, "drone": "all", "fault": "gps_noise", "strength": 3.0, "duration": 5.0}]}}
+  ],
+  "controllers": [
+    {"name": "orca", "file": "examples/orca.py", "class": "Orca"},
+    {"name": "robust", "file": "examples/orca_robust.py", "class": "OrcaRobust"},
+    {"name": "robust_no_dr", "file": "examples/orca_robust.py", "class": "OrcaRobust", "args": {"dead_reckoning": false}},
+    {"name": "robust_no_mem", "file": "examples/orca_robust.py", "class": "OrcaRobust", "args": {"memory": false}}
+  ],
+  "seeds": {"start": 1, "count": 30},
+  "cheat": false,
+  "record": "none",
+  "counterfactual": true,
+  "rules": [
+    {"metric": "success", "stat": "rate", "op": ">=", "value": 0.95}
+  ]
+}

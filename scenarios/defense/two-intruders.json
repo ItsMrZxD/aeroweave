@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "name": "defense-two-intruders",
+  "description": "Two scripted intruders close on the zone from opposite sides; two responders must split them one each (no two responders on one track). Abstract tags only.",
+  "model": 3,
+  "world": {"width": 100, "height": 60, "ceiling": 30},
+  "control_hz": 50,
+  "time_limit": 25,
+  "teams": {"defender": {}, "intruder": {}, "traffic": {}},
+  "zones": [
+    {"id": "site", "shape": "disc", "x": 50, "y": 30, "r": 8, "z0": 0, "z1": 20}
+  ],
+  "capture_radius": 2.0,
+  "sensors": [
+    {"id": "radar", "type": "radar", "x": 50, "y": 30, "z": 10,
+     "range": 130, "angle_noise": 0.01, "range_noise": 0.3, "miss_prob": 0.05}
+  ],
+  "drone_types": {
+    "interceptor": {
+      "commands": "velocity", "radius": 0.3, "max_speed": 12, "max_accel": 8,
+      "response_time": 0.15, "drag": 0.1,
+      "sensors": {"position_noise": 0.2, "velocity_noise": 0.1, "heading_noise": 0.02,
+                  "neighbour_range": 40, "neighbour_noise": 0.1},
+      "baro_noise": 0.1, "battery": {"hover_drain": 0.002}
+    },
+    "quad": {
+      "commands": "velocity", "radius": 0.3, "max_speed": 6, "max_accel": 4,
+      "response_time": 0.2, "drag": 0.1,
+      "sensors": {"position_noise": 0.2, "velocity_noise": 0.1, "heading_noise": 0.02},
+      "baro_noise": 0.1, "battery": {"hover_drain": 0.005}
+    }
+  },
+  "drones": [
+    {"id": 0, "type": "interceptor", "team": "defender", "x": 50, "y": 50, "z": 8.0},
+    {"id": 1, "type": "interceptor", "team": "defender", "x": 50, "y": 10, "z": 8.0},
+    {"id": 2, "type": "quad", "team": "intruder", "x": 8, "y": 30, "z": 8.0},
+    {"id": 3, "type": "quad", "team": "intruder", "x": 92, "y": 30, "z": 8.0}
+  ],
+  "collisions": "ignore",
+  "pass": {"all_waypoints": false, "max_collisions": 0}
+}

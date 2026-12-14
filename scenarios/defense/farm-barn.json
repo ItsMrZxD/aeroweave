@@ -1,0 +1,300 @@
+{
+  "format": 1,
+  "name": "defend-the-barn",
+  "description": "Swarm defense of the barn airspace over the imported farm world.",
+  "model": 3,
+  "world": {
+    "file": "worlds/farm-and-barn.json"
+  },
+  "control_hz": 50,
+  "time_limit": 35,
+  "teams": {
+    "defender": {},
+    "intruder": {},
+    "traffic": {}
+  },
+  "zones": [
+    {
+      "id": "barn",
+      "shape": "disc",
+      "x": 103.0,
+      "y": 100.0,
+      "r": 20.0,
+      "z0": 22.0,
+      "z1": 30.0
+    }
+  ],
+  "capture_radius": 2.5,
+  "sensors": [
+    {
+      "id": "radar-e",
+      "type": "radar",
+      "x": 111.0,
+      "y": 100.0,
+      "z": 22.0,
+      "bearing": 0.0,
+      "range": 150,
+      "angle_noise": 0.01,
+      "range_noise": 0.3,
+      "miss_prob": 0.05
+    },
+    {
+      "id": "radar-n",
+      "type": "radar",
+      "x": 103.0,
+      "y": 108.0,
+      "z": 22.0,
+      "bearing": 1.5707963267948966,
+      "range": 150,
+      "angle_noise": 0.01,
+      "range_noise": 0.3,
+      "miss_prob": 0.05
+    },
+    {
+      "id": "radar-w",
+      "type": "radar",
+      "x": 95.0,
+      "y": 100.0,
+      "z": 22.0,
+      "bearing": 3.141592653589793,
+      "range": 150,
+      "angle_noise": 0.01,
+      "range_noise": 0.3,
+      "miss_prob": 0.05
+    },
+    {
+      "id": "radar-s",
+      "type": "radar",
+      "x": 103.0,
+      "y": 92.0,
+      "z": 22.0,
+      "bearing": -1.5707963267948966,
+      "range": 150,
+      "angle_noise": 0.01,
+      "range_noise": 0.3,
+      "miss_prob": 0.05
+    }
+  ],
+  "drone_types": {
+    "interceptor": {
+      "commands": "velocity",
+      "radius": 0.3,
+      "max_speed": 16,
+      "max_accel": 10,
+      "response_time": 0.12,
+      "drag": 0.1,
+      "sensors": {
+        "position_noise": 0.2,
+        "velocity_noise": 0.1,
+        "heading_noise": 0.02,
+        "neighbour_range": 50,
+        "neighbour_noise": 0.1
+      },
+      "baro_noise": 0.1,
+      "battery": {
+        "hover_drain": 0.002
+      }
+    },
+    "quad": {
+      "commands": "velocity",
+      "radius": 0.3,
+      "max_speed": 9,
+      "max_accel": 6,
+      "response_time": 0.2,
+      "drag": 0.1,
+      "sensors": {
+        "position_noise": 0.2,
+        "velocity_noise": 0.1,
+        "heading_noise": 0.02
+      },
+      "baro_noise": 0.1,
+      "battery": {
+        "hover_drain": 0.005
+      }
+    }
+  },
+  "drones": [
+    {
+      "id": 0,
+      "type": "interceptor",
+      "team": "defender",
+      "x": 138.0,
+      "y": 100.0,
+      "z": 26.0
+    },
+    {
+      "id": 1,
+      "type": "interceptor",
+      "team": "defender",
+      "x": 131.32,
+      "y": 120.57,
+      "z": 26.0
+    },
+    {
+      "id": 2,
+      "type": "interceptor",
+      "team": "defender",
+      "x": 113.82,
+      "y": 133.29,
+      "z": 26.0
+    },
+    {
+      "id": 3,
+      "type": "interceptor",
+      "team": "defender",
+      "x": 92.18,
+      "y": 133.29,
+      "z": 26.0
+    },
+    {
+      "id": 4,
+      "type": "interceptor",
+      "team": "defender",
+      "x": 74.68,
+      "y": 120.57,
+      "z": 26.0
+    },
+    {
+      "id": 5,
+      "type": "interceptor",
+      "team": "defender",
+      "x": 68.0,
+      "y": 100.0,
+      "z": 26.0
+    },
+    {
+      "id": 6,
+      "type": "interceptor",
+      "team": "defender",
+      "x": 74.68,
+      "y": 79.43,
+      "z": 26.0
+    },
+    {
+      "id": 7,
+      "type": "interceptor",
+      "team": "defender",
+      "x": 92.18,
+      "y": 66.71,
+      "z": 26.0
+    },
+    {
+      "id": 8,
+      "type": "interceptor",
+      "team": "defender",
+      "x": 113.82,
+      "y": 66.71,
+      "z": 26.0
+    },
+    {
+      "id": 9,
+      "type": "interceptor",
+      "team": "defender",
+      "x": 131.32,
+      "y": 79.43,
+      "z": 26.0
+    },
+    {
+      "id": 10,
+      "type": "quad",
+      "team": "intruder",
+      "x": 191.87,
+      "y": 123.81,
+      "z": 26.0
+    },
+    {
+      "id": 11,
+      "type": "quad",
+      "team": "intruder",
+      "x": 168.05,
+      "y": 165.05,
+      "z": 26.0
+    },
+    {
+      "id": 12,
+      "type": "quad",
+      "team": "intruder",
+      "x": 126.81,
+      "y": 188.87,
+      "z": 26.0
+    },
+    {
+      "id": 13,
+      "type": "quad",
+      "team": "intruder",
+      "x": 79.19,
+      "y": 188.87,
+      "z": 26.0
+    },
+    {
+      "id": 14,
+      "type": "quad",
+      "team": "intruder",
+      "x": 37.95,
+      "y": 165.05,
+      "z": 26.0
+    },
+    {
+      "id": 15,
+      "type": "quad",
+      "team": "intruder",
+      "x": 14.13,
+      "y": 123.81,
+      "z": 26.0
+    },
+    {
+      "id": 16,
+      "type": "quad",
+      "team": "intruder",
+      "x": 14.13,
+      "y": 76.19,
+      "z": 26.0
+    },
+    {
+      "id": 17,
+      "type": "quad",
+      "team": "intruder",
+      "x": 37.95,
+      "y": 34.95,
+      "z": 26.0
+    },
+    {
+      "id": 18,
+      "type": "quad",
+      "team": "intruder",
+      "x": 79.19,
+      "y": 11.13,
+      "z": 26.0
+    },
+    {
+      "id": 19,
+      "type": "quad",
+      "team": "intruder",
+      "x": 126.81,
+      "y": 11.13,
+      "z": 26.0
+    },
+    {
+      "id": 20,
+      "type": "quad",
+      "team": "intruder",
+      "x": 168.05,
+      "y": 34.95,
+      "z": 26.0
+    },
+    {
+      "id": 21,
+      "type": "quad",
+      "team": "intruder",
+      "x": 191.87,
+      "y": 76.19,
+      "z": 26.0
+    }
+  ],
+  "collisions": "ignore",
+  "pass": {
+    "all_waypoints": false,
+    "max_collisions": 0
+  },
+  "intercept": "kamikaze"
+}

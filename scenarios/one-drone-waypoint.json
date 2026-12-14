@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "name": "one-drone-waypoint",
+  "world": { "width": 100, "height": 100 },
+  "control_hz": 50,
+  "time_limit": 60,
+  "drone_types": {
+    "quad": {
+      "commands": "velocity",
+      "radius": 0.3,
+      "max_speed": 8,
+      "max_accel": 4,
+      "response_time": 0.2,
+      "drag": 0.1,
+      "sensors": { "position_noise": 0.5, "velocity_noise": 0.1, "heading_noise": 0.02 }
+    }
+  },
+  "drones": [
+    { "id": 0, "type": "quad", "x": 10, "y": 10, "heading": 0 }
+  ],
+  "mission": {
+    "waypoints": [
+      { "drone": 0, "x": 80, "y": 70, "radius": 1.5 }
+    ]
+  },
+  "end": { "on_mission_done": true },
+  "pass": { "all_waypoints": true, "max_collisions": 0 }
+}

@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "name": "formation-turn-6",
+  "tags": {"mission": "formation", "planning": "online", "world": "dynamic"},
+  "world": {"width": 800, "height": 800},
+  "control_hz": 50,
+  "time_limit": 60,
+  "drone_types": {
+    "wing": {
+      "commands": "turn",
+      "radius": 0.5,
+      "min_speed": 4,
+      "max_speed": 6,
+      "max_accel": 4,
+      "response_time": 0.5,
+      "max_turn_rate": 1.0,
+      "sensors": {
+        "position_noise": 0.5,
+        "velocity_noise": 0.1,
+        "heading_noise": 0.02,
+        "neighbour_range": 30
+      }
+    }
+  },
+  "drones": [
+    {"id": 0, "type": "wing", "x": 401.68, "y": 406.86, "heading": 0.459},
+    {"id": 1, "type": "wing", "x": 411.72, "y": 412.21, "heading": -0.065},
+    {"id": 2, "type": "wing", "x": 386.63, "y": 412.98, "heading": 0.88},
+    {"id": 3, "type": "wing", "x": 386.67, "y": 392.42, "heading": -0.979},
+    {"id": 4, "type": "wing", "x": 406.27, "y": 386.78, "heading": 0.478},
+    {"id": 5, "type": "wing", "x": 411.42, "y": 395.74, "heading": 0.722}
+  ],
+  "mission": {
+    "waypoints": []
+  },
+  "collisions": "crash",
+  "pass": {"all_waypoints": true, "max_collisions": 0}
+}

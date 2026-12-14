@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "specs": [
+    {"id": "clear-of-pillar", "requirement": "REQ-PIL-1",
+     "description": "The pilot keeps at least 0.5 m from the pillar (drone radius 0.3 m plus 0.2 m).",
+     "stl": {"op": "always",
+             "arg": {"op": ">=", "signal": {"name": "zone_clearance", "zones": "pillar"},
+                     "value": 0.5}}},
+    {"id": "reach-goal", "requirement": "REQ-PIL-2",
+     "description": "The goal is reached within 18 s.",
+     "stl": {"op": "eventually", "interval": [0, 18.0],
+             "arg": {"op": ">=", "signal": "waypoints_reached", "value": 1}}}
+  ]
+}

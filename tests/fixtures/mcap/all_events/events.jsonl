@@ -1,0 +1,9 @@
+{"t":0.1,"type":"fault","drone":2,"other":-1,"value":10.0,"fault":"battery_drain"}
+{"t":0.3,"type":"collision","drone":1,"other":-1,"value":1.0,"what":"obstacle"}
+{"t":0.3,"type":"drone_lost","drone":1,"other":-1,"value":1.0,"reason":"crash"}
+{"t":0.4,"type":"drone_lost","drone":2,"other":-1,"value":2.0,"reason":"battery"}
+{"t":0.5,"type":"fault_end","drone":2,"other":-1,"value":10.0,"fault":"battery_drain"}
+{"t":0.7,"type":"goal_reached","drone":0,"other":-1,"value":0.0}
+{"t":0.6,"type":"budget_overrun","drone":-1,"other":-1,"value":12.5}
+{"t":0.8,"type":"controller_error","drone":0,"other":-1,"value":0,"message":"ValueError: boom","traceback":"..."}
+{"t":1.25,"type":"end","drone":-1,"other":-1,"value":1.0}

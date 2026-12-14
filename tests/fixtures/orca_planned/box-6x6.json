@@ -1,0 +1,313 @@
+{
+ "format": 1,
+ "name": "orca-planned-box-6x6",
+ "tags": {
+  "mission": "path",
+  "planning": "online",
+  "world": "dynamic"
+ },
+ "world": {
+  "width": 60,
+  "height": 40
+ },
+ "control_hz": 50,
+ "time_limit": 40,
+ "drone_types": {
+  "quad": {
+   "commands": "velocity",
+   "radius": 0.3,
+   "max_speed": 4,
+   "max_accel": 8,
+   "response_time": 0.2,
+   "drag": 0.1,
+   "sensors": {
+    "position_noise": 0.5,
+    "velocity_noise": 0.1,
+    "heading_noise": 0.02,
+    "neighbour_range": 8
+   }
+  }
+ },
+ "drones": [
+  {
+   "id": 0,
+   "type": "quad",
+   "x": 6.3,
+   "y": 7.29,
+   "heading": 0.0
+  },
+  {
+   "id": 1,
+   "type": "quad",
+   "x": 5.87,
+   "y": 14.24,
+   "heading": 0.0
+  },
+  {
+   "id": 2,
+   "type": "quad",
+   "x": 6.42,
+   "y": 20.34,
+   "heading": 0.0
+  },
+  {
+   "id": 3,
+   "type": "quad",
+   "x": 5.52,
+   "y": 26.6,
+   "heading": 0.0
+  },
+  {
+   "id": 4,
+   "type": "quad",
+   "x": 5.58,
+   "y": 32.09,
+   "heading": 0.0
+  },
+  {
+   "id": 5,
+   "type": "quad",
+   "x": 9.51,
+   "y": 8.13,
+   "heading": 0.0
+  },
+  {
+   "id": 6,
+   "type": "quad",
+   "x": 9.72,
+   "y": 13.26,
+   "heading": 0.0
+  },
+  {
+   "id": 7,
+   "type": "quad",
+   "x": 9.54,
+   "y": 19.34,
+   "heading": 0.0
+  },
+  {
+   "id": 8,
+   "type": "quad",
+   "x": 9.63,
+   "y": 25.39,
+   "heading": 0.0
+  },
+  {
+   "id": 9,
+   "type": "quad",
+   "x": 9.72,
+   "y": 31.39,
+   "heading": 0.0
+  },
+  {
+   "id": 10,
+   "type": "quad",
+   "x": 54.41,
+   "y": 31.36,
+   "heading": 3.142
+  },
+  {
+   "id": 11,
+   "type": "quad",
+   "x": 53.89,
+   "y": 26.72,
+   "heading": 3.142
+  },
+  {
+   "id": 12,
+   "type": "quad",
+   "x": 54.31,
+   "y": 20.0,
+   "heading": 3.142
+  },
+  {
+   "id": 13,
+   "type": "quad",
+   "x": 54.37,
+   "y": 13.42,
+   "heading": 3.142
+  },
+  {
+   "id": 14,
+   "type": "quad",
+   "x": 54.33,
+   "y": 8.74,
+   "heading": 3.142
+  },
+  {
+   "id": 15,
+   "type": "quad",
+   "x": 49.57,
+   "y": 31.45,
+   "heading": 3.142
+  },
+  {
+   "id": 16,
+   "type": "quad",
+   "x": 49.55,
+   "y": 26.62,
+   "heading": 3.142
+  },
+  {
+   "id": 17,
+   "type": "quad",
+   "x": 50.48,
+   "y": 19.73,
+   "heading": 3.142
+  },
+  {
+   "id": 18,
+   "type": "quad",
+   "x": 50.24,
+   "y": 13.47,
+   "heading": 3.142
+  },
+  {
+   "id": 19,
+   "type": "quad",
+   "x": 49.6,
+   "y": 8.63,
+   "heading": 3.142
+  }
+ ],
+ "mission": {
+  "waypoints": [
+   {
+    "drone": 0,
+    "x": 53.86,
+    "y": 32.92,
+    "radius": 1.5
+   },
+   {
+    "drone": 1,
+    "x": 54.07,
+    "y": 25.8,
+    "radius": 1.5
+   },
+   {
+    "drone": 2,
+    "x": 53.67,
+    "y": 19.8,
+    "radius": 1.5
+   },
+   {
+    "drone": 3,
+    "x": 54.56,
+    "y": 13.34,
+    "radius": 1.5
+   },
+   {
+    "drone": 4,
+    "x": 54.36,
+    "y": 7.79,
+    "radius": 1.5
+   },
+   {
+    "drone": 5,
+    "x": 50.65,
+    "y": 31.69,
+    "radius": 1.5
+   },
+   {
+    "drone": 6,
+    "x": 50.2,
+    "y": 26.55,
+    "radius": 1.5
+   },
+   {
+    "drone": 7,
+    "x": 50.47,
+    "y": 20.57,
+    "radius": 1.5
+   },
+   {
+    "drone": 8,
+    "x": 50.36,
+    "y": 14.7,
+    "radius": 1.5
+   },
+   {
+    "drone": 9,
+    "x": 50.1,
+    "y": 8.65,
+    "radius": 1.5
+   },
+   {
+    "drone": 10,
+    "x": 5.76,
+    "y": 8.59,
+    "radius": 1.5
+   },
+   {
+    "drone": 11,
+    "x": 6.25,
+    "y": 13.41,
+    "radius": 1.5
+   },
+   {
+    "drone": 12,
+    "x": 5.92,
+    "y": 20.26,
+    "radius": 1.5
+   },
+   {
+    "drone": 13,
+    "x": 5.48,
+    "y": 26.64,
+    "radius": 1.5
+   },
+   {
+    "drone": 14,
+    "x": 5.89,
+    "y": 31.32,
+    "radius": 1.5
+   },
+   {
+    "drone": 15,
+    "x": 10.45,
+    "y": 8.84,
+    "radius": 1.5
+   },
+   {
+    "drone": 16,
+    "x": 10.36,
+    "y": 13.6,
+    "radius": 1.5
+   },
+   {
+    "drone": 17,
+    "x": 9.73,
+    "y": 20.01,
+    "radius": 1.5
+   },
+   {
+    "drone": 18,
+    "x": 9.52,
+    "y": 26.77,
+    "radius": 1.5
+   },
+   {
+    "drone": 19,
+    "x": 10.46,
+    "y": 31.39,
+    "radius": 1.5
+   }
+  ]
+ },
+ "end": {
+  "on_mission_done": true
+ },
+ "pass": {
+  "all_waypoints": true,
+  "max_collisions": 0
+ },
+ "obstacles": [
+  {
+   "type": "rect",
+   "x": 27,
+   "y": 17,
+   "w": 6,
+   "h": 6
+  }
+ ]
+}

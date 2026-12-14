@@ -1,0 +1,1118 @@
+{
+ "format": 1,
+ "name": "viewer-fixture",
+ "purpose": "exploratory",
+ "primary": [],
+ "groups": [
+  {
+   "scenario": "viewer-fixture",
+   "variant": "base",
+   "controller": "naive",
+   "n": 2,
+   "errors": 0,
+   "metrics": {
+    "sim_time": {
+     "mean": 3.0,
+     "std": 0.0,
+     "ci_low": 3.0,
+     "ci_high": 3.0,
+     "min": 3.0,
+     "max": 3.0,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "steps": {
+     "mean": 150.0,
+     "std": 0.0,
+     "ci_low": 150.0,
+     "ci_high": 150.0,
+     "min": 150,
+     "max": 150,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "waypoints_reached": {
+     "mean": 2.0,
+     "std": 0.0,
+     "ci_low": 2.0,
+     "ci_high": 2.0,
+     "min": 2,
+     "max": 2,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "waypoints_total": {
+     "mean": 3.0,
+     "std": 0.0,
+     "ci_low": 3.0,
+     "ci_high": 3.0,
+     "min": 3,
+     "max": 3,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "collisions": {
+     "mean": 1.0,
+     "std": 0.0,
+     "ci_low": 1.0,
+     "ci_high": 1.0,
+     "min": 1,
+     "max": 1,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "drones_lost": {
+     "mean": 1.0,
+     "std": 0.0,
+     "ci_low": 1.0,
+     "ci_high": 1.0,
+     "min": 1,
+     "max": 1,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "min_separation": {
+     "mean": 10.290082701721737,
+     "std": 0.08580253783353375,
+     "ci_low": 9.519189906800808,
+     "ci_high": 11.060975496642666,
+     "min": 10.229411145376629,
+     "max": 10.350754258066843,
+     "n": 2,
+     "ci_method": "bootstrap",
+     "boot_ci_low": 10.229411145376629,
+     "boot_ci_high": 10.350754258066843
+    },
+    "messages_sent": {
+     "mean": 0.0,
+     "std": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.0,
+     "min": 0,
+     "max": 0,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "messages_delivered": {
+     "mean": 0.0,
+     "std": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.0,
+     "min": 0,
+     "max": 0,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "controller_ms_mean": {
+     "mean": 0.006901999537755424,
+     "std": 0.0001555637160208106,
+     "ci_low": 0.005504337523792247,
+     "ci_high": 0.008299661551718601,
+     "min": 0.006791999379250531,
+     "max": 0.007011999696260318,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "controller_ms_max": {
+     "mean": 0.049799997213995084,
+     "std": 0.015414926874516219,
+     "ci_low": -0.08869539420265937,
+     "ci_high": 0.18829538863064954,
+     "min": 0.038899997889529914,
+     "max": 0.060699996538460255,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "wall_time_s": {
+     "mean": 0.03454834999865852,
+     "std": 0.0025247247654587046,
+     "ci_low": 0.011864963469619398,
+     "ci_high": 0.05723173652769765,
+     "min": 0.03276309999637306,
+     "max": 0.03633360000094399,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "realtime_factor": {
+     "mean": 87.06731410333114,
+     "std": 6.362706299640578,
+     "ci_low": 29.901587232791535,
+     "ci_high": 144.23304097387074,
+     "min": 82.56820133215692,
+     "max": 91.56642687450535,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "battery_min": {
+     "mean": 1.0,
+     "std": 0.0,
+     "ci_low": 1.0,
+     "ci_high": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "messages_lost": {
+     "mean": 0.0,
+     "std": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.0,
+     "min": 0,
+     "max": 0,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "success": {
+     "rate": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.6576280471103807,
+     "n": 2
+    },
+    "task_completion": {
+     "mean": 0.6666666666666666,
+     "std": 0.0,
+     "ci_low": 0.6666666666666666,
+     "ci_high": 0.6666666666666666,
+     "min": 0.6666666666666666,
+     "max": 0.6666666666666666,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "time_to_finish": {
+     "mean": null,
+     "std": null,
+     "ci_low": null,
+     "ci_high": null,
+     "min": null,
+     "max": null,
+     "n": 0,
+     "ci_method": "t"
+    },
+    "path_length_total": {
+     "mean": 19.333053971582046,
+     "std": 0.3791855416969892,
+     "ci_low": 15.926261941729566,
+     "ci_high": 22.73984600143453,
+     "min": 19.064929303720213,
+     "max": 19.601178639443884,
+     "n": 2,
+     "ci_method": "bootstrap",
+     "boot_ci_low": 19.064929303720213,
+     "boot_ci_high": 19.601178639443884
+    },
+    "path_length_mean": {
+     "mean": 6.444351323860683,
+     "std": 0.12639518056566285,
+     "ci_low": 5.308753980576525,
+     "ci_high": 7.5799486671448415,
+     "min": 6.3549764345734046,
+     "max": 6.533726213147961,
+     "n": 2,
+     "ci_method": "bootstrap",
+     "boot_ci_low": 6.3549764345734046,
+     "boot_ci_high": 6.533726213147961
+    },
+    "path_smoothness": {
+     "mean": 0.04944143111948872,
+     "std": 0.015017080528111841,
+     "ci_low": -0.08547951029052635,
+     "ci_high": 0.18436237252950377,
+     "min": 0.038822751644436375,
+     "max": 0.06006011059454106,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "mean_speed": {
+     "mean": 2.7035851688518986,
+     "std": 0.053281673545861906,
+     "ci_low": 2.2248760388548003,
+     "ci_high": 3.182294298848997,
+     "min": 2.6659093361746518,
+     "max": 2.7412610015291454,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "battery_used": {
+     "mean": null,
+     "std": null,
+     "ci_low": null,
+     "ci_high": null,
+     "min": null,
+     "max": null,
+     "n": 0,
+     "ci_method": "t"
+    },
+    "aoi_mean": {
+     "mean": null,
+     "std": null,
+     "ci_low": null,
+     "ci_high": null,
+     "min": null,
+     "max": null,
+     "n": 0,
+     "ci_method": "t"
+    },
+    "budget_overruns": {
+     "mean": 0.0,
+     "std": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.0,
+     "min": 0,
+     "max": 0,
+     "n": 2,
+     "ci_method": "t"
+    }
+   },
+   "rules": [
+    {
+     "rule": {
+      "metric": "success",
+      "stat": "rate",
+      "op": ">=",
+      "value": 0.95
+     },
+     "value": 0.0,
+     "bound": "lower",
+     "compared": 0.0,
+     "pass": false,
+     "p": 1.0,
+     "cannot_pass": true,
+     "seeds_needed": 73,
+     "p_holm": 1.0,
+     "exploratory": true
+    }
+   ],
+   "why": {
+    "failures": 2,
+    "normal_windows": 4,
+    "primary": {
+     "command_not_followed": {
+      "count": 2,
+      "share": 1.0,
+      "ci_low": 0.34237195288961925,
+      "ci_high": 1.0
+     }
+    },
+    "factor_rates": {
+     "controller_error": {
+      "failures": 0.0,
+      "failures_ci": [
+       0.0,
+       0.6576280471103807
+      ],
+      "normal": 0.0,
+      "normal_ci": [
+       0.0,
+       0.48990002040399916
+      ],
+      "stands_out": false
+     },
+     "drone_failure": {
+      "failures": 0.0,
+      "failures_ci": [
+       0.0,
+       0.6576280471103807
+      ],
+      "normal": 0.0,
+      "normal_ci": [
+       0.0,
+       0.48990002040399916
+      ],
+      "stands_out": false
+     },
+     "battery_empty": {
+      "failures": 0.0,
+      "failures_ci": [
+       0.0,
+       0.6576280471103807
+      ],
+      "normal": 0.0,
+      "normal_ci": [
+       0.0,
+       0.48990002040399916
+      ],
+      "stands_out": false
+     },
+     "fault_active": {
+      "failures": 0.0,
+      "failures_ci": [
+       0.0,
+       0.6576280471103807
+      ],
+      "normal": 1.0,
+      "normal_ci": [
+       0.5100999795960008,
+       1.0
+      ],
+      "stands_out": false
+     },
+     "missed_neighbour": {
+      "failures": 0.0,
+      "failures_ci": [
+       0.0,
+       0.6576280471103807
+      ],
+      "normal": 0.0,
+      "normal_ci": [
+       0.0,
+       0.48990002040399916
+      ],
+      "stands_out": false
+     },
+     "neighbour_error": {
+      "failures": 0.0,
+      "failures_ci": [
+       0.0,
+       0.6576280471103807
+      ],
+      "normal": 0.0,
+      "normal_ci": [
+       0.0,
+       0.48990002040399916
+      ],
+      "stands_out": false
+     },
+     "gps_error": {
+      "failures": 0.0,
+      "failures_ci": [
+       0.0,
+       0.6576280471103807
+      ],
+      "normal": 0.5,
+      "normal_ci": [
+       0.15003570882017148,
+       0.8499642911798285
+      ],
+      "stands_out": false
+     },
+     "gps_noisy": {
+      "failures": 0.0,
+      "failures_ci": [
+       0.0,
+       0.6576280471103807
+      ],
+      "normal": 0.5,
+      "normal_ci": [
+       0.15003570882017148,
+       0.8499642911798285
+      ],
+      "stands_out": false
+     },
+     "messages_lost": {
+      "failures": 0.0,
+      "failures_ci": [
+       0.0,
+       0.6576280471103807
+      ],
+      "normal": 0.0,
+      "normal_ci": [
+       0.0,
+       0.48990002040399916
+      ],
+      "stands_out": false
+     },
+     "stale_ground_info": {
+      "failures": 0.0,
+      "failures_ci": [
+       0.0,
+       0.6576280471103807
+      ],
+      "normal": 0.0,
+      "normal_ci": [
+       0.0,
+       0.48990002040399916
+      ],
+      "stands_out": false
+     },
+     "command_not_followed": {
+      "failures": 1.0,
+      "failures_ci": [
+       0.34237195288961925,
+       1.0
+      ],
+      "normal": 1.0,
+      "normal_ci": [
+       0.5100999795960008,
+       1.0
+      ],
+      "stands_out": false
+     },
+     "wind": {
+      "failures": 0.0,
+      "failures_ci": [
+       0.0,
+       0.6576280471103807
+      ],
+      "normal": 0.0,
+      "normal_ci": [
+       0.0,
+       0.48990002040399916
+      ],
+      "stands_out": false
+     },
+     "degraded_sensors": {
+      "failures": 0.0,
+      "failures_ci": [
+       0.0,
+       0.6576280471103807
+      ],
+      "normal": 0.0,
+      "normal_ci": [
+       0.0,
+       0.48990002040399916
+      ],
+      "stands_out": false
+     },
+     "budget_overrun": {
+      "failures": 0.0,
+      "failures_ci": [
+       0.0,
+       0.6576280471103807
+      ],
+      "normal": 0.0,
+      "normal_ci": [
+       0.0,
+       0.48990002040399916
+      ],
+      "stands_out": false
+     },
+     "saw_it_coming": {
+      "failures": 0.0,
+      "failures_ci": [
+       0.0,
+       0.6576280471103807
+      ],
+      "normal": 0.0,
+      "normal_ci": [
+       0.0,
+       0.48990002040399916
+      ],
+      "stands_out": false
+     },
+     "static_obstacle": {
+      "failures": 1.0,
+      "failures_ci": [
+       0.34237195288961925,
+       1.0
+      ],
+      "normal": 0.0,
+      "normal_ci": [
+       0.0,
+       0.48990002040399916
+      ],
+      "stands_out": false
+     }
+    }
+   }
+  },
+  {
+   "scenario": "viewer-fixture",
+   "variant": "base",
+   "controller": "orca",
+   "n": 2,
+   "errors": 0,
+   "metrics": {
+    "sim_time": {
+     "mean": 3.0,
+     "std": 0.0,
+     "ci_low": 3.0,
+     "ci_high": 3.0,
+     "min": 3.0,
+     "max": 3.0,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "steps": {
+     "mean": 150.0,
+     "std": 0.0,
+     "ci_low": 150.0,
+     "ci_high": 150.0,
+     "min": 150,
+     "max": 150,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "waypoints_reached": {
+     "mean": 2.0,
+     "std": 0.0,
+     "ci_low": 2.0,
+     "ci_high": 2.0,
+     "min": 2,
+     "max": 2,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "waypoints_total": {
+     "mean": 3.0,
+     "std": 0.0,
+     "ci_low": 3.0,
+     "ci_high": 3.0,
+     "min": 3,
+     "max": 3,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "collisions": {
+     "mean": 0.0,
+     "std": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.0,
+     "min": 0,
+     "max": 0,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "drones_lost": {
+     "mean": 0.0,
+     "std": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.0,
+     "min": 0,
+     "max": 0,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "min_separation": {
+     "mean": 8.924361282334736,
+     "std": 0.32971663153351977,
+     "ci_low": 5.962022614591379,
+     "ci_high": 11.886699950078093,
+     "min": 8.691216416307398,
+     "max": 9.157506148362074,
+     "n": 2,
+     "ci_method": "bootstrap",
+     "boot_ci_low": 8.691216416307398,
+     "boot_ci_high": 9.157506148362074
+    },
+    "messages_sent": {
+     "mean": 0.0,
+     "std": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.0,
+     "min": 0,
+     "max": 0,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "messages_delivered": {
+     "mean": 0.0,
+     "std": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.0,
+     "min": 0,
+     "max": 0,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "controller_ms_mean": {
+     "mean": 0.09053666678179677,
+     "std": 0.00401825213729673,
+     "ci_low": 0.0544346854298298,
+     "ci_high": 0.12663864813376374,
+     "min": 0.08769533344699691,
+     "max": 0.09337800011659662,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "controller_ms_max": {
+     "mean": 0.29165000159991905,
+     "std": 0.16567511472387572,
+     "ci_low": -1.1968578614905707,
+     "ci_high": 1.7801578646904088,
+     "min": 0.1745000045048073,
+     "max": 0.4087999986950308,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "wall_time_s": {
+     "mean": 0.04373029999987921,
+     "std": 0.0006180113301808154,
+     "ci_low": 0.03817777796911832,
+     "ci_high": 0.04928282203064009,
+     "min": 0.043293299997458234,
+     "max": 0.04416730000230018,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "realtime_factor": {
+     "mean": 68.60917062872903,
+     "std": 0.9696079103729072,
+     "ci_low": 59.89772955859456,
+     "ci_high": 77.3206116988635,
+     "min": 67.92355430021223,
+     "max": 69.29478695724583,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "battery_min": {
+     "mean": 1.0,
+     "std": 0.0,
+     "ci_low": 1.0,
+     "ci_high": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "messages_lost": {
+     "mean": 0.0,
+     "std": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.0,
+     "min": 0,
+     "max": 0,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "success": {
+     "rate": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.6576280471103807,
+     "n": 2
+    },
+    "task_completion": {
+     "mean": 0.6666666666666666,
+     "std": 0.0,
+     "ci_low": 0.6666666666666666,
+     "ci_high": 0.6666666666666666,
+     "min": 0.6666666666666666,
+     "max": 0.6666666666666666,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "time_to_finish": {
+     "mean": null,
+     "std": null,
+     "ci_low": null,
+     "ci_high": null,
+     "min": null,
+     "max": null,
+     "n": 0,
+     "ci_method": "t"
+    },
+    "path_length_total": {
+     "mean": 18.90628650807598,
+     "std": 0.3031482024472476,
+     "ci_low": 16.182651858560043,
+     "ci_high": 21.629921157591916,
+     "min": 18.691928358421016,
+     "max": 19.12064465773094,
+     "n": 2,
+     "ci_method": "bootstrap",
+     "boot_ci_low": 18.691928358421016,
+     "boot_ci_high": 19.12064465773094
+    },
+    "path_length_mean": {
+     "mean": 6.3020955026919925,
+     "std": 0.10104940081574879,
+     "ci_low": 5.394217286186684,
+     "ci_high": 7.209973719197301,
+     "min": 6.230642786140339,
+     "max": 6.373548219243646,
+     "n": 2,
+     "ci_method": "bootstrap",
+     "boot_ci_low": 6.230642786140339,
+     "boot_ci_high": 6.373548219243646
+    },
+    "path_smoothness": {
+     "mean": 0.37612633809663326,
+     "std": 0.05829254557744187,
+     "ci_low": -0.1476029654635143,
+     "ci_high": 0.8998556416567809,
+     "min": 0.3349072838261982,
+     "max": 0.4173453923670683,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "mean_speed": {
+     "mean": 2.102479711821061,
+     "std": 0.03388036654284042,
+     "ci_low": 1.7980816005690627,
+     "ci_high": 2.406877823073059,
+     "min": 2.0785226748895327,
+     "max": 2.1264367487525893,
+     "n": 2,
+     "ci_method": "t"
+    },
+    "battery_used": {
+     "mean": null,
+     "std": null,
+     "ci_low": null,
+     "ci_high": null,
+     "min": null,
+     "max": null,
+     "n": 0,
+     "ci_method": "t"
+    },
+    "aoi_mean": {
+     "mean": null,
+     "std": null,
+     "ci_low": null,
+     "ci_high": null,
+     "min": null,
+     "max": null,
+     "n": 0,
+     "ci_method": "t"
+    },
+    "budget_overruns": {
+     "mean": 0.0,
+     "std": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.0,
+     "min": 0,
+     "max": 0,
+     "n": 2,
+     "ci_method": "t"
+    }
+   },
+   "rules": [
+    {
+     "rule": {
+      "metric": "success",
+      "stat": "rate",
+      "op": ">=",
+      "value": 0.95
+     },
+     "value": 0.0,
+     "bound": "lower",
+     "compared": 0.0,
+     "pass": false,
+     "p": 1.0,
+     "cannot_pass": true,
+     "seeds_needed": 73,
+     "p_holm": 1.0,
+     "exploratory": true
+    }
+   ],
+   "why": {
+    "failures": 0,
+    "normal_windows": 0,
+    "primary": {},
+    "factor_rates": {}
+   }
+  }
+ ],
+ "paired": [
+  {
+   "scenario": "viewer-fixture",
+   "variant": "base",
+   "a": "naive",
+   "b": "orca",
+   "metrics": {
+    "sim_time": {
+     "mean": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.0,
+     "n": 2,
+     "significant": false,
+     "p": 1.0,
+     "p_wilcoxon": 1.0,
+     "r": null,
+     "p_holm": 1.0,
+     "q_bh": 1.0,
+     "exploratory": true
+    },
+    "steps": {
+     "mean": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.0,
+     "n": 2,
+     "significant": false,
+     "p": 1.0,
+     "p_wilcoxon": 1.0,
+     "r": null,
+     "p_holm": 1.0,
+     "q_bh": 1.0,
+     "exploratory": true
+    },
+    "waypoints_reached": {
+     "mean": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.0,
+     "n": 2,
+     "significant": false,
+     "p": 1.0,
+     "p_wilcoxon": 1.0,
+     "r": null,
+     "p_holm": 1.0,
+     "q_bh": 1.0,
+     "exploratory": true
+    },
+    "waypoints_total": {
+     "mean": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.0,
+     "n": 2,
+     "significant": false,
+     "p": 1.0,
+     "p_wilcoxon": 1.0,
+     "r": null,
+     "p_holm": 1.0,
+     "q_bh": 1.0,
+     "exploratory": true
+    },
+    "collisions": {
+     "mean": 1.0,
+     "ci_low": 1.0,
+     "ci_high": 1.0,
+     "n": 2,
+     "significant": true,
+     "p": 0.0,
+     "p_wilcoxon": 0.5,
+     "r": null,
+     "p_holm": 0.0,
+     "q_bh": 0.0,
+     "exploratory": true
+    },
+    "drones_lost": {
+     "mean": 1.0,
+     "ci_low": 1.0,
+     "ci_high": 1.0,
+     "n": 2,
+     "significant": true,
+     "p": 0.0,
+     "p_wilcoxon": 0.5,
+     "r": null,
+     "p_holm": 0.0,
+     "q_bh": 0.0,
+     "exploratory": true
+    },
+    "min_separation": {
+     "mean": 1.3657214193869995,
+     "ci_low": -0.825724453435428,
+     "ci_high": 3.557167292209427,
+     "n": 2,
+     "significant": false,
+     "p": 0.07997365061681998,
+     "p_wilcoxon": 0.5,
+     "r": null,
+     "p_holm": 1.0,
+     "q_bh": 0.1942217229265628,
+     "exploratory": true
+    },
+    "messages_sent": {
+     "mean": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.0,
+     "n": 2,
+     "significant": false,
+     "p": 1.0,
+     "p_wilcoxon": 1.0,
+     "r": null,
+     "p_holm": 1.0,
+     "q_bh": 1.0,
+     "exploratory": true
+    },
+    "messages_delivered": {
+     "mean": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.0,
+     "n": 2,
+     "significant": false,
+     "p": 1.0,
+     "p_wilcoxon": 1.0,
+     "r": null,
+     "p_holm": 1.0,
+     "q_bh": 1.0,
+     "exploratory": true
+    },
+    "controller_ms_mean": {
+     "mean": -0.08363466724404134,
+     "ci_low": -0.1183389865820451,
+     "ci_high": -0.04893034790603758,
+     "n": 2,
+     "significant": true,
+     "p": 0.020783282629270275,
+     "p_wilcoxon": 0.5,
+     "r": null,
+     "p_holm": null,
+     "q_bh": null,
+     "exploratory": true
+    },
+    "controller_ms_max": {
+     "mean": -0.24185000438592397,
+     "ci_low": -1.8688532588930684,
+     "ci_high": 1.3851532501212205,
+     "n": 2,
+     "significant": false,
+     "p": 0.3099938541270045,
+     "p_wilcoxon": 0.5,
+     "r": null,
+     "p_holm": null,
+     "q_bh": null,
+     "exploratory": true
+    },
+    "wall_time_s": {
+     "mean": -0.009181950001220684,
+     "ci_low": -0.026312814499498925,
+     "ci_high": 0.007948914497057556,
+     "n": 2,
+     "significant": false,
+     "p": 0.09281605847941236,
+     "p_wilcoxon": 0.5,
+     "r": null,
+     "p_holm": null,
+     "q_bh": null,
+     "exploratory": true
+    },
+    "realtime_factor": {
+     "mean": 18.458143474602103,
+     "ci_low": -29.996142325803042,
+     "ci_high": 66.91242927500724,
+     "n": 2,
+     "significant": false,
+     "p": 0.12970228352228816,
+     "p_wilcoxon": 0.5,
+     "r": null,
+     "p_holm": null,
+     "q_bh": null,
+     "exploratory": true
+    },
+    "battery_min": {
+     "mean": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.0,
+     "n": 2,
+     "significant": false,
+     "p": 1.0,
+     "p_wilcoxon": 1.0,
+     "r": null,
+     "p_holm": 1.0,
+     "q_bh": 1.0,
+     "exploratory": true
+    },
+    "messages_lost": {
+     "mean": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.0,
+     "n": 2,
+     "significant": false,
+     "p": 1.0,
+     "p_wilcoxon": 1.0,
+     "r": null,
+     "p_holm": 1.0,
+     "q_bh": 1.0,
+     "exploratory": true
+    },
+    "task_completion": {
+     "mean": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.0,
+     "n": 2,
+     "significant": false,
+     "p": 1.0,
+     "p_wilcoxon": 1.0,
+     "r": null,
+     "p_holm": 1.0,
+     "q_bh": 1.0,
+     "exploratory": true
+    },
+    "time_to_finish": {
+     "mean": null,
+     "ci_low": null,
+     "ci_high": null,
+     "n": 0,
+     "significant": false,
+     "p": null,
+     "p_wilcoxon": null,
+     "r": null,
+     "p_holm": null,
+     "q_bh": null,
+     "exploratory": true
+    },
+    "path_length_total": {
+     "mean": 0.42676746350607075,
+     "ci_low": -0.25638991683047385,
+     "ci_high": 1.1099248438426152,
+     "n": 2,
+     "significant": false,
+     "p": 0.07978451857281939,
+     "p_wilcoxon": 0.5,
+     "r": null,
+     "p_holm": 1.0,
+     "q_bh": 0.1942217229265628,
+     "exploratory": true
+    },
+    "path_length_mean": {
+     "mean": 0.1422558211686904,
+     "ci_low": -0.08546330561015966,
+     "ci_high": 0.3699749479475405,
+     "n": 2,
+     "significant": false,
+     "p": 0.07978451857281989,
+     "p_wilcoxon": 0.5,
+     "r": null,
+     "p_holm": 1.0,
+     "q_bh": 0.1942217229265628,
+     "exploratory": true
+    },
+    "path_smoothness": {
+     "mean": -0.32668490697714453,
+     "ci_low": -0.715493269127277,
+     "ci_high": 0.062123455172987896,
+     "n": 2,
+     "significant": false,
+     "p": 0.059458293701376515,
+     "p_wilcoxon": 0.5,
+     "r": null,
+     "p_holm": 0.8324161118192712,
+     "q_bh": 0.1942217229265628,
+     "exploratory": true
+    },
+    "mean_speed": {
+     "mean": 0.6011054570308376,
+     "ci_low": 0.42679443828573776,
+     "ci_high": 0.7754164757759374,
+     "n": 2,
+     "significant": true,
+     "p": 0.014526803284333818,
+     "p_wilcoxon": 0.5,
+     "r": null,
+     "p_holm": 0.21790204926500728,
+     "q_bh": 0.0823185519445583,
+     "exploratory": true
+    },
+    "battery_used": {
+     "mean": null,
+     "ci_low": null,
+     "ci_high": null,
+     "n": 0,
+     "significant": false,
+     "p": null,
+     "p_wilcoxon": null,
+     "r": null,
+     "p_holm": null,
+     "q_bh": null,
+     "exploratory": true
+    },
+    "aoi_mean": {
+     "mean": null,
+     "ci_low": null,
+     "ci_high": null,
+     "n": 0,
+     "significant": false,
+     "p": null,
+     "p_wilcoxon": null,
+     "r": null,
+     "p_holm": null,
+     "q_bh": null,
+     "exploratory": true
+    },
+    "budget_overruns": {
+     "mean": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.0,
+     "n": 2,
+     "significant": false,
+     "p": 1.0,
+     "p_wilcoxon": 1.0,
+     "r": null,
+     "p_holm": 1.0,
+     "q_bh": 1.0,
+     "exploratory": true
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "name": "range-maze",
+  "tags": {"mission": "path", "planning": "online", "world": "static"},
+  "world": {"width": 60, "height": 40},
+  "control_hz": 20,
+  "time_limit": 120,
+  "drone_types": {
+    "quad": {
+      "commands": "velocity",
+      "radius": 0.3,
+      "max_speed": 2,
+      "max_accel": 4,
+      "response_time": 0.2,
+      "drag": 0.1,
+      "sensors": {
+        "position_noise": 0.1,
+        "velocity_noise": 0.05,
+        "heading_noise": 0.01,
+        "range": {
+          "beams": 16,
+          "fov": 6.2832,
+          "max_range": 20,
+          "noise": 0.05,
+          "p_short": 0.02,
+          "p_max": 0.02,
+          "p_rand": 0.01
+        }
+      }
+    }
+  },
+  "drones": [
+    {"id": 0, "type": "quad", "x": 6, "y": 8, "heading": 0.0}
+  ],
+  "obstacles": [
+    {"type": "rect", "x": 18, "y": 0, "w": 3, "h": 28},
+    {"type": "rect", "x": 38, "y": 12, "w": 3, "h": 28},
+    {"type": "rect", "x": 7, "y": 20, "w": 5, "h": 4},
+    {"type": "rect", "x": 48, "y": 16, "w": 5, "h": 5}
+  ],
+  "mission": {
+    "waypoints": [
+      {"drone": 0, "x": 29, "y": 32, "radius": 2.0},
+      {"drone": 0, "x": 53, "y": 7, "radius": 2.0}
+    ]
+  },
+  "end": {"on_mission_done": true},
+  "pass": {"all_waypoints": true, "max_collisions": 0}
+}

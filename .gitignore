@@ -1,0 +1,24 @@
+# Recorded runs and build output
+runs/
+build/
+*.o
+*.dll
+*.exe
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Local only: paper PDFs (copyrighted) and PATH backup
+docs/papers/*.pdf
+path-backup.txt
+
+# Local only: downloaded 3D models (check their licence before committing) and
+# worlds/scenarios built from them
+imported 3d worlds/
+worlds/sawmill.json
+scenarios/3d/sawmill.json
+
+# The viewer test fixtures hold run folders, also under "runs/".
+!tests/fixtures/viewer/**/runs/

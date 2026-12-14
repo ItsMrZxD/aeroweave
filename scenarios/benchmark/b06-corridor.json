@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "name": "b06-corridor",
+  "tags": {"mission": "path", "planning": "online", "world": "dynamic"},
+  "world": {"width": 60, "height": 40},
+  "control_hz": 50,
+  "time_limit": 60,
+  "drone_types": {
+    "quad": {
+      "commands": "velocity",
+      "radius": 0.3,
+      "max_speed": 4,
+      "max_accel": 8,
+      "response_time": 0.2,
+      "drag": 0.1,
+      "sensors": {
+        "position_noise": 0.5,
+        "velocity_noise": 0.1,
+        "heading_noise": 0.02,
+        "neighbour_range": 8
+      }
+    }
+  },
+  "drones": [
+    {"id": 0, "type": "quad", "x": 5.55, "y": 13.88, "heading": 0.0},
+    {"id": 1, "type": "quad", "x": 5.52, "y": 18.47, "heading": 0.0},
+    {"id": 2, "type": "quad", "x": 6.09, "y": 22.24, "heading": 0.0},
+    {"id": 3, "type": "quad", "x": 5.63, "y": 26.22, "heading": 0.0},
+    {"id": 4, "type": "quad", "x": 9.82, "y": 14.06, "heading": 0.0},
+    {"id": 5, "type": "quad", "x": 10.4, "y": 18.11, "heading": 0.0},
+    {"id": 6, "type": "quad", "x": 9.89, "y": 21.77, "heading": 0.0},
+    {"id": 7, "type": "quad", "x": 10.19, "y": 25.6, "heading": 0.0},
+    {"id": 8, "type": "quad", "x": 54.22, "y": 25.92, "heading": 3.142},
+    {"id": 9, "type": "quad", "x": 53.52, "y": 21.81, "heading": 3.142},
+    {"id": 10, "type": "quad", "x": 54.26, "y": 17.96, "heading": 3.142},
+    {"id": 11, "type": "quad", "x": 54.46, "y": 13.96, "heading": 3.142},
+    {"id": 12, "type": "quad", "x": 50.32, "y": 26.22, "heading": 3.142},
+    {"id": 13, "type": "quad", "x": 50.37, "y": 21.69, "heading": 3.142},
+    {"id": 14, "type": "quad", "x": 49.51, "y": 18.23, "heading": 3.142},
+    {"id": 15, "type": "quad", "x": 50.46, "y": 14.19, "heading": 3.142}
+  ],
+  "obstacles": [
+    {"type": "rect", "x": 28, "y": 0, "w": 4, "h": 17},
+    {"type": "rect", "x": 28, "y": 23, "w": 4, "h": 17}
+  ],
+  "mission": {
+    "waypoints": [
+      {"drone": 0, "x": 54.17, "y": 26.22, "radius": 1.5},
+      {"drone": 1, "x": 54.69, "y": 21.31, "radius": 1.5},
+      {"drone": 2, "x": 53.73, "y": 17.71, "radius": 1.5},
+      {"drone": 3, "x": 54.63, "y": 14.01, "radius": 1.5},
+      {"drone": 4, "x": 50.2, "y": 26.12, "radius": 1.5},
+      {"drone": 5, "x": 49.38, "y": 22.18, "radius": 1.5},
+      {"drone": 6, "x": 50.13, "y": 18.43, "radius": 1.5},
+      {"drone": 7, "x": 49.9, "y": 14.58, "radius": 1.5},
+      {"drone": 8, "x": 5.73, "y": 14.36, "radius": 1.5},
+      {"drone": 9, "x": 6.42, "y": 18.19, "radius": 1.5},
+      {"drone": 10, "x": 5.78, "y": 22.22, "radius": 1.5},
+      {"drone": 11, "x": 5.66, "y": 25.97, "radius": 1.5},
+      {"drone": 12, "x": 9.72, "y": 13.68, "radius": 1.5},
+      {"drone": 13, "x": 9.74, "y": 18.27, "radius": 1.5},
+      {"drone": 14, "x": 10.65, "y": 22.01, "radius": 1.5},
+      {"drone": 15, "x": 9.71, "y": 25.75, "radius": 1.5}
+    ]
+  },
+  "end": {"on_mission_done": true},
+  "pass": {"all_waypoints": true, "max_collisions": 0}
+}

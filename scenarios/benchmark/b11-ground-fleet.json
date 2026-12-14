@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "name": "b11-ground-fleet",
+  "tags": {"mission": "path", "planning": "online", "world": "static"},
+  "world": {"width": 120, "height": 120},
+  "control_hz": 50,
+  "time_limit": 45,
+  "drone_types": {
+    "quad": {
+      "commands": "velocity",
+      "radius": 0.3,
+      "max_speed": 5,
+      "max_accel": 5,
+      "response_time": 0.2,
+      "drag": 0.1,
+      "sensors": {
+        "position_noise": 0.5,
+        "velocity_noise": 0.1,
+        "heading_noise": 0.02
+      }
+    }
+  },
+  "drones": [
+    {"id": 0, "type": "quad", "x": 13.79, "y": 2.43, "heading": 0.175},
+    {"id": 1, "type": "quad", "x": 12.79, "y": 5.69, "heading": 0.419},
+    {"id": 2, "type": "quad", "x": 11.03, "y": 8.62, "heading": 0.663},
+    {"id": 3, "type": "quad", "x": 8.62, "y": 11.03, "heading": 0.908},
+    {"id": 4, "type": "quad", "x": 5.69, "y": 12.79, "heading": 1.152},
+    {"id": 5, "type": "quad", "x": 2.43, "y": 13.79, "heading": 1.396}
+  ],
+  "mission": {
+    "waypoints": [
+      {"drone": 0, "x": 44.32, "y": 7.81, "radius": 3.0},
+      {"drone": 1, "x": 86.79, "y": 38.64, "radius": 3.0},
+      {"drone": 1, "x": 27.41, "y": 12.2, "radius": 3.0},
+      {"drone": 2, "x": 35.46, "y": 27.7, "radius": 3.0},
+      {"drone": 3, "x": 58.49, "y": 74.86, "radius": 3.0},
+      {"drone": 3, "x": 18.47, "y": 23.64, "radius": 3.0},
+      {"drone": 4, "x": 18.3, "y": 41.11, "radius": 3.0},
+      {"drone": 5, "x": 16.5, "y": 93.56, "radius": 3.0},
+      {"drone": 5, "x": 5.21, "y": 29.54, "radius": 3.0}
+    ]
+  },
+  "ground": {"x": 0, "y": 0, "range": 70, "loss": 0.05, "delay": 0.1},
+  "pass": {"all_waypoints": true, "max_collisions": 0}
+}

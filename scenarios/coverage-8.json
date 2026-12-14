@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "name": "coverage-8",
+  "tags": {"mission": "coverage", "planning": "online", "world": "dynamic"},
+  "world": {"width": 42, "height": 36},
+  "control_hz": 50,
+  "time_limit": 60,
+  "drone_types": {
+    "quad": {
+      "commands": "velocity",
+      "radius": 0.3,
+      "max_speed": 3,
+      "max_accel": 4,
+      "response_time": 0.2,
+      "drag": 0.1,
+      "sensors": {
+        "position_noise": 0.5,
+        "velocity_noise": 0.1,
+        "heading_noise": 0.02,
+        "neighbour_range": 15
+      },
+      "radio": {
+        "range": 25
+      }
+    }
+  },
+  "drones": [
+    {"id": 0, "type": "quad", "x": 7, "y": 7, "heading": 0.0},
+    {"id": 1, "type": "quad", "x": 10, "y": 7, "heading": 0.0},
+    {"id": 2, "type": "quad", "x": 13, "y": 7, "heading": 0.0},
+    {"id": 3, "type": "quad", "x": 16, "y": 7, "heading": 0.0},
+    {"id": 4, "type": "quad", "x": 7, "y": 10, "heading": 0.0},
+    {"id": 5, "type": "quad", "x": 10, "y": 10, "heading": 0.0},
+    {"id": 6, "type": "quad", "x": 13, "y": 10, "heading": 0.0},
+    {"id": 7, "type": "quad", "x": 16, "y": 10, "heading": 0.0}
+  ],
+  "mission": {
+    "waypoints": [],
+    "coverage": {"area": {"x": 5, "y": 5, "w": 32, "h": 26}, "cell": 2.0, "sense_radius": 5.0}
+  },
+  "radio_zones": [
+    {"shape": {"type": "rect", "x": 24, "y": 18, "w": 13, "h": 13}, "loss": 0.8}
+  ],
+  "pass": {"all_waypoints": true, "max_collisions": 0}
+}

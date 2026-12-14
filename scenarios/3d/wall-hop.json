@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "name": "wall-hop",
+  "model": 3,
+  "tags": {"mission": "path", "planning": "online", "world": "static"},
+  "world": {"width": 60, "height": 60, "ceiling": 20},
+  "control_hz": 50,
+  "time_limit": 60,
+  "obstacles": [
+    {"type": "rect", "x": 28, "y": 0, "w": 1.5, "h": 45, "z1": 4}
+  ],
+  "drone_types": {
+    "quad": {
+      "commands": "velocity",
+      "radius": 0.3,
+      "max_speed": 8,
+      "max_accel": 4,
+      "response_time": 0.2,
+      "drag": 0.1,
+      "sensors": {
+        "position_noise": 0.3,
+        "velocity_noise": 0.1,
+        "heading_noise": 0.02
+      },
+      "baro_noise": 0.1,
+      "battery": {
+        "hover_drain": 0.01
+      }
+    }
+  },
+  "drones": [
+    {"id": 0, "type": "quad", "x": 5, "y": 20, "z": 2, "heading": 0.0}
+  ],
+  "mission": {
+    "waypoints": [
+      {"drone": 0, "x": 55, "y": 20, "z": 0, "radius": 1.5}
+    ]
+  },
+  "end": {"on_mission_done": true},
+  "pass": {"all_waypoints": true, "max_collisions": 0}
+}

@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "name": "crossing-naive-vs-orca",
+  "scenarios": ["scenarios/swarm-crossing.json"],
+  "variants": [
+    {"name": "base"},
+    {"name": "wind", "patch": {"wind": {"steady": [3, 0], "gust_strength": 1.5, "gust_time": 4}}},
+    {"name": "faults", "patch": {
+      "drone_types": {"quad": {"sensors": {"neighbour_miss": 0.3}}},
+      "faults": [
+        {"chance_per_s": 0.02, "drone": "all", "fault": "gps_dropout", "duration": 2.0},
+        {"at": 5.0, "drone": "all", "fault": "gps_noise", "strength": 3.0, "duration": 5.0}
+      ]
+    }}
+  ],
+  "controllers": [
+    {"name": "naive", "file": "examples/go_to_waypoint.py", "class": "GoToWaypoint"},
+    {"name": "orca", "file": "examples/orca.py", "class": "Orca", "args": {}}
+  ],
+  "seeds": {"start": 1, "count": 30},
+  "cheat": false,
+  "record": "failures",
+  "compute_budget_ms": null,
+  "budget_mode": "log",
+  "rules": [
+    {"metric": "success", "stat": "rate", "op": ">=", "value": 0.95},
+    {"metric": "min_separation", "stat": "min", "op": ">=", "value": 0.0}
+  ]
+}

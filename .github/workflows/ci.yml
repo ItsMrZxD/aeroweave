@@ -1,0 +1,107 @@
+# docs/review-fix-2-spec.md, part F.
+# The repository is private, so minutes count (Windows twice): only pushes to
+# main and runs started by hand, a newer run cancels an older one, and AW_FAST=1
+# leaves out the slowest tests (tests/slow_tests.py).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  AW_FAST: "1"
+
+jobs:
+  # The platform the pinned frame hashes are recorded on: they must match.
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Compiler
+        run: g++ --version
+      - name: Build
+        run: ./build.ps1
+      - name: C++ tests
+        run: ./build.ps1 -Test
+      - name: Chrome is there (the viewer tests would skip without it)
+        run: python -c "import sys; sys.path.insert(0, 'tests'); import test_viewer; sys.exit(0 if test_viewer.find_chrome() else 'no Chrome')"
+      - name: Python and viewer tests
+        run: python -m unittest discover -s tests -v
+
+  # Byte-identical runs are promised for one binary on one platform only, so here
+  # pinned hash differences are listed, not failed. Also measures coverage.
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      AW_HASH_REPORT: "1"
+    defaults:
+      run:
+        shell: bash          # with pipefail: "| tee" keeps a failure
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Tools
+        run: |
+          g++ --version
+          pip install coverage
+      - name: Build
+        run: pwsh -NoProfile -File build.ps1 -Coverage
+      - name: C++ tests
+        run: pwsh -NoProfile -File build.ps1 -Test -Coverage 2>&1 | tee build/cpp-tests.log
+      - name: Chrome is there (the viewer tests would skip without it)
+        run: python -c "import sys; sys.path.insert(0, 'tests'); import test_viewer; sys.exit(0 if test_viewer.find_chrome() else 'no Chrome')"
+      - name: Python and viewer tests
+        run: |
+          printf '%s\n' '[run]' \
+            "source = $GITHUB_WORKSPACE/python/aeroweave" \
+            "data_file = $GITHUB_WORKSPACE/build/.coverage" \
+            'parallel = true' \
+            'concurrency = multiprocessing,thread' \
+            'patch = subprocess' > build/coveragerc
+          python -m coverage run --rcfile=build/coveragerc -m unittest discover -s tests -v 2>&1 | tee build/python-tests.log
+      - name: Hash differences
+        if: ${{ !cancelled() }}
+        run: |
+          {
+            echo "## Pinned hashes on this platform"
+            echo '```'
+            cat build/*-tests.log 2>/dev/null |
+              grep -aoE 'HASH-MISMATCH [^ ]+ expected [0-9A-Fa-f]+ got [0-9A-Fa-f]+' ||
+              echo "no HASH-MISMATCH line"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Coverage
+        if: ${{ !cancelled() }}
+        run: |
+          pwsh -NoProfile -File build.ps1 -CoverageReport
+          python -m coverage combine --rcfile=build/coveragerc
+          python -m coverage html --rcfile=build/coveragerc -d build/coverage/python
+          {
+            echo "## Coverage (without the tests AW_FAST skips)"
+            echo "Python: $(python -m coverage report --rcfile=build/coveragerc --format=total) % of lines"
+            echo
+            python -m coverage report --rcfile=build/coveragerc --format=markdown
+            echo
+            cat build/coverage/summary.md
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: coverage
+          path: build/coverage/
+          retention-days: 14

@@ -1,0 +1,4 @@
+{"t":2.46,"type":"goal_reached","drone":0,"other":-1,"value":0.0}
+{"t":7.38,"type":"goal_reached","drone":0,"other":-1,"value":1.0}
+{"t":9.71,"type":"goal_reached","drone":0,"other":-1,"value":2.0}
+{"t":9.71,"type":"end","drone":-1,"other":-1,"value":2.0}

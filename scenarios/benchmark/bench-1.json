@@ -1,0 +1,35 @@
+{
+  "name": "bench-1",
+  "model": 1,
+  "seeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+  "scenarios": [
+    {"file": "b01-crossing-20.json", "tags": {"mission": "path", "planning": "online", "world": "dynamic"}, "focus": "2 x 10 drones crossing: avoiding each other"},
+    {"file": "b02-crossing-windy.json", "tags": {"mission": "path", "planning": "online", "world": "dynamic"}, "focus": "the crossing in steady wind and gusts, with GPS drift"},
+    {"file": "b03-crossing-faults.json", "tags": {"mission": "path", "planning": "online", "world": "dynamic"}, "focus": "the crossing with GPS dropouts, missed neighbours, radio loss and one drone failure"},
+    {"file": "b04-four-way-40.json", "tags": {"mission": "path", "planning": "online", "world": "dynamic"}, "focus": "4 x 10 drones crossing through the centre"},
+    {"file": "b05-crossing-100.json", "tags": {"mission": "path", "planning": "online", "world": "dynamic"}, "focus": "4 x 25 drones crossing: scale"},
+    {"file": "b06-corridor.json", "tags": {"mission": "path", "planning": "online", "world": "dynamic"}, "focus": "2 x 8 drones through a narrow gap: obstacles and other drones"},
+    {"file": "b07-slalom.json", "tags": {"mission": "path", "planning": "offline", "world": "static"}, "focus": "one drone, obstacles, 3 waypoints"},
+    {"file": "b08-maze-range.json", "tags": {"mission": "path", "planning": "online", "world": "static"}, "focus": "one drone with a range finder in a maze"},
+    {"file": "b09-flock-goal-20.json", "tags": {"mission": "distribution", "planning": "online", "world": "dynamic"}, "focus": "20 drones to one shared goal area"},
+    {"file": "b10-coverage-8.json", "tags": {"mission": "coverage", "planning": "online", "world": "dynamic"}, "focus": "area coverage with a jamming zone"},
+    {"file": "b11-ground-fleet.json", "tags": {"mission": "path", "planning": "online", "world": "static"}, "focus": "a fleet on the ground link, part of the area out of range"}
+  ],
+  "tiers": {
+    "open-air": ["b01-crossing-20.json", "b02-crossing-windy.json", "b03-crossing-faults.json", "b04-four-way-40.json", "b05-crossing-100.json", "b09-flock-goal-20.json", "b10-coverage-8.json", "b11-ground-fleet.json"],
+    "obstacles": ["b06-corridor.json", "b07-slalom.json", "b08-maze-range.json"]
+  },
+  "hashes": {
+    "b01-crossing-20.json": "8d1eea7412dcfd6599d47030082904b5f2d3114327ffbf40e983599f4159f969",
+    "b02-crossing-windy.json": "7f96c549fdb886d160944cea83c539626b5b735adaf7b10996ead4666518f4b4",
+    "b03-crossing-faults.json": "9df76d5b3deba9fe613041c58243f863b28ed9dfe11febe577cf4985bb2512e2",
+    "b04-four-way-40.json": "54dfea846781fb70d3cf47b3d8becb45b368e6467b9d4751c987b12e910e8d88",
+    "b05-crossing-100.json": "185f47f2d192fa12f157131b780263d2e687027d1ccf9c4eef64468e679f940a",
+    "b06-corridor.json": "df45c140473f01355fcb8f10c1afa24644c5a24d79caaa2794cda6ce97e2764c",
+    "b07-slalom.json": "9f7dbf0ca12fd7744f583bb6558e46ec3acac4e79ae6b4f5202d29ea3c710a93",
+    "b08-maze-range.json": "bf44606e2d7bfbbceb7f2c85d95f49a59fab952963152c1e8bc8c61bf54dc3c0",
+    "b09-flock-goal-20.json": "31320db4e03739c727508688a20b29b409510012c4feb50567eb4ef77be7b37f",
+    "b10-coverage-8.json": "06eb3551b8dc5f64a7f09a9ec74637c5035766c0ae72c7914efceeda2e426562",
+    "b11-ground-fleet.json": "ebe55af60f786982ef7d3bc521fe13c01ca37e984a08245e1347fb17cfc9ef1f"
+  }
+}

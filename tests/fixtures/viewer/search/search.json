@@ -1,0 +1,43 @@
+{
+ "confirm": "equal",
+ "confirm_mode": "fixed",
+ "rare_rate": 0.05,
+ "budget": 4,
+ "population": 2,
+ "screen_seeds": [
+  101
+ ],
+ "confirm_seeds": 4,
+ "confirm_top": 2,
+ "search_seed": 1,
+ "safety_gap": 1.0,
+ "screen": "fixed",
+ "format": 1,
+ "name": "viewer-fixture",
+ "scenario": "tests/fixtures/viewer/scenario.json",
+ "controller": {
+  "file": "examples/go_to_waypoint.py",
+  "class": "GoToWaypoint",
+  "args": {}
+ },
+ "knobs": [
+  {
+   "name": "wind_x",
+   "type": "float",
+   "path": "/wind/steady/0",
+   "min": 0,
+   "max": 6
+  }
+ ],
+ "git_commit": "54ba08dd0d68f45e90f908522502ff44cd631668",
+ "engine": {
+  "name": "aeroweave-core",
+  "version": "0.2.0",
+  "api_version": 8,
+  "build_info": "g++ 16.2.0 -std=c++17 -O2 -ffp-contract=off, ucrt"
+ },
+ "python": "3.14.3",
+ "workers": 1,
+ "start_time": "2026-11-29T23:26:06-06:00",
+ "run_time_s": 1.2886169999983395
+}

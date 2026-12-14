@@ -1,0 +1,73 @@
+{
+  "note": "acceptance bounds for defense-bench-1 (review 2 C8); re-run examples/freeze_defense_reference.py to refreeze",
+  "margin": 0.25,
+  "seeds": 5,
+  "scenes": {
+    "d01-single.json": {
+      "leak_rate": {
+        "max": 0.25
+      },
+      "tagged_rate": {
+        "min": 0.75
+      },
+      "mota_intruder": {
+        "min": 0.741
+      }
+    },
+    "d02-multi.json": {
+      "leak_rate": {
+        "max": 0.25
+      },
+      "tagged_rate": {
+        "min": 0.75
+      },
+      "mota_intruder": {
+        "min": 0.734
+      }
+    },
+    "d03-among-traffic.json": {
+      "leak_rate": {
+        "max": 0.25
+      },
+      "tagged_rate": {
+        "min": 0.75
+      },
+      "mota_intruder": {
+        "min": 0.741
+      }
+    },
+    "d04-jammed.json": {
+      "leak_rate": {
+        "max": 0.25
+      },
+      "tagged_rate": {
+        "min": 0.75
+      },
+      "mota_intruder": {
+        "min": 0.719
+      }
+    },
+    "d05-sparse-sensors.json": {
+      "leak_rate": {
+        "max": 0.25
+      },
+      "tagged_rate": {
+        "min": 0.75
+      },
+      "mota_intruder": {
+        "min": 0.735
+      }
+    },
+    "d06-dense-sensors.json": {
+      "leak_rate": {
+        "max": 0.25
+      },
+      "tagged_rate": {
+        "min": 0.75
+      },
+      "mota_intruder": {
+        "min": 0.736
+      }
+    }
+  }
+}

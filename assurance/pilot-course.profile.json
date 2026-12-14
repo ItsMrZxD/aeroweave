@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "name": "pilot-course",
+  "note": "The cases the saved P3 pilot is measured on (docs/p5-spec.md, P5f): calm air, a GPS dropout at a drawn time, and gusts.",
+  "scenarios": {"course": "scenarios/assurance/pilot-course-zone.json"},
+  "faults": {
+    "none": null,
+    "dropout": {"format": 1, "seed": 1, "faults": [
+      {"fault": "gps_dropout", "drone": "all", "at": [1.0, 6.0], "duration": 2.0}]},
+    "gusts": {"format": 1, "wind": {"gust_strength": 2.0}}
+  },
+  "strata": [
+    {"name": "calm", "scenario": "course", "faults": "none"},
+    {"name": "dropout", "scenario": "course", "faults": "dropout"},
+    {"name": "gusts", "scenario": "course", "faults": "gusts"}
+  ],
+  "seed": 6000
+}

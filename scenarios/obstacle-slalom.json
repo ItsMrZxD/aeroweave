@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "name": "obstacle-slalom",
+  "tags": {"mission": "path", "planning": "offline", "world": "static"},
+  "world": {"width": 80, "height": 50},
+  "control_hz": 50,
+  "time_limit": 60,
+  "drone_types": {
+    "quad": {
+      "commands": "velocity",
+      "radius": 0.3,
+      "max_speed": 6,
+      "max_accel": 6,
+      "response_time": 0.2,
+      "drag": 0.1,
+      "sensors": {
+        "position_noise": 0.5,
+        "velocity_noise": 0.1,
+        "heading_noise": 0.02
+      }
+    }
+  },
+  "drones": [
+    {"id": 0, "type": "quad", "x": 6, "y": 10, "heading": 0.0}
+  ],
+  "obstacles": [
+    {"type": "rect", "x": 23, "y": 0, "w": 6, "h": 26},
+    {"type": "rect", "x": 4, "y": 28, "w": 8, "h": 6},
+    {"type": "rect", "x": 62, "y": 8, "w": 10, "h": 8},
+    {"type": "polygon", "points": [[40, 24], [52, 24], [52, 50], [46, 50], [46, 30], [40, 30]]}
+  ],
+  "mission": {
+    "waypoints": [
+      {"drone": 0, "x": 26, "y": 38, "radius": 3.0},
+      {"drone": 0, "x": 46, "y": 10, "radius": 3.0},
+      {"drone": 0, "x": 72, "y": 36, "radius": 3.0}
+    ]
+  },
+  "end": {"on_mission_done": true},
+  "pass": {"all_waypoints": true, "max_collisions": 0}
+}

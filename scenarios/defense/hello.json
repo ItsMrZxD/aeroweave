@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "name": "defense-hello",
+  "description": "A fictional field: one defender, one scripted test intruder, one passing drone and one protected zone. Outcomes are geometry only: breach = inside the zone, tag = within the capture radius.",
+  "model": 3,
+  "world": {"width": 80, "height": 60, "ceiling": 30},
+  "control_hz": 50,
+  "time_limit": 20,
+  "teams": {"defender": {}, "intruder": {}, "traffic": {}},
+  "zones": [
+    {"id": "home", "shape": "disc", "x": 65, "y": 30, "r": 8, "z0": 0, "z1": 15}
+  ],
+  "capture_radius": 2.0,
+  "drone_types": {
+    "quad": {
+      "commands": "velocity",
+      "radius": 0.3,
+      "max_speed": 8,
+      "max_accel": 4,
+      "response_time": 0.2,
+      "drag": 0.1,
+      "sensors": {
+        "position_noise": 0.2,
+        "velocity_noise": 0.1,
+        "heading_noise": 0.02
+      },
+      "baro_noise": 0.1,
+      "battery": {"hover_drain": 0.005}
+    }
+  },
+  "drones": [
+    {"id": 0, "type": "quad", "team": "defender", "x": 50, "y": 15, "z": 5.0},
+    {"id": 1, "type": "quad", "team": "intruder", "x": 5, "y": 30, "z": 8.0},
+    {"id": 2, "type": "quad", "team": "traffic", "x": 10, "y": 43, "z": 10.0}
+  ],
+  "mission": {
+    "waypoints": [
+      {"drone": 2, "x": 75, "y": 43, "z": 10.0, "radius": 1.5}
+    ]
+  },
+  "pass": {"all_waypoints": false, "max_collisions": 0}
+}

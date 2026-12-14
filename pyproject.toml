@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aeroweave"
+version = "0.1.0"
+description = "Virtual laboratory for autonomous systems"
+requires-python = ">=3.10"
+dependencies = []
+
+# Meant for `pip install -e .`: the engine DLL stays in build/, next to python/.
+[project.scripts]
+aeroweave-experiment = "aeroweave.experiment:main"
+aeroweave-search = "aeroweave.search:main"
+aeroweave-mcap = "aeroweave.mcap:main"
+
+[tool.setuptools.packages.find]
+where = ["python"]
+include = ["aeroweave*"]

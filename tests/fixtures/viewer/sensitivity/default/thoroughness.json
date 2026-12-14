@@ -1,0 +1,88 @@
+{
+ "tags": {
+  "covered": {
+   "mission": [],
+   "planning": [],
+   "world": []
+  },
+  "not_covered": {
+   "mission": [
+    "path",
+    "distribution",
+    "coverage",
+    "formation"
+   ],
+   "planning": [
+    "online",
+    "offline"
+   ],
+   "world": [
+    "static",
+    "dynamic"
+   ]
+  }
+ },
+ "untagged_scenarios": [
+  "viewer-sensitivity"
+ ],
+ "conditions": {
+  "covered": [],
+  "not_covered": [
+   "obstacles",
+   "wind",
+   "gusts",
+   "wind_zones",
+   "jamming",
+   "ground_link",
+   "range_finder",
+   "battery",
+   "turn_drones",
+   "neighbour_sensor",
+   "radio",
+   "gps_drift",
+   "neighbour_miss",
+   "velocity_bias",
+   "heading_drift",
+   "slow_position",
+   "range_errors"
+  ]
+ },
+ "faults": {
+  "covered": [],
+  "not_covered": [
+   "gps_dropout",
+   "gps_noise",
+   "compass_drift",
+   "range_dead_beam",
+   "radio_loss",
+   "radio_delay",
+   "ground_link_loss",
+   "motor_weak",
+   "drone_failure",
+   "battery_drain",
+   "gps_jump",
+   "range_burst"
+  ],
+  "seen": []
+ },
+ "causes": {
+  "covered": [],
+  "not_covered": [
+   "controller_error",
+   "drone_failure",
+   "battery_empty",
+   "missed_neighbour",
+   "gps_error",
+   "gps_noisy",
+   "neighbour_error",
+   "messages_lost",
+   "stale_ground_info",
+   "command_not_followed",
+   "budget_overrun",
+   "fault_active",
+   "saw_it_coming",
+   "static_obstacle",
+   "unexplained"
+  ]
+ }
+}

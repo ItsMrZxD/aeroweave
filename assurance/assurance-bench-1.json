@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "name": "assurance-bench-1",
+  "note": "The frozen release smoke test (docs/p5-spec.md, P5f), run by examples/assurance_bench.py. Do not edit the campaigns or their inputs; make assurance-bench-2.",
+  "campaigns": [
+    {"id": "courier-gate", "kind": "regression",
+     "profile": "profiles/regression-round.json", "specs": "specs/regression.json",
+     "spec": "no-fly", "rate_seeds": [8000, 8019], "expect": {"verdict": "regression"},
+     "inputs": ["profiles/regression-round.json", "specs/regression.json",
+                "scenarios/assurance/no-fly-round.json", "examples/couriers.py"]},
+    {"id": "defense-pipeline", "kind": "defense",
+     "specs": "specs/defense.json",
+     "scenarios": ["scenarios/defense/single.json", "scenarios/defense/among-traffic.json"],
+     "seeds": [9000, 9019],
+     "inputs": ["specs/defense.json", "scenarios/defense/single.json",
+                "scenarios/defense/among-traffic.json"]},
+    {"id": "pilot-course", "kind": "pilot",
+     "policy": "models/pilot-course.json", "profile": "assurance/pilot-course.profile.json",
+     "specs": "assurance/pilot-course.specs.json", "seeds_per_stratum": 20,
+     "inputs": ["models/pilot-course.json", "tools/load_policy.py",
+                "assurance/pilot-course.profile.json", "assurance/pilot-course.specs.json",
+                "scenarios/assurance/pilot-course-zone.json"]}
+  ],
+  "hashes": {
+    "profiles/regression-round.json": "ef69789762ac3497c8c688e4a127b4a3dfe08b2881e18e35004a14f643cfb4c9",
+    "specs/regression.json": "21d88f4130044f851ccedd0c0d885d7cc46d8a179340af9e82209b283b8a12e4",
+    "scenarios/assurance/no-fly-round.json": "5e3059b54cc7b38ded2e3e81c6fa10dcc3bc7c879ae5f344d53874007224d911",
+    "examples/couriers.py": "1c6181804df3d5dcab84f6105b8e4787ef246ccbe3743396fe412aea4e5bd8af",
+    "specs/defense.json": "fb972938dfab4ffcdce45b465e4fbed633625cbc42f3a328c3445ca34a38637d",
+    "scenarios/defense/single.json": "a46eb092854d315556aa8e9083dc82de4b189d03ccab612e02a07c620a6ee0f0",
+    "scenarios/defense/among-traffic.json": "c1c5a3e7527796179c686782c8026d6635fda60d29c9ef09d6d2ad2db9565a78",
+    "models/pilot-course.json": "8b4c90bb2dd00926621c7ba1838cbebc037bab582178917dcc4defb8b02df167",
+    "tools/load_policy.py": "c189d1b5a693a2428c019bd9591b8371cb452ed5bbb45eb9ca69244edf066cb7",
+    "assurance/pilot-course.profile.json": "a58ac7e6f04d17523d529e93b753db5eea27169618bec65b29a470c78363eeec",
+    "assurance/pilot-course.specs.json": "72c4e3ee861c6f911b75c79b1a3a174b7e7831cb9157dfb3619f1c90d8e52749",
+    "scenarios/assurance/pilot-course-zone.json": "94f60bb8a27cac049c5585b5fd2d95775f30cecc7a099703a8ecef560839a261"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "specs": [
+    {"id": "separation", "requirement": "REQ-SEP-1",
+     "description": "Drones stay at least 2 m apart.",
+     "stl": {"op": "always",
+             "arg": {"op": ">=", "signal": "separation", "value": 2.0}}},
+
+    {"id": "keep-out", "requirement": "REQ-ZONE-1",
+     "description": "No drone enters the tower's keep-out zone.",
+     "stl": {"op": "always",
+             "arg": {"op": ">=", "signal": {"name": "zone_clearance", "zones": "tower"},
+                     "value": 0.0}}},
+
+    {"id": "geofence", "requirement": "REQ-ZONE-2",
+     "description": "Drones stay at least 1 m inside the flying area.",
+     "stl": {"op": "always",
+             "arg": {"op": ">=",
+                     "signal": {"name": "geofence_margin",
+                                "zones": {"id": "area", "shape": "box",
+                                          "x": 0, "y": 0, "w": 60, "h": 40}},
+                     "value": 1.0}}},
+
+    {"id": "altitude", "requirement": "REQ-ALT-1",
+     "description": "Drones stay between 5 m and 15 m until both waypoints are reached.",
+     "stl": {"op": "until",
+             "left": {"op": ">=",
+                      "signal": {"name": "altitude_margin", "lo": 5, "hi": 15},
+                      "value": 0.0},
+             "right": {"op": ">=", "signal": "waypoints_reached", "value": 1.5},
+             "interval": [0, 25]}},
+
+    {"id": "speed", "requirement": "REQ-LIM-1",
+     "description": "No drone flies faster than 5 m/s.",
+     "stl": {"op": "always", "arg": {"op": "<=", "signal": "speed", "value": 5.0}}},
+
+    {"id": "turn-rate", "requirement": "REQ-LIM-2",
+     "description": "No drone under way turns faster than 3 rad/s.",
+     "stl": {"op": "always", "arg": {"op": "<=", "signal": {"name": "turn_rate", "min_speed": 0.5},
+                     "value": 3.0}}},
+
+    {"id": "battery", "requirement": "REQ-BAT-1",
+     "description": "No battery goes below half.",
+     "stl": {"op": "always", "arg": {"op": ">=", "signal": "battery", "value": 0.5}}},
+
+    {"id": "recovery", "requirement": "REQ-REC-1",
+     "description": "Drone 0 is under way again within 2 s of its GPS coming back.",
+     "stl": {"op": "always",
+             "arg": {"op": "<=",
+                     "signal": {"name": "recovery_time", "fault": "gps_dropout",
+                                "drones": 0,
+                                "ok": {"op": ">=",
+                                       "signal": {"name": "speed", "drones": 0},
+                                       "value": 3.0}},
+                     "value": 2.0}}},
+
+    {"id": "tracking", "requirement": "REQ-TRK-1",
+     "description": "A tracked drone is never without a track within 3 m for over 1 s.",
+     "stl": {"op": "always",
+             "arg": {"op": "<=", "signal": {"name": "track_gap", "gate": 3.0},
+                     "value": 1.0}}},
+
+    {"id": "mission", "requirement": "REQ-MIS-1",
+     "description": "Both waypoints are reached within 25 s.",
+     "stl": {"op": "eventually",
+             "arg": {"op": ">=", "signal": "waypoints_reached", "value": 1.5},
+             "interval": [0, 25]}}
+  ]
+}

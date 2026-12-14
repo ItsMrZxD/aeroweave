@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "name": "bench-1-smoke",
+  "scenarios": {"benchmark": "scenarios/benchmark/bench-1.json"},
+  "controllers": [
+    {"name": "go_to_waypoint", "file": "examples/go_to_waypoint.py", "class": "GoToWaypoint"},
+    {"name": "orca", "file": "examples/orca.py", "class": "Orca"}
+  ],
+  "seeds": {"start": 1, "count": 5},
+  "record": "none"
+}

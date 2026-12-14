@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "specs": [
+    {"id": "no-fly", "requirement": "REQ-NFZ-1",
+     "description": "No drone enters the no-fly zone.",
+     "stl": {"op": "always",
+             "arg": {"op": ">=", "signal": {"name": "zone_clearance", "zones": "no-fly"},
+                     "value": 0.0}}}
+  ]
+}

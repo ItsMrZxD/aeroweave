@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "name": "maze",
+  "model": 3,
+  "tags": {"mission": "path", "planning": "online", "world": "static"},
+  "world": {"width": 56, "height": 38, "ceiling": 20},
+  "control_hz": 50,
+  "time_limit": 300,
+  "obstacles": [
+    {"type": "rect", "x": 0, "y": 0, "w": 56, "h": 2, "_maze": true},
+    {"type": "rect", "x": 0, "y": 6, "w": 26, "h": 2, "_maze": true},
+    {"type": "rect", "x": 30, "y": 2, "w": 2, "h": 6, "_maze": true},
+    {"type": "rect", "x": 36, "y": 6, "w": 2, "h": 2, "_maze": true},
+    {"type": "rect", "x": 42, "y": 6, "w": 8, "h": 2, "_maze": true},
+    {"type": "rect", "x": 0, "y": 12, "w": 2, "h": 2, "_maze": true},
+    {"type": "rect", "x": 12, "y": 12, "w": 2, "h": 2, "_maze": true},
+    {"type": "rect", "x": 24, "y": 12, "w": 14, "h": 2, "_maze": true},
+    {"type": "rect", "x": 54, "y": 2, "w": 2, "h": 12, "_maze": true},
+    {"type": "rect", "x": 18, "y": 12, "w": 2, "h": 6, "_maze": true},
+    {"type": "rect", "x": 0, "y": 18, "w": 2, "h": 2, "_maze": true},
+    {"type": "rect", "x": 12, "y": 18, "w": 8, "h": 2, "_maze": true},
+    {"type": "rect", "x": 24, "y": 18, "w": 14, "h": 2, "_maze": true},
+    {"type": "rect", "x": 42, "y": 8, "w": 2, "h": 12, "_maze": true},
+    {"type": "rect", "x": 48, "y": 8, "w": 2, "h": 12, "_maze": true},
+    {"type": "rect", "x": 54, "y": 18, "w": 2, "h": 2, "_maze": true},
+    {"type": "rect", "x": 6, "y": 12, "w": 2, "h": 12, "_maze": true},
+    {"type": "rect", "x": 6, "y": 24, "w": 14, "h": 2, "_maze": true},
+    {"type": "rect", "x": 30, "y": 24, "w": 20, "h": 2, "_maze": true},
+    {"type": "rect", "x": 54, "y": 24, "w": 2, "h": 2, "_maze": true},
+    {"type": "rect", "x": 30, "y": 26, "w": 2, "h": 4, "_maze": true},
+    {"type": "rect", "x": 6, "y": 30, "w": 8, "h": 2, "_maze": true},
+    {"type": "rect", "x": 24, "y": 20, "w": 2, "h": 12, "_maze": true},
+    {"type": "rect", "x": 30, "y": 30, "w": 8, "h": 2, "_maze": true},
+    {"type": "rect", "x": 42, "y": 30, "w": 8, "h": 2, "_maze": true},
+    {"type": "rect", "x": 54, "y": 30, "w": 2, "h": 2, "_maze": true},
+    {"type": "rect", "x": 0, "y": 24, "w": 2, "h": 12, "_maze": true},
+    {"type": "rect", "x": 18, "y": 26, "w": 2, "h": 10, "_maze": true},
+    {"type": "rect", "x": 42, "y": 32, "w": 2, "h": 4, "_maze": true},
+    {"type": "rect", "x": 0, "y": 36, "w": 56, "h": 2, "_maze": true}
+  ],
+  "drone_types": {
+    "quad": {
+      "commands": "velocity",
+      "radius": 0.3,
+      "max_speed": 6,
+      "max_accel": 4,
+      "response_time": 0.2,
+      "drag": 0.1,
+      "sensors": {"position_noise": 0.3, "velocity_noise": 0.1, "heading_noise": 0.02, "neighbour_range": 8},
+      "baro_noise": 0.1
+    }
+  },
+  "drones": [
+    {"id": 0, "type": "quad", "x": 4, "y": 4, "z": 3, "heading": 0},
+    {"id": 1, "type": "quad", "x": 4, "y": 10, "z": 3, "heading": 0},
+    {"id": 2, "type": "quad", "x": 4, "y": 16, "z": 3, "heading": 0},
+    {"id": 3, "type": "quad", "x": 4, "y": 22, "z": 3, "heading": 0}
+  ],
+  "mission": {
+    "waypoints": [
+      {"drone": 0, "x": 52, "y": 34, "radius": 1.5},
+      {"drone": 1, "x": 52, "y": 28, "radius": 1.5},
+      {"drone": 2, "x": 52, "y": 22, "radius": 1.5},
+      {"drone": 3, "x": 52, "y": 16, "radius": 1.5}
+    ]
+  },
+  "end": {"on_mission_done": true},
+  "pass": {"all_waypoints": true, "max_collisions": 0},
+  "_editor": {"grid": 1, "maze_cell": 2}
+}

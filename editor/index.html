@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEROWEAVE editor</title>
+<link rel="icon" href="data:,">
+<style>
+/* Same colours as the viewer (Sanzo Wada, A Dictionary of Color Combinations, 1933;
+   viewer/index.html, docs/viewer-2-spec.md). */
+:root {
+  /* A: Paper */
+  --bg: #F8F4E9; --raise: #EFE8D6; --line: #E6DCC6; --line-strong: #A58860;
+  --text: #2B2B2B; --muted: #6B6458; --accent: #34454C;
+  --normal: #007190; --crash: #A62C37; --fault: #955A1D; --goal: #417440; --trail: #809093;
+  --s1: #007190; --s2: #4F4086; --s3: #793327; --s4: #00978D;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  /* B: Slate */
+  --bg: #1E2629; --raise: #26313A; --line: #2C383D; --line-strong: #5D7178;
+  --text: #F8F4E9; --muted: #8C9A9F; --accent: #97ACC8;
+  --normal: #78CDD0; --crash: #F48067; --fault: #F3A257; --goal: #96D1AA; --trail: #5D7178;
+  --s1: #78CDD0; --s2: #97ACC8; --s3: #F8B6BA; --s4: #B5DECC;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bg); color: var(--text);
+  font: 13px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums; display: flex; flex-direction: column;
+}
+button, select, input { font: inherit; }
+button, select, input {
+  color: var(--text); background: var(--bg); border: 1px solid var(--line-strong);
+  border-radius: 4px; padding: 4px 8px;
+}
+button, select { cursor: pointer; padding: 4px 12px; }
+button:hover:not(:disabled), select:hover:not(:disabled) { background: var(--raise); }
+button:disabled, select:disabled, input:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+input[type="checkbox"] { accent-color: var(--accent); padding: 0; }
+button[aria-pressed="true"] { background: var(--raise); border-color: var(--accent); }
+[hidden] { display: none !important; }
+header {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+header h1 { font-size: 13px; letter-spacing: .12em; margin: 0; }
+#fileName { color: var(--muted); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.banner { padding: 8px 12px; white-space: pre-wrap; display: flex; gap: 12px; border-bottom: 1px solid var(--line); }
+.banner span { flex: 1; }
+#errorBox { color: var(--crash); }
+#noteBox { color: var(--goal); }
+.banner button { padding: 0 8px; }
+main { flex: 1; display: flex; min-height: 0; }
+#tools { width: 132px; flex: none; border-right: 1px solid var(--line); padding: 8px; overflow-y: auto; }
+#tools h2 { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 12px 0 4px; font-weight: 600; }
+#tools h2:first-child { margin-top: 0; }
+#tools button { display: flex; width: 100%; justify-content: space-between; margin-bottom: 3px; padding: 4px 8px; }
+#tools kbd { color: var(--muted); font: inherit; }
+#stage { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+#canvasWrap { flex: 1; position: relative; min-height: 200px; background: var(--raise); overflow: hidden; }
+#cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+#status { padding: 4px 12px; border-top: 1px solid var(--line); color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
+#status #hint { flex: 1; }
+body.dragging #canvasWrap { outline: 2px dashed var(--accent); outline-offset: -4px; }
+#side { width: 300px; flex: none; border-left: 1px solid var(--line); overflow-y: auto; padding: 0 12px 12px; }
+#side section { border-bottom: 1px solid var(--line); padding: 8px 0 10px; }
+#side h2 { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; font-weight: 600; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; }
+.fld { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.fld > span { font-size: 11px; color: var(--muted); }
+.fld input, .fld select { width: 100%; min-width: 0; }
+.row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+.chk { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+.hint { color: var(--muted); font-size: 12px; margin: 4px 0 0; }
+.warn { color: var(--fault); margin: 2px 0; }
+.ok { color: var(--goal); margin: 2px 0; }
+.bad { color: var(--crash); margin: 2px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AEROWEAVE EDITOR</h1>
+  <span id="fileName"></span>
+  <button id="bNew" title="Start an empty world">New</button>
+  <button id="bImport" title="Open a scenario .json (or drop it on the page)">Import…</button>
+  <input type="file" id="fileIn" accept=".json,application/json" hidden>
+  <button id="bExport" title="Download the scenario .json">Export .json</button>
+  <button id="bUndo" title="Ctrl+Z">Undo</button>
+  <button id="bRedo" title="Ctrl+Y">Redo</button>
+  <button id="bFit" title="F">Fit</button>
+  <button id="bTheme" title="Paper, Slate or follow the system">Theme: auto</button>
+</header>
+<div id="errorBox" class="banner" hidden><span></span><button type="button" aria-label="Close">×</button></div>
+<div id="noteBox" class="banner" hidden><span></span><button type="button" aria-label="Close">×</button></div>
+<main>
+  <nav id="tools" aria-label="Tools"></nav>
+  <div id="stage">
+    <div id="canvasWrap"><canvas id="cv"></canvas></div>
+    <div id="status"><span id="hint"></span><span id="coords"></span><span id="counts"></span></div>
+  </div>
+  <aside id="side">
+    <section id="secSel"></section>
+    <section id="secCheck"></section>
+    <section id="secWorld"></section>
+    <section id="secBand"></section>
+    <section id="secTypes"></section>
+  </aside>
+</main>
+<script src="editor.js"></script>
+</body>
+</html>

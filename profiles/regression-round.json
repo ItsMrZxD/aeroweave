@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "name": "regression-round",
+  "note": "The cases a courier version is gated on (docs/p5-spec.md, P5d): the no-fly round in calm air, with a GPS dropout, and in gusts.",
+  "scenarios": {"round": "scenarios/assurance/no-fly-round.json"},
+  "faults": {
+    "none": null,
+    "dropout": {"format": 1, "seed": 1, "faults": [
+      {"fault": "gps_dropout", "drone": "all", "at": [2.0, 12.0], "duration": 3.0}]},
+    "gusts": {"format": 1, "wind": {"gust_strength": 1.2}}
+  },
+  "strata": [
+    {"name": "calm", "scenario": "round", "faults": "none"},
+    {"name": "dropout", "scenario": "round", "faults": "dropout"},
+    {"name": "gusts", "scenario": "round", "faults": "gusts"}
+  ],
+  "seed": 7000
+}

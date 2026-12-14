@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "name": "pilot-course-zone",
+  "note": "scenarios/3d/pilot-course.json with the pillar also declared as a zone, so a spec can measure the distance to it (docs/p5-spec.md, P5f). Zones change nothing in the engine.",
+  "model": 3,
+  "world": {"width": 60, "height": 40, "ceiling": 20},
+  "control_hz": 20,
+  "time_limit": 20,
+  "obstacles": [
+    {"type": "rect", "x": 22, "y": 16.5, "w": 4, "h": 7}
+  ],
+  "zones": [{"id": "pillar", "shape": "box", "x": 22, "y": 16.5, "w": 4, "h": 7}],
+  "drone_types": {
+    "quad": {
+      "commands": "velocity",
+      "radius": 0.3,
+      "max_speed": 5,
+      "max_accel": 6,
+      "response_time": 0.2,
+      "drag": 0.1,
+      "baro_noise": 0.1,
+      "sensors": {
+        "position_noise": 0.3,
+        "velocity_noise": 0.1,
+        "heading_noise": 0.02,
+        "range": {"beams": 8, "fov": 6.2832, "max_range": 12}
+      }
+    }
+  },
+  "drones": [
+    {"id": 0, "type": "quad", "x": 5, "y": 20, "z": 5, "heading": 0.0}
+  ],
+  "mission": {
+    "waypoints": [
+      {"drone": 0, "x": 45, "y": 20, "z": 5, "radius": 1.5}
+    ]
+  },
+  "end": {"on_mission_done": true},
+  "pass": {"all_waypoints": true, "max_collisions": 0}
+}

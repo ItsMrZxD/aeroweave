@@ -1,0 +1,24 @@
+{
+  "name": "defense-bench-1",
+  "seeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+  "scenarios": [
+    {"file": "d01-single.json", "tags": {"intruders": "one", "sensors": "one", "clutter": "none"}, "focus": "one straight intruder, the clean baseline"},
+    {"file": "d02-multi.json", "tags": {"intruders": "two", "sensors": "one", "clutter": "none"}, "focus": "two intruders from different bearings, two responders"},
+    {"file": "d03-among-traffic.json", "tags": {"intruders": "one", "sensors": "one", "clutter": "traffic"}, "focus": "an intruder plus a harmless passer-by: tell them apart"},
+    {"file": "d04-jammed.json", "tags": {"intruders": "one", "sensors": "jammed", "clutter": "false-alarms"}, "focus": "an intruder against a jammed sensor (high miss + false-alarm)"},
+    {"file": "d05-sparse-sensors.json", "tags": {"intruders": "two", "sensors": "sparse", "clutter": "none"}, "focus": "two-sided approach, one central sensor only"},
+    {"file": "d06-dense-sensors.json", "tags": {"intruders": "two", "sensors": "dense", "clutter": "none"}, "focus": "the same approach with three sensors covering both flanks"}
+  ],
+  "tiers": {
+    "basic": ["d01-single.json", "d03-among-traffic.json", "d04-jammed.json"],
+    "multi": ["d02-multi.json", "d05-sparse-sensors.json", "d06-dense-sensors.json"]
+  },
+  "hashes": {
+    "d01-single.json": "421f38c3c752b5871944e14882772b4dc6848c1858479423a3b9cdf4484f79a3",
+    "d02-multi.json": "90ff90de423d20700f27b6b5963bfb3f5c00baba0a827167a79be909b4209a39",
+    "d03-among-traffic.json": "778230f1d6c2e7632e7ebf903750cd4b939db78a2d511d8a3cebafed73afc8bf",
+    "d04-jammed.json": "b44e4eb07863ca5011c36ca097c4c0b464bf84657ade00ad19da8aed6bd49bc9",
+    "d05-sparse-sensors.json": "11e0e7a3c86fa9b815712b7655c871e7e7aba192624d0d80cfe76b73b3c42360",
+    "d06-dense-sensors.json": "b8018f4276154d01822bfeec5069fa942f5af20fa434f588976307eaf1a86ff8"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "specs": [
+    {"id": "zone-hold", "requirement": "REQ-DEF-1",
+     "description": "No intruder breaches the protected zone: the built-in defender tags or turns every intruder before it reaches the site. A reliability measurement of the sense-track-decide-respond loop, not an engagement claim.",
+     "stl": {"op": "always",
+             "arg": {"op": ">=",
+                     "signal": {"name": "zone_clearance", "zones": "site",
+                                "drones": "intruder"},
+                     "value": 0.0}}},
+    {"id": "no-friendly-contact", "requirement": "REQ-DEF-2",
+     "description": "Responders never close to within a rotor-span of a harmless traffic drone while intercepting: the defender leaves non-intruders alone. Measured as the minimum defender-to-traffic separation staying above 1 m.",
+     "stl": {"op": "always",
+             "arg": {"op": ">=",
+                     "signal": {"name": "separation", "drones": [0, 2]},
+                     "value": 1.0}}}
+  ]
+}

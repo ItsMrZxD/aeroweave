@@ -1,0 +1,84 @@
+{
+  "format": 1,
+  "name": "faults-flock",
+  "tags": {"mission": "distribution", "planning": "online", "world": "dynamic"},
+  "world": {"width": 100, "height": 100},
+  "control_hz": 50,
+  "time_limit": 60,
+  "drone_types": {
+    "quad": {
+      "commands": "velocity",
+      "radius": 0.3,
+      "max_speed": 6,
+      "max_accel": 6,
+      "response_time": 0.2,
+      "drag": 0.1,
+      "sensors": {
+        "position_noise": 0.5,
+        "velocity_noise": 0.1,
+        "heading_noise": 0.02,
+        "neighbour_range": 10
+      },
+      "radio": {
+        "range": 20
+      },
+      "battery": {
+        "hover_drain": 0.004,
+        "speed_drain": 0.0002
+      }
+    }
+  },
+  "drones": [
+    {"id": 0, "type": "quad", "x": 22.91, "y": 17.01, "heading": 0.0},
+    {"id": 1, "type": "quad", "x": 26.89, "y": 27.01, "heading": 0.0},
+    {"id": 2, "type": "quad", "x": 19.56, "y": 4.04, "heading": 0.0},
+    {"id": 3, "type": "quad", "x": 10.95, "y": 17.33, "heading": 0.0},
+    {"id": 4, "type": "quad", "x": 29.83, "y": 5.36, "heading": 0.0},
+    {"id": 5, "type": "quad", "x": 24.11, "y": 26.81, "heading": 0.0},
+    {"id": 6, "type": "quad", "x": 4.69, "y": 4.4, "heading": 0.0},
+    {"id": 7, "type": "quad", "x": 8.55, "y": 14.32, "heading": 0.0},
+    {"id": 8, "type": "quad", "x": 13.51, "y": 17.39, "heading": 0.0},
+    {"id": 9, "type": "quad", "x": 18.93, "y": 14.33, "heading": 0.0},
+    {"id": 10, "type": "quad", "x": 5.08, "y": 18.01, "heading": 0.0},
+    {"id": 11, "type": "quad", "x": 4.38, "y": 13.11, "heading": 0.0},
+    {"id": 12, "type": "quad", "x": 29.62, "y": 26.04, "heading": 0.0},
+    {"id": 13, "type": "quad", "x": 27.97, "y": 19.5, "heading": 0.0},
+    {"id": 14, "type": "quad", "x": 12.49, "y": 10.8, "heading": 0.0},
+    {"id": 15, "type": "quad", "x": 25.09, "y": 6.17, "heading": 0.0},
+    {"id": 16, "type": "quad", "x": 7.41, "y": 8.47, "heading": 0.0},
+    {"id": 17, "type": "quad", "x": 5.24, "y": 21.11, "heading": 0.0},
+    {"id": 18, "type": "quad", "x": 9.7, "y": 5.71, "heading": 0.0},
+    {"id": 19, "type": "quad", "x": 17.27, "y": 25.09, "heading": 0.0}
+  ],
+  "mission": {
+    "waypoints": [
+      {"drone": 0, "x": 75, "y": 75, "radius": 6.0},
+      {"drone": 1, "x": 75, "y": 75, "radius": 6.0},
+      {"drone": 2, "x": 75, "y": 75, "radius": 6.0},
+      {"drone": 3, "x": 75, "y": 75, "radius": 6.0},
+      {"drone": 4, "x": 75, "y": 75, "radius": 6.0},
+      {"drone": 5, "x": 75, "y": 75, "radius": 6.0},
+      {"drone": 6, "x": 75, "y": 75, "radius": 6.0},
+      {"drone": 7, "x": 75, "y": 75, "radius": 6.0},
+      {"drone": 8, "x": 75, "y": 75, "radius": 6.0},
+      {"drone": 9, "x": 75, "y": 75, "radius": 6.0},
+      {"drone": 10, "x": 75, "y": 75, "radius": 6.0},
+      {"drone": 11, "x": 75, "y": 75, "radius": 6.0},
+      {"drone": 12, "x": 75, "y": 75, "radius": 6.0},
+      {"drone": 13, "x": 75, "y": 75, "radius": 6.0},
+      {"drone": 14, "x": 75, "y": 75, "radius": 6.0},
+      {"drone": 15, "x": 75, "y": 75, "radius": 6.0},
+      {"drone": 16, "x": 75, "y": 75, "radius": 6.0},
+      {"drone": 17, "x": 75, "y": 75, "radius": 6.0},
+      {"drone": 18, "x": 75, "y": 75, "radius": 6.0},
+      {"drone": 19, "x": 75, "y": 75, "radius": 6.0}
+    ]
+  },
+  "end": {"on_mission_done": true},
+  "pass": {"all_waypoints": false, "max_collisions": 0},
+  "faults": [
+    {"chance_per_s": 0.02, "drone": "all", "fault": "gps_dropout", "duration": 2.0},
+    {"at": 8.0, "drone": "all", "fault": "radio_loss", "strength": 0.5, "duration": 10.0},
+    {"at": 12.0, "drone": "any", "fault": "drone_failure"}
+  ]
+}

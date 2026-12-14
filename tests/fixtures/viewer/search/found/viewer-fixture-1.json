@@ -1,0 +1,121 @@
+{
+ "format": 1,
+ "name": "viewer-fixture-1",
+ "world": {
+  "width": 40,
+  "height": 30
+ },
+ "control_hz": 50,
+ "time_limit": 3,
+ "wind": {
+  "steady": [
+   5.62381710564547,
+   0
+  ]
+ },
+ "obstacles": [
+  {
+   "type": "rect",
+   "x": 13,
+   "y": 12,
+   "w": 3,
+   "h": 6
+  }
+ ],
+ "drone_types": {
+  "quad": {
+   "radius": 0.4,
+   "max_speed": 6,
+   "max_accel": 4,
+   "sensors": {
+    "position_noise": 0.3,
+    "neighbour_range": 15,
+    "range": {
+     "beams": 8
+    }
+   },
+   "radio": {
+    "range": 30,
+    "loss": 0.2
+   }
+  }
+ },
+ "drones": [
+  {
+   "id": 0,
+   "type": "quad",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "id": 1,
+   "type": "quad",
+   "x": 5,
+   "y": 25
+  },
+  {
+   "id": 2,
+   "type": "quad",
+   "x": 10,
+   "y": 15
+  }
+ ],
+ "mission": {
+  "waypoints": [
+   {
+    "drone": 0,
+    "x": 14,
+    "y": 5,
+    "radius": 1.5
+   },
+   {
+    "drone": 1,
+    "x": 14,
+    "y": 25,
+    "radius": 1.5
+   },
+   {
+    "drone": 2,
+    "x": 30,
+    "y": 15,
+    "radius": 1.5
+   }
+  ]
+ },
+ "faults": [
+  {
+   "at": 0.5,
+   "drone": 0,
+   "fault": "gps_jump",
+   "duration": 1.0
+  },
+  {
+   "at": 1.0,
+   "drone": 1,
+   "fault": "range_burst",
+   "duration": 1.0,
+   "beam": 2
+  }
+ ],
+ "pass": {
+  "all_waypoints": true,
+  "max_collisions": 0
+ },
+ "model": 2,
+ "tags": {},
+ "found_by": {
+  "search": "viewer-fixture",
+  "method": "ga",
+  "genes": [
+   0.9373028509409117
+  ],
+  "knobs": {
+   "wind_x": 5.62381710564547
+  },
+  "failure_rate": 1.0,
+  "ci": [
+   0.5100999795960008,
+   1.0
+  ]
+ }
+}
