@@ -5,6 +5,10 @@
 <p align="center"><b>A virtual laboratory for testing autonomous drone and swarm algorithms.</b></p>
 
 <p align="center">
+  <a href="media/aeroweave-launch.mp4">▶ Watch the launch video</a>
+</p>
+
+<p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-blue.svg" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/deps-no%20third--party-brightgreen.svg" alt="No third-party dependencies">
