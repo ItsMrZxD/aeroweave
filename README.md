@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/python-3.10%2B-blue.svg" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/deps-no%20third--party-brightgreen.svg" alt="No third-party dependencies">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey.svg" alt="Windows | Linux">
-  <a href="https://github.com/ItsMrZxD/aeroweave-public/actions/workflows/ci.yml"><img src="https://github.com/ItsMrZxD/aeroweave-public/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/ItsMrZxD/aeroweave/actions/workflows/ci.yml"><img src="https://github.com/ItsMrZxD/aeroweave/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 </p>
 
 You write a drone controller in Python. A fast C++ engine flies one drone or a whole
