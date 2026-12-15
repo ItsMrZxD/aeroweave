@@ -195,8 +195,10 @@ class TestResolver(unittest.TestCase):
         root.mkdir()
         outside = self.tmp / "outside.json"
         outside.write_text("{}", encoding="utf-8")
-        for path in ("../outside.json", "a/../../outside.json", str(outside),
-                     "\\\\no-such-host\\share\\p.json"):
+        paths = ["../outside.json", "a/../../outside.json", str(outside)]
+        if os.name == "nt":          # a UNC path is absolute (and escapes root) only on Windows
+            paths.append("\\\\no-such-host\\share\\p.json")
+        for path in paths:
             with self.subTest(path):
                 with self.assertRaisesRegex(ScenarioError, "leaves the folder"):
                     attacker_factories(single({"intruder": {"policy": path}}),
