@@ -2,7 +2,6 @@
 obstacle or the world edge. Hand-built cases first, then the real engine (build
 it first: build.ps1)."""
 
-import math
 import pathlib
 import sys
 import unittest

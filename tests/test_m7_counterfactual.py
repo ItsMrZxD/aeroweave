@@ -285,6 +285,12 @@ class TestRules(unittest.TestCase):
         self.assertEqual(two[0].neighbours[0], one[0].neighbours[2])
         self.assertEqual(two[1], one[1])
         self.assertEqual((two[0].x, two[0].heading), (one[0].x, one[0].heading))
+        # Model 3: how far above or below a neighbour is, and how fast that changes.
+        high = [Obs(0, 0xF, 10, 20, 1, 2, 0.5, 1,
+                    (Neighbour(1, 1.0, 2.0, 3.0, 4.0, 0.5, 3.0, -0.5),), z=7.0)]
+        three = Jitter(7, 0, 0)(5, high)[0]
+        self.assertEqual(three.neighbours[0][6:], (3.0, -0.5))
+        self.assertEqual(three.z, 7.0)
         # The size of it.
         added = {"x": [], "vy": [], "heading": [], "dx": [], "dvy": []}
         for step in range(4000):

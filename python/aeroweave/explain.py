@@ -266,13 +266,26 @@ def _threat(case):
         return case.hit
     me_id = case.failure.drone
     best, who = math.inf, -1
+    hypot = math.hypot
     for step in case.window:
         me = step.truth[me_id]
+        x, y, vx, vy, radius = me.x, me.y, me.vx, me.vy, me.radius
         for i, other in step.truth.items():
-            if i != me_id and other.status == DRONE_ACTIVE:
-                left = _time_to_contact(me, other)
-                if left is not None and (left < best or (left == best and i < who)):
-                    best, who = left, i
+            if i == me_id or other.status != DRONE_ACTIVE:
+                continue
+            # _time_to_contact(me, other), written out: a swarm asks it for every
+            # drone at every step.
+            dx, dy = other.x - x, other.y - y
+            distance = hypot(dx, dy)
+            if distance <= 0.0:
+                left = 0.0
+            else:
+                closing = -(dx * (other.vx - vx) + dy * (other.vy - vy)) / distance
+                if closing <= 0.0:
+                    continue
+                left = max(0.0, distance - radius - other.radius) / closing
+            if left < best or (left == best and i < who):
+                best, who = left, i
     return who
 
 
@@ -410,9 +423,10 @@ class _Spread:
         if count < self.need:
             return 0.0
         total = 0.0
-        for axis in (1, 2):
-            mean = sum(s[axis] for s in samples) / count
-            total += sum((s[axis] - mean) ** 2 for s in samples)
+        _t, xs, ys = zip(*samples)
+        for values in (xs, ys):
+            mean = sum(values) / count
+            total += sum([(v - mean) ** 2 for v in values])
         return math.sqrt(total / (2 * count))
 
 

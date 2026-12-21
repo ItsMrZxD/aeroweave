@@ -24,10 +24,8 @@ import json
 import random
 import tempfile
 from dataclasses import dataclass
-from pathlib import Path
 
 from .defense_metrics import defense_metrics
-from .scenario import scenario_hash
 from .search import FOUND, build_scenario, gene_count, generation_seeds, knob_values
 from .teams import TeamRunner
 

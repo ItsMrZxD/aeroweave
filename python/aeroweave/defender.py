@@ -40,7 +40,7 @@ through the engine radio model, which is future work.
 
 import json
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from .command import Command
 from .controller import DroneController

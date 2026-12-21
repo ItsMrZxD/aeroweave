@@ -250,6 +250,8 @@ python examples/defend.py            # defenders vs. a scripted intruder
 python examples/defense_bench.py     # the frozen defense benchmark, with 95% CIs
 ```
 
+More in the [defense lab guide](docs/guide.md#15-defense-lab).
+
 **Bring your own everything.** A controller is just a Python class — drop in your own for a
 drone, the whole fleet, or an intruder. A trained policy file loads the same way
 (`tools/load_policy.py`). To run your own attacker against the defense lab, add an

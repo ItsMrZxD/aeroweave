@@ -1,20 +1,22 @@
 """Defend the barn: a swarm battle over the imported farm world.
 
     python examples/defend_the_barn.py [--seed N] [--attackers A] [--defenders D]
+                                        [--mode capture|kamikaze] [--save]
 
 The protected zone is the airspace column above the barn in the centre of
 `worlds/farm-and-barn.json`. A ring of built-in defender interceptors guards it;
 a swarm of scripted intruders converges on it from every bearing. Everything flies
 at ~26 m, clear of the 22 m-tall farm structures, so the fight is an aerial defense
 over the 3D farm. Writes a run folder for the viewer and prints who got through and
-who was tagged.
+who was tagged. With --save the scenario also goes to scenarios/defense/farm-barn.json.
 """
 
+import argparse
 import json
 import math
 import sys
 
-import common  # noqa: F401 -- puts python/ on the import path
+import common  # also puts python/ on the import path
 
 from aeroweave import StraightApproach, TeamDefender, TeamRunner
 
@@ -94,22 +96,27 @@ def build_scenario(n_def, n_atk):
 
 
 def main(argv=None):
-    args = sys.argv[1:] if argv is None else list(argv)
-    def opt(name, default):
-        return int(args[args.index(name) + 1]) if name in args else default
-    seed = opt("--seed", 0)
-    n_atk = opt("--attackers", 12)
-    n_def = opt("--defenders", 10)
-    # "capture" (default): a tag stops the intruder, the defender flies on.
-    # "kamikaze": the intercepting defender is spent too (both set down).
-    mode = args[args.index("--mode") + 1] if "--mode" in args else "capture"
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--attackers", type=int, default=12)
+    p.add_argument("--defenders", type=int, default=10)
+    p.add_argument("--mode", choices=("capture", "kamikaze"), default="capture",
+                   help="capture: a tag stops the intruder, the defender flies on. "
+                        "kamikaze: the defender is spent too (both set down)")
+    p.add_argument("--save", action="store_true",
+                   help="also write the scenario to scenarios/defense/farm-barn.json")
+    args = p.parse_args(argv)
+    seed, n_atk, n_def, mode = args.seed, args.attackers, args.defenders, args.mode
+    if n_atk < 1 or n_def < 1:
+        p.error("at least one attacker and one defender")
 
     scenario = build_scenario(n_def, n_atk)
     scenario["intercept"] = mode
-    path = "scenarios/defense/farm-barn.json"
-    with open(path, "w") as f:
-        json.dump(scenario, f, indent=2)
-    print(f"wrote {path}: {n_def} defenders vs {n_atk} attackers over the barn")
+    print(f"{n_def} defenders vs {n_atk} attackers over the barn")
+    if args.save:
+        path = common.ROOT / "scenarios" / "defense" / "farm-barn.json"
+        path.write_text(json.dumps(scenario, indent=2), encoding="utf-8", newline="\n")
+        print(f"wrote {path.relative_to(common.ROOT)}")
 
     # Attackers set off in three staggered waves so the fight unfolds.
     starts = {n_def + j: 0.5 * (j % 3) for j in range(n_atk)}
@@ -119,7 +126,7 @@ def main(argv=None):
 
     defender = TeamDefender()
     result = TeamRunner({"defender": defender.factory, "intruder": intruder}).run(
-        scenario, seed=seed, hooks=[defender], runs_dir="runs")
+        scenario, seed=seed, hooks=[defender], runs_dir=common.ROOT / "runs")
 
     got = sorted(result.got_through)
     tagged = result.tagged
@@ -135,4 +142,4 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(common.main(main))

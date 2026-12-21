@@ -41,13 +41,17 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+class Server(http.server.ThreadingHTTPServer):
+    request_queue_size = 128        # see test_viewer.py
+
+
 class Editor:
     """A static server on the repo and a way to run the page in Chrome."""
 
     def __init__(self, chrome):
         self.chrome = chrome
         handler = functools.partial(Quiet, directory=str(ROOT))
-        self.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        self.server = Server(("127.0.0.1", 0), handler)
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
 
     def close(self):

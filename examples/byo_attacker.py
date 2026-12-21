@@ -17,9 +17,10 @@ below is deliberately trivial (a straight run with a fixed sideways nudge); it i
 template for your own code, not a capable attack. The defender tags it either way.
 """
 
+import argparse
 import sys
 
-import common  # noqa: F401  -- puts python/ on the import path
+import common  # also puts python/ on the import path
 
 from aeroweave import StraightApproach, TeamDefender, TeamRunner
 from aeroweave.command import Command
@@ -40,7 +41,7 @@ class Swerver(StraightApproach):
         return Command.velocity(command.a, command.b - self.drift, command.c)  # sideways push
 
 
-def run_one(scenario, controllers, attackers, seed, runs_dir="runs"):
+def run_one(scenario, controllers, attackers, seed, runs_dir=common.ROOT / "runs"):
     defender = TeamDefender()
     result = TeamRunner({"defender": defender.factory, **controllers}).run(
         scenario, seed=seed, hooks=[defender], attackers=attackers, runs_dir=runs_dir)
@@ -55,18 +56,19 @@ def show(label, result):
 
 
 def main(argv=None):
-    args = sys.argv[1:] if argv is None else list(argv)
-    seed = int(args[args.index("--seed") + 1]) if "--seed" in args else 0
-    scene = "scenarios/defense/single.json"
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--seed", type=int, default=0)
+    seed = p.parse_args(argv).seed
+    scenes = common.ROOT / "scenarios" / "defense"
 
     # A. Python API: hand the attacker class straight to TeamRunner.
-    a = run_one(scene, {"intruder": Swerver}, attackers=False, seed=seed)
+    a = run_one(scenes / "single.json", {"intruder": Swerver}, attackers=False, seed=seed)
     show("A  python-api Swerver", a)
 
     # B. Scenario JSON: the "attackers" block in defense-byo-attacker.json names a
     #    built-in CurvedApproach. It is a "code" entry, so the lab imports Python to
     #    build it -- allowed only because we pass attackers="allow".
-    b = run_one("scenarios/defense/byo-attacker.json", {}, attackers="allow", seed=seed)
+    b = run_one(scenes / "byo-attacker.json", {}, attackers="allow", seed=seed)
     show("B  json-block CurvedApproach", b)
 
     print("\nBoth intruders were supplied by us, not by the built-in runner, and the "
@@ -75,4 +77,4 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(common.main(main))

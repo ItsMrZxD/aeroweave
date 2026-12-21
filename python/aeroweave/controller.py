@@ -32,6 +32,8 @@ MAX_NOTE_NUMBERS = 16       # length of a list value
 
 
 def _number(value):
+    if type(value) is float and math.isfinite(value):     # nearly always
+        return value
     if isinstance(value, int) and not isinstance(value, bool):
         return int(value)
     if isinstance(value, float) and math.isfinite(value):

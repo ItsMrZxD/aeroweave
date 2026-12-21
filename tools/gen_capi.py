@@ -16,6 +16,7 @@ Pointers: const char* -> c_char_p, void* and opaque* -> c_void_p,
 T* -> POINTER(T).
 """
 
+import argparse
 import re
 from pathlib import Path
 
@@ -165,6 +166,7 @@ def generate(text):
 
 
 def main():
+    argparse.ArgumentParser(description=__doc__.splitlines()[0]).parse_args()
     text = generate(HEADER.read_text(encoding="utf-8"))
     OUTPUT.write_text(text, encoding="utf-8", newline="\n")
     print(f"wrote {OUTPUT.relative_to(ROOT)}")

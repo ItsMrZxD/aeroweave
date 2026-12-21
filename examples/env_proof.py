@@ -10,6 +10,7 @@
    flies the same path as the env
 """
 
+import argparse
 import hashlib
 import json
 import random
@@ -68,6 +69,7 @@ def episode(env, seed, policy):
 
 
 def main():
+    argparse.ArgumentParser(description=__doc__.splitlines()[0]).parse_args()
     scenario = simple_scenario()
     env = AeroEnv(scenario)
     print("1. random policy, determinism")

@@ -11,6 +11,7 @@ then flags any run that drifts outside them. Re-run to re-freeze after an *inten
 behaviour change.
 """
 
+import argparse
 import json
 import sys
 import tempfile
@@ -18,23 +19,25 @@ import tempfile
 import common  # also puts python/ on the import path
 
 from aeroweave.defense_metrics import aggregate
-from defense_bench import BENCH, score_scene
+from defense_bench import BENCH, FOLDER, REFERENCE, score_scene
 
 MARGIN = 0.25
-REFERENCE = "scenarios/benchmark/defense-bench-1-reference.json"
 
 
 def main(argv=None):
-    args = sys.argv[1:] if argv is None else list(argv)
-    nseeds = int(args[args.index("--seeds") + 1]) if "--seeds" in args else 5
-    manifest = json.loads(open(BENCH, encoding="utf-8").read())
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--seeds", type=int, default=5, metavar="N",
+                   help="how many of the benchmark's seeds to fly (default 5)")
+    nseeds = p.parse_args(argv).seeds
+    if nseeds < 1:
+        p.error("--seeds must be at least 1")
+    manifest = json.loads(BENCH.read_text(encoding="utf-8"))
     seeds = manifest["seeds"][:nseeds]
-    folder = "scenarios/benchmark/"
 
     scenes = {}
     with tempfile.TemporaryDirectory() as runs:
         for entry in manifest["scenarios"]:
-            summaries = aggregate(score_scene(folder + entry["file"], seeds, runs))
+            summaries = aggregate(score_scene(FOLDER / entry["file"], seeds, runs))
             bounds = {}
             leak = summaries["leak_rate"]["mean"]
             if leak is not None:
@@ -50,9 +53,9 @@ def main(argv=None):
                            "re-run examples/freeze_defense_reference.py to refreeze",
                    "margin": MARGIN, "seeds": nseeds, "scenes": scenes}, f, indent=2)
         f.write("\n")
-    print(f"wrote {REFERENCE} for {len(scenes)} scenes (seeds={nseeds}, margin={MARGIN})")
+    print(f"wrote {REFERENCE.relative_to(common.ROOT)} for {len(scenes)} scenes (seeds={nseeds}, margin={MARGIN})")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(common.main(main))

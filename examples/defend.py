@@ -11,6 +11,7 @@ responders did the tagging:
 All abstract: a "tag" is only closeness. Run folders are written for the viewer.
 """
 
+import argparse
 import sys
 
 import common  # also puts python/ on the import path
@@ -27,15 +28,16 @@ def traffic():
     return ScriptedPath(points=[(10, 50, 10.0)], speed=5.0)
 
 
+FOLDER = common.ROOT / "scenarios" / "defense"
 SCENES = (
-    ("single", "scenarios/defense/single.json", {"intruder": intruder}),
-    ("among-traffic", "scenarios/defense/among-traffic.json",
+    ("single", FOLDER / "single.json", {"intruder": intruder}),
+    ("among-traffic", FOLDER / "among-traffic.json",
      {"intruder": intruder, "traffic": traffic}),
-    ("two-intruders", "scenarios/defense/two-intruders.json", {"intruder": intruder}),
+    ("two-intruders", FOLDER / "two-intruders.json", {"intruder": intruder}),
 )
 
 
-def defend(scenario, controllers, seed=0, runs_dir="runs"):
+def defend(scenario, controllers, seed=0, runs_dir=common.ROOT / "runs"):
     """Run one defense scenario with the built-in defender. -> (TeamDefender, TeamResult)."""
     defender = TeamDefender()
     result = TeamRunner({"defender": defender.factory, **controllers}).run(
@@ -44,8 +46,9 @@ def defend(scenario, controllers, seed=0, runs_dir="runs"):
 
 
 def main(argv=None):
-    args = sys.argv[1:] if argv is None else list(argv)
-    seed = int(args[args.index("--seed") + 1]) if "--seed" in args else 0
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--seed", type=int, default=0)
+    seed = p.parse_args(argv).seed
     for name, scenario, controllers in SCENES:
         d, r = defend(scenario, controllers, seed)
         responders = len(set(r.tagged.values()))
@@ -56,4 +59,4 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(common.main(main))

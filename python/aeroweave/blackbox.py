@@ -57,7 +57,7 @@ from itertools import islice
 from . import explain
 from .command import Command
 from .types import (CMD_NONE, CMD_TURN, DRONE_ACTIVE, EV_COLLISION, EV_DRONE_LOST,
-                    EV_FAULT, EV_FAULT_END, FAULT_NAMES, HIT_DRONE, LOST_NAMES)
+                    EV_FAULT, EV_FAULT_END, FAULT_NAMES, LOST_NAMES)
 
 AFTER = 1.0           # s a drone's buffer runs on after a trigger
 OTHERS_RADIUS = 20.0  # m, for a drone without a neighbour sensor

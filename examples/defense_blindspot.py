@@ -17,6 +17,7 @@ docs/review-2-response.md C1/C2):
 With --save the found scenario is written to scenarios/found/.
 """
 
+import argparse
 import copy
 import json
 import sys
@@ -28,7 +29,7 @@ from aeroweave import StraightApproach, TeamDefender, TeamRunner
 from aeroweave.defense_metrics import compare, defense_metrics
 from aeroweave.defense_search import defense_search
 
-SEARCH = "searches/defense-blindspot.json"
+SEARCH = common.ROOT / "searches" / "defense-blindspot.json"
 
 
 def intruder():
@@ -52,15 +53,18 @@ def _score(scenario, seeds, runs_dir):
 
 
 def main(argv=None):
-    args = sys.argv[1:] if argv is None else list(argv)
-    save = "--save" in args
-    cfg = json.loads(open(SEARCH, encoding="utf-8").read())
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--save", action="store_true",
+                   help="write the found scenario to scenarios/found/")
+    save = p.parse_args(argv).save
+    cfg = json.loads(SEARCH.read_text(encoding="utf-8"))
     confirm = _seeds(cfg["confirm_seeds"])
     holdout = _seeds(cfg.get("holdout_seeds", {"start": 300, "count": len(confirm)}))
 
+    base = common.ROOT / cfg["base"]
     print(f"Searching {cfg['base']} for a blind spot "
           f"(budget {cfg['budget']}, seed {cfg['search_seed']}) ...")
-    spot = defense_search(cfg["base"], cfg["knobs"], TeamDefender,
+    spot = defense_search(base, cfg["knobs"], TeamDefender,
                           {"intruder": intruder}, search_seed=cfg["search_seed"],
                           budget=cfg["budget"], screen_seeds=cfg["screen_seeds"],
                           confirm_seeds=confirm, leak_threshold=cfg["leak_threshold"],
@@ -85,7 +89,9 @@ def main(argv=None):
     a = sum(m["leak_rate"] for m in after.values()) / len(after)
     c = compare(before, after, metrics=("leak_rate",))["leak_rate"]
     verdict = "significant" if c["significant"] else "not significant"
-    mcnemar = f", exact McNemar p={c['p_mcnemar']:.4f}" if c["p_mcnemar"] is not None else ""
+    p = c["p_mcnemar"]
+    mcnemar = ("" if p is None else ", exact McNemar p"
+               + ("<0.0001" if p < 0.0001 else f"={p:.4f}"))
     print(f"  held-out seeds {holdout[0]}..{holdout[-1]} (disjoint from the search)")
     print(f"  leak_rate  before {b:.2f}  ->  after {a:.2f}")
     print(f"  paired before - after = {c['mean']:+.2f} "
@@ -115,4 +121,4 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(common.main(main))

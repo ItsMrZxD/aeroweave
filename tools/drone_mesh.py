@@ -53,8 +53,8 @@ def build(path):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser()
-    ap.add_argument("model")
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("model", help="a GLB, glTF, STL or OBJ file")
     ap.add_argument("-o", "--output", default=str(ROOT / "viewer" / "drone-mesh.js"))
     args = ap.parse_args(argv)
     data, n = build(args.model)

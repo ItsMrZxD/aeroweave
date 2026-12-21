@@ -8,7 +8,7 @@ All commands and samples run from the repository root. The Python samples need `
 $env:PYTHONPATH = "python"
 ```
 
-Contents: [What it is and is not](#what-aeroweave-is-and-is-not) · [1 Concepts](#1-concepts) · [2 Controllers](#2-writing-a-controller) · [3 Scenarios](#3-scenario-files) · [4 Running](#4-running) · [5 Faults and hooks](#5-faults-and-hooks) · [6 Experiments](#6-experiments) · [7 Failure search](#7-failure-search) · [8 Viewer](#8-viewer) · [9 Examples](#9-example-controllers) · [10 Troubleshooting](#10-troubleshooting) · [11 Tests and CI](#11-tests-and-ci) · [12 Training](#12-training-environment-p3a) · [13 Assurance](#13-assurance-layer) · [14 Phase-0 findings](#14-phase-0-findings)
+Contents: [What it is and is not](#what-aeroweave-is-and-is-not) · [1 Concepts](#1-concepts) · [2 Controllers](#2-writing-a-controller) · [3 Scenarios](#3-scenario-files) · [4 Running](#4-running) · [5 Faults and hooks](#5-faults-and-hooks) · [6 Experiments](#6-experiments) · [7 Failure search](#7-failure-search) · [8 Viewer](#8-viewer) · [9 Examples](#9-example-controllers) · [10 Troubleshooting](#10-troubleshooting) · [11 Tests and CI](#11-tests-and-ci) · [12 Training](#12-training-environment-p3a) · [13 Assurance](#13-assurance-layer) · [14 Phase-0 findings](#14-phase-0-findings) · [15 Defense lab](#15-defense-lab)
 
 ## What AEROWEAVE is and is not
 
@@ -318,7 +318,7 @@ A `DroneController` always runs on board and never uses this link.
 
 ## 3. Scenario files
 
-The formal rules are in [`m1-spec.md`](m1-spec.md), [`m3-spec.md`](m3-spec.md) and [`m4-spec.md`](m4-spec.md). Older specs list limits that later ones removed.
+How each part works inside: [`design.md`](design.md). The keys for teams, zones and detection sensors are in [section 15](#15-defense-lab).
 
 ### Strict keys
 
@@ -874,7 +874,7 @@ For each failure, AEROWEAVE checks which factors were present just before it. Th
 | `static_obstacle` | It flew into an obstacle or the world edge, and none of the above applies. The details say whether it has a range finder, whether a beam saw the object, and whether the object is in the scenario (so `info` had it) |
 | `unexplained` | None of these |
 
-`wind` and `degraded_sensors` are listed as context and are never the first flagged factor. A factor shows what was going on: it is a correlation, not a cause (each explanation says `"correlational": true`). The order of the list is a choice, not a finding. To see what changes a failure, use replays. Details: [`m6-spec.md`](m6-spec.md).
+`wind` and `degraded_sensors` are listed as context and are never the first flagged factor. A factor shows what was going on: it is a correlation, not a cause (each explanation says `"correlational": true`). The order of the list is a choice, not a finding. To see what changes a failure, use [replays](#intervention-effects-replays).
 
 ### Intervention effects (replays)
 
@@ -897,7 +897,7 @@ An intervention effect says: in this simulator, removing that source of trouble 
 
 **Horizons.** `horizons` holds, per lookback in `cf_horizons`: `lookback`, `checkpoint_t`, `p_base`, `tests_run` and `tests` (`name`, `effect`). It shows how effects change with how early the source is switched off. The newest checkpoint at or before the lookback is used (else the oldest). Only the horizon equal to `cf_lookback` runs every test. The others run `all_perfect` and the 2 single tests with the largest effect there, so those two lean high, and a test that matters only at another horizon is not seen. `p_base` is `null` if the exact replay from there does not reproduce the failure.
 
-**Round-trip check.** Before the first replay, a restored controller must give the same commands again for 5 steps. If not (or it cannot be copied), replays are off and a warning says why. Replays are most of the cost of a run. Not on the toy engine. Rules: [`m7-spec.md`](m7-spec.md) sections 2, 5 and 8.
+**Round-trip check.** Before the first replay, a restored controller must give the same commands again for 5 steps. If not (or it cannot be copied), replays are off and a warning says why. Replays are most of the cost of a run. Not on the toy engine.
 
 ### Large fleets: radio outcome detail
 
@@ -1194,7 +1194,7 @@ if __name__ == "__main__":
 | `experiment.json` | The definition with all seeds, versions (also `benchmark_model`, `tiers`, `sensitivity`, `preset`) |
 | `runs/` | Recorded run folders |
 
-"Why runs failed" counts the **first flagged factor** of each failure: correlations. With `counterfactual`, the report adds "[Intervention effects](#intervention-effects-replays) (replay)": per test the mean effect over the failures with its 95% t-interval, and in how many it was effective. Formats: [`m5-spec.md`](m5-spec.md) sections 4 and 9.
+"Why runs failed" counts the **first flagged factor** of each failure: correlations. With `counterfactual`, the report adds "[Intervention effects](#intervention-effects-replays) (replay)": per test the mean effect over the failures with its 95% t-interval, and in how many it was effective.
 
 ## 7. Failure search
 
@@ -1280,7 +1280,7 @@ Without them (`"top"` and `"fixed"`) the output is as in older versions.
 
 A scenario saved with `--save` gets `"model"` set to the model the failure was found on. Every shipped `scenarios/found/*.json` says `"model": 1`.
 
-Output in `runs/searches/<date>_<name>/`: `report.md`, `search.json`, `evaluations.jsonl`, `archive.json`, `curves.json`, `confirm.jsonl`, `found/`, `runs/`. A failure is a run that does not pass, so first check that your controller passes the base scenario. If it does not, nearly every candidate "fails" and the search tells you nothing. Details: [`m7-spec.md`](m7-spec.md) sections 3, 6 and 7.
+Output in `runs/searches/<date>_<name>/`: `report.md`, `search.json`, `evaluations.jsonl`, `archive.json`, `curves.json`, `confirm.jsonl`, `found/`, `runs/`. A failure is a run that does not pass, so first check that your controller passes the base scenario. If it does not, nearly every candidate "fails" and the search tells you nothing.
 
 ## 8. Viewer
 
@@ -1311,7 +1311,7 @@ Some data must be recorded: observed positions need `record_obs=True`; range bea
 - **World:** a grid on the ground with the world edges, and the ceiling as a faint outline.
 - **Obstacles:** solid, shaded prisms from `z0` to `z1`. The layer switch **See-through obstacles (3D)** makes them transparent.
 - **Imported world** (a run with `world.json`): the visual mesh, lit, with its sharp edges; or, with no visual mesh, the occupied voxel cells. **See-through imported world (3D)** makes it transparent so you can see the drones inside; **Collision voxels (3D)** shows the cells the engine collides with over the mesh. In the Top view the occupied columns are drawn as a footprint. Wind, radio and jamming zones are faint see-through volumes, on the same layer switches as in 2D.
-- **Drones:** spheres coloured as in 2D, each with a thin vertical line down to the ground to show its height. Crashed drones get the 2D crash colour and marker. Trails are 3D lines of the same length as in 2D.
+- **Drones:** a small quadcopter model coloured as in 2D, each with a thin vertical line down to the ground to show its height. Crashed drones get the 2D crash colour and marker. Trails are 3D lines of the same length as in 2D.
 - Clicking a drone selects it. Timeline, play controls, events, charts, the Drone and Failure tabs and both themes work the same. Drones are drawn instanced in one call, so 1000 drones stay smooth.
 
 If the browser has no WebGL2 the **3D** button is disabled with a short note, and Top works as before. Runs without `dims` look exactly as before.
@@ -1472,13 +1472,13 @@ print(run("scenarios/rrt-forest.json", Rrt, seed=1).verdict)
 - **Pinned hashes.** They show that a change did not alter the engine. They are recorded on Windows. With `AW_HASH_REPORT=1` a mismatch prints `HASH-MISMATCH <name> expected <a> got <b>` instead of failing. The model 1 hashes are the old ones, unchanged. Model 2 has its own. Same-platform repeatability is promised, cross-platform parity is only reported.
 - **`AW_FAST=1`** skips the slowest Python tests (marked `@slow`, listed in `tests/slow_tests.py`). CI sets it.
 - **Viewer tests** run headless Chrome on `viewer/index.html?test=1` over a local `http.server`. They cover a run, an old-format run, an experiment, a sensitivity experiment, a search and a compare link, from `tests/fixtures/viewer/`. They fail on any page error or missing element, and skip when Chrome is not found.
-- **GitHub Actions** (`.github/workflows/ci.yml`) runs on push to `main` and by hand. The Windows job builds and runs the C++, Python and viewer tests with the pinned hashes enforced. The Ubuntu job does the same with `AW_HASH_REPORT=1` and measures coverage: Python with `coverage` (installed in CI only), C++ with `--coverage` and `gcov`. Hash mismatches and coverage totals go into the job summary, and the HTML is uploaded as an artifact. Coverage leaves out the tests `AW_FAST` skips. The workflow has not been run yet.
+- **GitHub Actions** (`.github/workflows/ci.yml`) runs on push to `main` and by hand. The Windows job builds and runs the C++, Python and viewer tests with the pinned hashes enforced. The Ubuntu job does the same with `AW_HASH_REPORT=1` and measures coverage: Python with `coverage` (installed in CI only), C++ with `--coverage` and `gcov`. Hash mismatches and coverage totals go into the job summary, and the HTML is uploaded as an artifact. Coverage leaves out the tests `AW_FAST` skips.
 
 ## 12. Training environment (P3a)
 
 `AeroEnv` (`python/aeroweave/env.py`) wraps one drone of a **model 3** scenario in the
-Gymnasium shape, in plain Python (no gymnasium, numpy or torch needed). Spec:
-`docs/p3-spec.md`. Proof: `python examples/env_proof.py`.
+Gymnasium shape, in plain Python (no gymnasium, numpy or torch needed). Proof:
+`python examples/env_proof.py`.
 
 ```python
 from aeroweave import AeroEnv, PolicyController, run
@@ -1727,3 +1727,70 @@ Full numbers and limits: [`p5-findings.md`](p5-findings.md).
 - The 14 s on-time deadline was set from version A's own finishing times (about the 70th percentile), before the held-out mutants were flown.
 
 An [external autopilot bridge](p5-external-sut-spec.md) (PX4, ArduPilot) is specified, not built.
+
+## 15. Defense lab
+
+Test software that protects an area from drones: ground sensors detect them, a tracker follows them, and defender drones fly out to meet them. Everything is abstract. An intruder "gets through" when it is inside a protected zone, and is "tagged" when a defender comes within the capture radius. Nothing else is modelled, and nothing here was checked against real sensors or vehicles.
+
+```powershell
+python examples/defend.py
+```
+
+It flies the built-in defender through three scenarios and prints who got through, who was tagged and the run folders. In the viewer such a run shows the zones, teams, sensor coverage, detections and tracks as layers.
+
+### From Python
+
+```python
+from aeroweave import Passerby, StraightApproach, TeamDefender, TeamRunner
+from aeroweave.defense_metrics import defense_metrics
+
+defender = TeamDefender()
+result = TeamRunner({"defender": defender.factory, "intruder": StraightApproach,
+                     "traffic": Passerby}).run(
+    "scenarios/defense/single.json", seed=0, hooks=[defender])
+print(result.got_through, result.tagged)              # ids; {intruder: defender}
+print(defense_metrics(result.run.path)["leak_rate"])
+```
+
+`TeamRunner` takes one controller class or factory per role (`defender`, `intruder`, `traffic`, or `neutral` for a drone without a team). A drone id as the key comes before its role. `result.run` is the usual [`RunResult`](#runresult), and `run()` passes every other argument on.
+
+**Your own defender** is an ordinary [`DroneController`](#2-writing-a-controller) per drone. `TeamDefender` is the baseline to beat: sensors, tracker, a simple threat rule and one responder per target. It decides from tracks, never from the truth. Its sensors and responders share one brain with a perfect link, so it says nothing about losing that link.
+
+**Test intruders** are fixed scripts: `StraightApproach`, `CurvedApproach`, `ScriptedPath`, and `Passerby` for harmless traffic. They never learn or react. To fly your own controller instead, give its class as `"intruder"`, or name it in the scenario's `"attackers"` block. A block entry with `"code"` imports Python, so it needs `run(..., attackers="allow")`. Try `python examples/byo_attacker.py`.
+
+### Scenario keys
+
+`scenarios/defense/single.json` is a small complete example. Only `TeamRunner` reads these keys:
+
+| Key | What |
+|---|---|
+| `drones[].team` | `defender`, `intruder` or `traffic`. An intruder's drone type needs a `battery` with `hover_drain` above 0: a tag sets the drone down by emptying it |
+| `zones` | Protected areas: `id`, `shape` (`disc`: centre `x`, `y` and `r`; `box`: corner `x`, `y` and size `w`, `h`), and on model 3 `z0`, `z1` |
+| `capture_radius` | m. How close a defender must come to tag. If left out, the one in the defender's drone type counts |
+| `intercept` | `capture` (default): the defender flies on after a tag. `kamikaze`: it is set down too |
+| `sensors` | Ground posts, see below |
+| `defense` | Settings of the built-in defender: `classify`, `assign` and `tracker` |
+| `attackers` | `{"intruder" or a drone id: {"code": "module.Class", "args": {}}}` or `{"policy": "file.json"}` |
+
+A sensor needs `id`, `type` (`radar`, `camera` or `acoustic`), `x`, `y` and `range`. Optional: `z`, `bearing`, `elevation`, `fov` (`az` and `el`, half-angles), `angle_noise`, `range_noise`, `miss_prob`, `false_alarm_rate` (mean per step) and `occlusion` (needs a clear line of sight). Angles are in radians. With `"detection": "cfar"` the chance of a detection and its error follow from the distance.
+
+### Scoring
+
+`defense_metrics(run folder)` gives one run's numbers. Read them together: a defender that tags one intruder fast and misses nine has a good `time_to_tag`.
+
+| Metric | Meaning |
+|---|---|
+| `leak_rate`, `tagged_rate` | Share of the intruders that got through, and that were tagged |
+| `time_to_first_detection`, `time_to_tag` | s, means. `time_to_tag` counts only tagged intruders |
+| `false_engaged` | Drones it went after that were not intruders |
+| `mota`, `mota_intruder`, `misses`, `ghosts`, `id_switches` | Tracking quality. MOTA is 1 for perfect tracks |
+| `responders_used`, `responders_per_tag`, `friendly_collisions` | What it cost |
+
+### Benchmark and blind spots
+
+| Command | What it does |
+|---|---|
+| `python examples/defense_bench.py` | The built-in defender on the frozen set `defense-bench-1` (6 scenarios), with 95% intervals. Exit code 1 if a metric is outside its frozen bounds. About a minute |
+| `python examples/defense_blindspot.py` | Searches for a sensor setup where the defender leaks, adds a second sensor, and checks the fix on seeds the search never saw. About 6 minutes |
+| `python examples/defend_the_barn.py` | 10 defenders against 12 intruders over an imported 3D farm. `--mode kamikaze` uses up a defender per tag |
+| `python examples/freeze_defense_reference.py` | Writes the bounds of the benchmark again. Only after a change of behaviour you wanted |

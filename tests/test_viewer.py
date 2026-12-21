@@ -62,6 +62,12 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+class Server(http.server.ThreadingHTTPServer):
+    # Python's default is 5 waiting connections. Chrome opens more at once, and on a
+    # busy PC the rest were refused: the "flaky" viewer tests.
+    request_queue_size = 128
+
+
 class TestFaultNames(unittest.TestCase):
     def test_viewer_knows_every_fault(self):
         source = VIEWER.read_text(encoding="utf-8")
@@ -77,7 +83,7 @@ class TestViewer(unittest.TestCase):
         if cls.chrome is None:
             raise unittest.SkipTest("no Chrome found")
         handler = functools.partial(Quiet, directory=str(ROOT))
-        cls.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        cls.server = Server(("127.0.0.1", 0), handler)
         cls.addClassCleanup(cls.server.server_close)
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
         cls.addClassCleanup(cls.server.shutdown)

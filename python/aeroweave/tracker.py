@@ -34,6 +34,7 @@ ones, so a new, uncertain track cannot take a steady track's detection.
 
 import math
 from dataclasses import dataclass, field, replace
+from operator import mul
 
 from .sensors_defense import Sensor, cfar
 
@@ -89,8 +90,7 @@ class Track:
 
 def _matmul(a, b):
     columns = list(zip(*b))
-    return [[sum(x * y for x, y in zip(row, column)) for column in columns]
-            for row in a]
+    return [[sum(map(mul, row, column)) for column in columns] for row in a]
 
 
 def _transpose(a):

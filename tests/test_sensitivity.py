@@ -2,11 +2,9 @@
 Most tests need no DLL; the experiment ones need it (build.ps1)."""
 
 import contextlib
-import copy
 import io
 import json
 import pathlib
-import shutil
 import sys
 import tempfile
 import unittest

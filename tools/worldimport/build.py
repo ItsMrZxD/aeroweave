@@ -9,7 +9,7 @@ from collections import deque
 from pathlib import Path
 
 from . import voxelize
-from .readers import ImportFailure, Model
+from .readers import ImportFailure
 
 FORMAT = 1
 

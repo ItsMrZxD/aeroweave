@@ -3,7 +3,6 @@ the engine, opt-in per drone type ("imu": true). Proof: with no noise the readin
 match a finite difference of the true velocity and the heading / tilt change over a
 step; a drone type without an IMU, and models 1 and 2, are untouched."""
 
-import copy
 import hashlib
 import math
 import pathlib

@@ -51,17 +51,22 @@ import math
 import random
 import struct
 from collections import Counter, deque
-from dataclasses import replace
 from hashlib import blake2b
 from statistics import NormalDist
 from typing import Any, NamedTuple
+
+try:        # what NormalDist.inv_cdf() calls, without the call around it
+    from statistics import _normal_dist_inv_cdf as _inverse_normal
+except ImportError:
+    def _inverse_normal(p, mu, sigma):
+        return NormalDist(mu, sigma).inv_cdf(p)
 
 from .blackbox import BlackBox
 from .controller import DroneController, FleetController
 from .engine import EngineError
 from .explain import Failure
 from .hooks import Hooks
-from .stats import mcnemar_exact, newcombe_paired, wilson
+from .stats import mcnemar_exact, newcombe_paired
 from .types import DRONE_ACTIVE, Neighbour
 
 AFTER = 1.0       # s a replay goes on after the failure's time
@@ -97,8 +102,7 @@ VERDICTS = ("algorithm", "combination", "fragile", "inconclusive")
 _OUTCOMES = ("collision", "drone_lost")      # what counts as failing in a replica
 _PACK = struct.Struct("<qqq")
 _UNPACK = struct.Struct("<5Q")
-_NOISE = NormalDist(0.0, JITTER)
-_HEADING_NOISE = NormalDist(0.0, HEADING_JITTER)
+_TO_UNIT = 2.0 ** -52     # 52 random bits, plus a half, to a number in (0, 1)
 
 
 def scenario_has(scenario):
@@ -177,32 +181,48 @@ class Jitter:
 
     def __init__(self, seed, failure, replica):
         self.name = f"{seed}/{failure}/{replica}"
-        self._key = random.Random(self.name).getrandbits(256).to_bytes(32, "little")
-
-    def _uniforms(self, step, observer, other):
-        """Five numbers in (0, 1)."""
-        digest = blake2b(_PACK.pack(step, observer, other), key=self._key,
-                         digest_size=_UNPACK.size).digest()
-        return [((n >> 12) + 0.5) * 2.0 ** -52 for n in _UNPACK.unpack(digest)]
+        key = random.Random(self.name).getrandbits(256).to_bytes(32, "little")
+        # Copied for every draw: cheaper than keying a new hash each time.
+        self._hash = blake2b(key=key, digest_size=_UNPACK.size)
 
     def __call__(self, step, observations):
-        noise = _NOISE.inv_cdf
+        # Half the time of a replay goes in here, once per drone seen per step, so
+        # the draws are written out instead of calling a function for each.
+        pack, unpack, copy_of_hash = _PACK.pack, _UNPACK.unpack, self._hash.copy
+        inverse, unit, sigma = _inverse_normal, _TO_UNIT, JITTER
         shaken = []
         for o in observations:
             if not o.flags:              # out of play: it reads nothing
                 shaken.append(o)
                 continue
             i = o.drone_id
-            x, y, vx, vy, heading = self._uniforms(step, i, i)
             near = []
-            for n in o.neighbours:
-                a, b, c, d, _unused = self._uniforms(step, i, n.other_id)
-                near.append(Neighbour(n.other_id, n.dx + noise(a), n.dy + noise(b),
-                                      n.dvx + noise(c), n.dvy + noise(d), n.heading))
-            shaken.append(replace(
-                o, x=o.x + noise(x), y=o.y + noise(y), vx=o.vx + noise(vx),
-                vy=o.vy + noise(vy), heading=o.heading + _HEADING_NOISE.inv_cdf(heading),
-                neighbours=tuple(near)))
+            for other, dx, dy, dvx, dvy, heading, dz, dvz in o.neighbours:
+                digest = copy_of_hash()
+                digest.update(pack(step, i, other))
+                a, b, c, d, _unused = unpack(digest.digest())
+                near.append(Neighbour(
+                    other,
+                    dx + inverse(((a >> 12) + 0.5) * unit, 0.0, sigma),
+                    dy + inverse(((b >> 12) + 0.5) * unit, 0.0, sigma),
+                    dvx + inverse(((c >> 12) + 0.5) * unit, 0.0, sigma),
+                    dvy + inverse(((d >> 12) + 0.5) * unit, 0.0, sigma),
+                    heading, dz, dvz))       # heights stay exact
+            digest = copy_of_hash()
+            digest.update(pack(step, i, i))
+            a, b, c, d, e = unpack(digest.digest())
+            # What dataclasses.replace() gives, without going over all the fields.
+            fresh = object.__new__(type(o))
+            fresh.__dict__.update(
+                o.__dict__,
+                x=o.x + inverse(((a >> 12) + 0.5) * unit, 0.0, sigma),
+                y=o.y + inverse(((b >> 12) + 0.5) * unit, 0.0, sigma),
+                vx=o.vx + inverse(((c >> 12) + 0.5) * unit, 0.0, sigma),
+                vy=o.vy + inverse(((d >> 12) + 0.5) * unit, 0.0, sigma),
+                heading=o.heading + inverse(((e >> 12) + 0.5) * unit, 0.0,
+                                            HEADING_JITTER),
+                neighbours=tuple(near))
+            shaken.append(fresh)
         return shaken
 
 

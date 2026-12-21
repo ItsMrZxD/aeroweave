@@ -9,6 +9,7 @@ significance verdict. A bundle, not one number: leakage and timing sit beside
 tracking quality and cost (P47).
 """
 
+import argparse
 import json
 import sys
 import tempfile
@@ -20,8 +21,9 @@ from aeroweave.defense_metrics import (aggregate, compare, defense_metrics,
                                        reference_check)
 from aeroweave.experiment import load_definition
 
-BENCH = "scenarios/benchmark/defense-bench-1.json"
-REFERENCE = "scenarios/benchmark/defense-bench-1-reference.json"
+FOLDER = common.ROOT / "scenarios" / "benchmark"
+BENCH = FOLDER / "defense-bench-1.json"
+REFERENCE = FOLDER / "defense-bench-1-reference.json"
 BUNDLE = ("leak_rate", "tagged_rate", "time_to_first_detection", "time_to_tag",
           "mota", "false_engaged", "responders_per_tag")
 
@@ -46,6 +48,13 @@ def score_scene(path, seeds, runs_dir):
     return out
 
 
+def _interval(s, form):
+    """The 95% interval as text. One seed has none."""
+    if s["ci_low"] is None:
+        return "(no interval: one value)"
+    return f"[{s['ci_low']:{form}}, {s['ci_high']:{form}}]"
+
+
 def _show(name, summaries):
     print(f"\n{name}")
     for metric in BUNDLE:
@@ -55,23 +64,26 @@ def _show(name, summaries):
             print(f"  {metric:24s}  --")
         else:
             print(f"  {metric:24s}  {mean:7.3f}  "
-                  f"[{s['ci_low']:.3f}, {s['ci_high']:.3f}]  n={s['n']}")
+                  f"{_interval(s, '.3f')}  n={s['n']}")
 
 
 def main(argv=None):
-    args = sys.argv[1:] if argv is None else list(argv)
-    nseeds = int(args[args.index("--seeds") + 1]) if "--seeds" in args else 5
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--seeds", type=int, default=5, metavar="N",
+                   help="how many of the benchmark's seeds to fly (default 5)")
+    nseeds = p.parse_args(argv).seeds
+    if nseeds < 1:
+        p.error("--seeds must be at least 1")
 
     # Validate the frozen benchmark (hashes) and take its seeds.
     load_definition({"format": 1, "name": "defense-bench-run",
-                     "scenarios": {"benchmark": BENCH},
-                     "controllers": [{"name": "builtin", "file": "examples/defend.py",
+                     "scenarios": {"benchmark": str(BENCH)},
+                     "controllers": [{"name": "builtin", "file": str(common.ROOT / "examples" / "defend.py"),
                                       "class": "TeamDefender"}], "record": "none"})
-    manifest = json.loads(open(BENCH, encoding="utf-8").read())
+    manifest = json.loads(BENCH.read_text(encoding="utf-8"))
     seeds = manifest["seeds"][:nseeds]
-    folder = "scenarios/benchmark/"
     try:
-        reference = json.loads(open(REFERENCE, encoding="utf-8").read())["scenes"]
+        reference = json.loads(REFERENCE.read_text(encoding="utf-8"))["scenes"]
     except FileNotFoundError:
         reference = None        # run examples/freeze_defense_reference.py to create it
 
@@ -79,8 +91,7 @@ def main(argv=None):
     scored = {}
     with tempfile.TemporaryDirectory() as runs:
         for entry in manifest["scenarios"]:
-            path = folder + entry["file"]
-            by_seed = score_scene(path, seeds, runs)
+            by_seed = score_scene(FOLDER / entry["file"], seeds, runs)
             summaries = aggregate(by_seed)
             scored[entry["file"]] = by_seed
             _show(entry["file"], summaries)
@@ -97,9 +108,12 @@ def main(argv=None):
                       scored["d06-dense-sensors.json"],
                       metrics=("false_engaged", "mota", "time_to_tag"))
         for metric, c in cmp.items():
+            if c["mean"] is None:
+                print(f"  {metric:16s} sparse - dense = --  (no pairs)")
+                continue
             verdict = "significant" if c["significant"] else "not significant"
             print(f"  {metric:16s} sparse - dense = {c['mean']:+.3f} "
-                  f"[{c['ci_low']:+.3f}, {c['ci_high']:+.3f}]  {verdict}")
+                  f"{_interval(c, '+.3f')}  {verdict}")
 
     if reference is None:
         print("\n(no reference bounds; run examples/freeze_defense_reference.py)")
@@ -112,4 +126,4 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(common.main(main))

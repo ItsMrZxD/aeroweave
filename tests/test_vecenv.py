@@ -1,8 +1,6 @@
 """P3b (docs/p3-spec.md): the vectorised env, AeroVecEnv / VecEnv, and the IMU group in
 the AeroEnv observation. Needs the engine DLL (build it first: build.ps1)."""
 
-import copy
-import math
 import pathlib
 import random
 import sys

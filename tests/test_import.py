@@ -4,7 +4,6 @@ a scenario that points at a world file, flown on the engine."""
 import base64
 import copy
 import json
-import math
 import pathlib
 import struct
 import sys

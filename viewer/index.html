@@ -100,8 +100,9 @@ main { flex: 1; display: flex; min-height: 0; }
 #mapTools { position: absolute; right: 8px; top: 8px; display: flex; gap: 4px; z-index: 1; }
 .tagA { color: var(--s1); font-weight: 600; }
 .tagB { color: var(--s2); font-weight: 600; }
-#charts { display: flex; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--line); }
-#charts canvas { flex: 1 1 230px; width: 230px; min-width: 0; height: 120px; display: block; cursor: crosshair; }
+/* The map comes first: in a low window the charts scroll instead of squeezing it. */
+#charts { flex: 0 1 auto; max-height: 46%; overflow-y: auto; display: flex; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--line); }
+#charts canvas { flex: 1 1 200px; width: 200px; min-width: 0; height: 120px; display: block; cursor: crosshair; }
 #dropHint {
   position: absolute; inset: 24px; display: flex; align-items: center; justify-content: center; text-align: center;
   color: var(--muted); padding: 16px; pointer-events: none; white-space: pre-line;
@@ -324,9 +325,22 @@ footer { display: flex; border-top: 1px solid var(--line); }
 .plot circle.ga { fill: var(--s1); }
 .plot rect.random { fill: var(--s2); }
 .plot circle.invalid, .plot rect.invalid { fill: none; stroke: var(--muted); }
+@media (max-width: 1150px) {
+  #leftPanel { width: 200px; }
+  #inspector { width: 280px; }
+  body.compare #inspector { width: 330px; }
+}
+@media (max-height: 820px) {
+  #charts canvas { height: 96px; }
+}
 @media (max-width: 760px) {
   body { height: auto; min-height: 100%; }
-  main { flex-direction: column; }
+  /* One column: the map, the play controls right under it, then the panels. */
+  #replayView { display: contents; }
+  #stage { order: 1; flex: none; }
+  footer { order: 2; }
+  #leftPanel { order: 3; }
+  #inspector { order: 4; }
   #maps { flex: none; height: 60vh; }
   #leftPanel, #inspector, body.compare #inspector { width: auto; border: 0; }
   #fleetSection { flex: none; height: 260px; }
@@ -1180,6 +1194,17 @@ function readConditions(scenario, warnings) {
 const faultName = e => String(e.fault || FAULT_NAMES[e.value] || "code " + e.value);
 const spaced = name => name.replace(/_/g, " ");
 
+// Metrics that need more than their key: a unit, or words. The rest stay close to
+// the key, which is what rules and result files use.
+const METRIC_UNITS = {
+  sim_time: "s", time_to_finish: "s", min_separation: "m", path_length_mean: "m", path_length_total: "m",
+  path_smoothness: "rad/m", mean_speed: "m/s", aoi_mean: "s", coverage_time_90: "s",
+  max_altitude: "m", mean_altitude: "m", wall_time_s: "s"
+};
+const METRIC_NAMES = { aoi_mean: "age of information", coverage_time_90: "time to 90% coverage", wall_time_s: "wall time" };
+const metricName = key => METRIC_NAMES[key] || spaced(key);
+const metricTitle = key => metricName(key) + (METRIC_UNITS[key] ? " (" + METRIC_UNITS[key] + ")" : "");
+
 // One {i, drone, name, start, end} per fault on a drone. Without a fault_end
 // it lasts until the drone is lost or the run ends.
 function readFaults(events, ids, endTime) {
@@ -1704,14 +1729,14 @@ function fillMetrics() {
     ["Waypoints reached", (m.waypoints_reached ?? "-") + " / " + (m.waypoints_total ?? "-")],
     ["Collisions", m.collisions],
     ["Realtime factor", num(m.realtime_factor, 0) + "x"],
-    ["End reason", m.end_reason],
+    ["End reason", spaced(String(m.end_reason ?? "-"))],
     ["Controller ms (mean / max)", num(m.controller_ms_mean, 3) + " / " + num(m.controller_ms_max, 3)]
   ];
   // M5 metrics, only in runs that have them.
   for (const key of ["min_separation", "task_completion", "time_to_finish", "path_length_mean",
     "path_smoothness", "mean_speed", "battery_used", "aoi_mean", "budget_overruns"]) {
-    if (key in m) rows.push([spaced(key),
-      fmt(m[key]) + (overlapAllowed(layers[0].run, key) && Number.isFinite(m[key]) ? " (collisions ignored)" : "")]);
+    if (key in m) rows.push([metricName(key),
+      fmt(m[key]) + (METRIC_UNITS[key] && Number.isFinite(m[key]) ? " " + METRIC_UNITS[key] : "") + (overlapAllowed(layers[0].run, key) && Number.isFinite(m[key]) ? " (collisions ignored)" : "")]);
   }
   // Reclassify tag-caused "battery empty" failures as intercepts, so this row
   // agrees with the per-failure panel. Non-defense runs are unchanged.
@@ -1763,7 +1788,7 @@ function diffRows(a, b) {
     // In the label, so the number columns stay narrow.
     const ignored = TAGS.filter((tag, n) => layers[n] && overlapAllowed(layers[n].run, k));
     const note = ignored.length ? " (collisions ignored" + (ignored.length > 1 ? "" : " in " + ignored[0]) + ")" : "";
-    rows.push([spaced(k) + note, value(x), value(y), { text: delta, cls }]);
+    rows.push([metricTitle(k) + note, value(x), value(y), { text: delta, cls }]);
   }
   return rows;
 }
@@ -4620,8 +4645,18 @@ for (const id of ["errorBox", "warnBox", "reproBox"]) {
 async function listServer(path) {
   const parts = path.replace(/\\/g, "/").split("/").filter(part => part && part !== ".");
   if (parts.includes("..")) throw new Error(path + ": \"..\" is not allowed.");
+  // "python -m http.server" refuses connections when several come at once: ask again.
+  const ask = async (url, left) => {
+    try {
+      return await fetch(url, { cache: "no-store" });
+    } catch (e) {
+      if (!left) throw new Error("no answer from the server at " + location.host + ".");
+      await new Promise(done => setTimeout(done, 150));
+      return ask(url, left - 1);
+    }
+  };
   const get = async (url, shown) => {
-    const response = await fetch(url, { cache: "no-store" });
+    const response = await ask(url, 5);
     if (!response.ok) throw new Error(shown + ": the server answered " + response.status + ".");
     return response;
   };
@@ -4968,7 +5003,7 @@ function fillSummary(all) {
     return tr;
   });
   exp.summaryBox.replaceChildren(dataTable([text("Scenario"), text("Variant"), text("Controller"), "Runs",
-    "Pass rate", "Rules", ...(why ? [text("Why")] : []), ...[...bools, ...names].map(spaced)], rows));
+    "Pass rate", "Rules", ...(why ? [text("Why")] : []), ...[...bools, ...names].map(metricTitle)], rows));
   markOpenGroup();
 }
 
@@ -5034,7 +5069,7 @@ function fillJobs() {
     showAll.onclick = () => { exp.cause = null; fillJobs(); };
     parts.push(showAll);
   }
-  parts.push(jobs.length ? dataTable(["Seed", "Verdict", ...names.map(spaced), "Replay", "Compare", text("Problem")], rows)
+  parts.push(jobs.length ? dataTable(["Seed", "Verdict", ...names.map(metricTitle), "Replay", "Compare", text("Problem")], rows)
     : make("p", "note", exp.cause ? "results.jsonl lists no run of this group with that cause."
       : "No runs listed for this group in results.jsonl."));
   exp.jobsBox.replaceChildren(...parts);
@@ -5293,7 +5328,7 @@ function pairedBlock() {
         const sig = !wall && (corrected ? Number.isFinite(adjusted) && adjusted <= 0.05 : !!s.significant);
         if (onlySignificant && !sig) continue;
         const weak = Number.isFinite(s.r) && s.r < 0.3;
-        const tr = tableRow([text(p.scenario), text(p.variant), text(p.a + " \u2212 " + p.b), text(spaced(name)),
+        const tr = tableRow([text(p.scenario), text(p.variant), text(p.a + " \u2212 " + p.b), text(metricTitle(name)),
           (s.mean > 0 ? "+" : "") + fmt(s.mean),
           Number.isFinite(s.ci_low) ? fmt(s.ci_low) + " to " + fmt(s.ci_high) : "-", s.n,
           ...(corrected ? [pText(s.p_holm), pText(s.q_bh),
