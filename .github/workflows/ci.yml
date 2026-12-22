@@ -1,29 +1,31 @@
-# docs/review-fix-2-spec.md, part F.
-# The repository is private, so minutes count (Windows twice): only pushes to
-# main and runs started by hand, a newer run cancels an older one, and AW_FAST=1
-# leaves out the slowest tests (tests/slow_tests.py).
+# Every push to main, every pull request, and runs started by hand leave out the
+# slowest tests (AW_FAST=1, tests/slow_tests.py). Once a week everything runs.
+# A newer run of the same branch cancels an older one.
 name: CI
 
 on:
   push:
     branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 4 * * 1"  # Mondays, all tests
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 env:
-  AW_FAST: "1"
+  AW_FAST: ${{ github.event_name == 'schedule' && '0' || '1' }}
 
 jobs:
   # The platform the pinned frame hashes are recorded on: they must match.
   windows:
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: ${{ github.event_name == 'schedule' && 120 || 30 }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -44,7 +46,7 @@ jobs:
   # pinned hash differences are listed, not failed. Also measures coverage.
   linux:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: ${{ github.event_name == 'schedule' && 120 || 30 }}
     env:
       AW_HASH_REPORT: "1"
     defaults:
@@ -105,3 +107,19 @@ jobs:
           name: coverage
           path: build/coverage/
           retention-days: 14
+
+  # The oldest Python the package says it runs on.
+  oldest-python:
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ github.event_name == 'schedule' && 120 || 30 }}
+    env:
+      AW_HASH_REPORT: "1"  # as on the linux job
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.10"
+      - name: Build
+        run: pwsh -NoProfile -File build.ps1
+      - name: Python and viewer tests
+        run: python -m unittest discover -s tests -v

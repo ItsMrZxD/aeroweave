@@ -71,5 +71,4 @@ Python on top, a replay viewer in one HTML file.
 ## License
 
 GNU General Public License v3.0 or later (`SPDX-License-Identifier: GPL-3.0-or-later`);
-full text in [LICENSE](../LICENSE). The repository is private and is not published; the
-GPL's distribution terms bind only if and when it is ever conveyed to others.
+full text in [LICENSE](../LICENSE).
