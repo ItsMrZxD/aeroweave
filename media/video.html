@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEROWEAVE: launch video</title>
+<meta name="description" content="80 seconds of AEROWEAVE, a virtual laboratory for testing autonomous drone and swarm algorithms.">
+<meta property="og:title" content="AEROWEAVE: launch video">
+<meta property="og:description" content="80 seconds of AEROWEAVE, a virtual laboratory for testing autonomous drone and swarm algorithms.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://itsmrzxd.github.io/aeroweave/video.html">
+<meta property="og:image" content="https://itsmrzxd.github.io/aeroweave/video-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; background: #0b1013; color: #dfe7ea; font: 17px/1.5 "Segoe UI", system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 24px; }
+  h1 img { display: block; width: min(300px, 70vw); height: auto; mix-blend-mode: screen; }   /* the logo is white on black */
+  /* As wide as fits, with room left for the title and the links. */
+  video { display: block; width: min(100%, calc((100vh - 190px) * 16 / 9), 1600px); min-width: min(100%, 480px); aspect-ratio: 16 / 9; background: #05080a; }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; }
+  a { color: #5adcff; text-underline-offset: 4px; }
+  a:focus-visible, video:focus-visible { outline: 2px solid #5adcff; outline-offset: 4px; }
+</style>
+</head>
+<body>
+<h1><img src="video-logo.png" alt="AEROWEAVE" width="375" height="57"></h1>
+<video controls playsinline preload="metadata" poster="video-poster.jpg" src="aeroweave-launch.mp4">
+  Your browser cannot play this video. <a href="aeroweave-launch.mp4">Download it</a>.
+</video>
+<nav>
+  <a href="./">Try the lab in your browser</a>
+  <a href="rulebook.html">Read the rulebook</a>
+  <a href="https://github.com/ItsMrZxD/aeroweave">See the code on GitHub</a>
+</nav>
+</body>
+</html>
