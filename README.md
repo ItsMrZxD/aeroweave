@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://itsmrzxd.github.io/aeroweave/">Try it in your browser</a> &nbsp;|&nbsp;
-  <a href="media/aeroweave-launch.mp4">Watch the launch video</a> &nbsp;|&nbsp;
+  <a href="https://itsmrzxd.github.io/aeroweave/video.html">Watch the launch video</a> &nbsp;|&nbsp;
   <a href="docs/guide.md">Read the user guide</a>
 </p>
 
