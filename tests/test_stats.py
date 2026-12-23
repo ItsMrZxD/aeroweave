@@ -106,7 +106,7 @@ class TestPaired(unittest.TestCase):
 
 
 class TestPairedRate(unittest.TestCase):
-    """Bounded [0,1] rate differences (review 2, docs/review-2-response.md C1)."""
+    """Bounded [0,1] rate differences."""
 
     def test_mcnemar_values(self):
         self.assertEqual(mcnemar_exact(0, 0), 1.0)

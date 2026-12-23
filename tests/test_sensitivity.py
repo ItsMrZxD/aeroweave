@@ -1,4 +1,4 @@
-"""Review fix round 2, part B: presets, sensitivity mode and benchmark tiers.
+"""Presets, sensitivity mode and benchmark tiers.
 Most tests need no DLL; the experiment ones need it (build.ps1)."""
 
 import contextlib

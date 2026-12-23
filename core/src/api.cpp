@@ -14,9 +14,18 @@
 #include "scenario.h"
 #include "world.h"
 
-#if defined(__GLIBC__)
-#  define AW_STRING2(x) #x
-#  define AW_STRING(x) AW_STRING2(x)
+#define AW_STRING2(x) #x
+#define AW_STRING(x) AW_STRING2(x)
+#if defined(__EMSCRIPTEN__)
+#  include <emscripten/version.h>
+#  ifndef __EMSCRIPTEN_MAJOR__  // the older names
+#    define __EMSCRIPTEN_MAJOR__ __EMSCRIPTEN_major__
+#    define __EMSCRIPTEN_MINOR__ __EMSCRIPTEN_minor__
+#    define __EMSCRIPTEN_TINY__ __EMSCRIPTEN_tiny__
+#  endif
+#  define AW_C_RUNTIME "emscripten " AW_STRING(__EMSCRIPTEN_MAJOR__) "." \
+       AW_STRING(__EMSCRIPTEN_MINOR__) "." AW_STRING(__EMSCRIPTEN_TINY__)
+#elif defined(__GLIBC__)
 #  define AW_C_RUNTIME "glibc " AW_STRING(__GLIBC__) "." AW_STRING(__GLIBC_MINOR__)
 #elif defined(_UCRT)
 #  define AW_C_RUNTIME "ucrt"
@@ -28,7 +37,7 @@
 
 namespace {
 
-const char* const kEngineVersion = "0.3.0";
+const char* const kEngineVersion = "0.4.0";
 
 // Error from the last failed aw_create (no world exists to hold it).
 thread_local std::string g_create_error;
@@ -351,6 +360,38 @@ AW_API int aw_ground_observations3(aw_world* w, aw_ground_obs3* out, int max) {
 
 AW_API int aw_imu3(aw_world* w, aw_imu_reading3* out, int max) {
     return per_drone(w, "aw_imu3", out, max, &aw::World::imu3);
+}
+
+AW_API int aw_truth4(aw_world* w, aw_state4* out, int max) {
+    return per_drone(w, "aw_truth4", out, max, &aw::World::truth4);
+}
+
+AW_API int aw_rotor_model(aw_world* w, int32_t drone_id, const double* airspeed,
+                          const double* rates, const double* rotor_speeds, double* force,
+                          double* torque) {
+    return guarded(w, [&]() -> int {
+        std::string error;
+        const int code = w->world.rotor_model(drone_id, airspeed, rates, rotor_speeds, force,
+                                              torque, error);
+        return code == AW_OK ? code : fail(w, code, error);
+    });
+}
+
+AW_API int aw_track_separation(aw_world* w, int on) {
+    return guarded(w, [&]() -> int {
+        w->world.track_separation(on != 0);
+        return AW_OK;
+    });
+}
+
+AW_API int aw_min_separation(aw_world* w, double* out, int max) {
+    return guarded(w, [&]() -> int {
+        if (!w->world.tracking()) {
+            return fail(w, AW_ERR_INVALID_ARG,
+                        "aw_min_separation: not tracked (switch on with aw_track_separation)");
+        }
+        return per_drone(w, "aw_min_separation", out, max, &aw::World::min_separation);
+    });
 }
 
 AW_API int aw_set_voxels(aw_world* w, double ox, double oy, double oz, double cell, int nx,

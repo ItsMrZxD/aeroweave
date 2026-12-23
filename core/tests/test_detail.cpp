@@ -1,4 +1,4 @@
-// Radio outcome detail levels. Rules under test: docs/review-fix-1-spec.md A.2.
+// Radio outcome detail levels. Rules under test: docs/design.md A.2.
 #include <cstring>
 #include <string>
 #include <vector>

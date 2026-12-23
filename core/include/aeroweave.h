@@ -26,7 +26,7 @@ extern "C" {
 #  define AW_API
 #endif
 
-#define AW_API_VERSION 11  /* 2: aw_build_info. 3: neighbours, radio. 4: faults, ranges, ground link. 5: radio outcomes. 6: overrides. 7: outcome detail. 8: engine model, gps_jump, range_burst. 9: engine model 3 (3D). 10: aw_set_voxels. 11: aw_imu3 (model 3 IMU) */
+#define AW_API_VERSION 12  /* 2: aw_build_info. 3: neighbours, radio. 4: faults, ranges, ground link. 5: radio outcomes. 6: overrides. 7: outcome detail. 8: engine model, gps_jump, range_burst. 9: engine model 3 (3D). 10: aw_set_voxels. 11: aw_imu3 (model 3 IMU). 12: engine model 4, its commands, aw_truth4, aw_rotor_model, aw_min_separation */
 
 /* ---- Return codes ------------------------------------------------------ */
 #define AW_OK                    0
@@ -43,6 +43,15 @@ extern "C" {
 /* aw_command3 only (aw_step3, aw_step_ground3): */
 #define AW_CMD_VELOCITY3  3   /* a = vx, b = vy, c = vz (m/s)                      */
 #define AW_CMD_TURN3      4   /* a = speed, b = turn rate (rad/s), c = climb (m/s) */
+/* Engine model 4 only, also aw_command3. A command of another model or, for
+   motors, of a drone without 4 rotors is refused, and so is a number that is not
+   finite. Numbers outside their range are cut to it, not refused. */
+#define AW_CMD_ATTITUDE   5   /* a = roll, b = pitch (rad; together at most max_tilt),
+                                 c = yaw rate (rad/s, at most 3), d = thrust (0..1) */
+#define AW_CMD_RATES      6   /* a, b, c = body rates about x, y (at most 10 rad/s) and
+                                 z (at most 3), d = thrust (0..1) */
+#define AW_CMD_MOTORS     7   /* a, b, c, d = levels of rotors 0..3 (0..1): from
+                                 min_rotor_speed (0) to the most it can turn now (1) */
 
 /* ---- Drone status (aw_state.status) ----------------------------------- */
 #define AW_DRONE_ACTIVE   0
@@ -86,6 +95,9 @@ extern "C" {
 #define AW_FAULT_GPS_JUMP        11   /* position reading off by strength m        */
 #define AW_FAULT_RANGE_BURST     12   /* beams beam-1..beam+1 read strength x true */
 #define AW_FAULT_BARO_DRIFT      13   /* altitude error grows strength m/s         */
+#define AW_FAULT_ROTOR_FAILURE   14   /* model 4: rotor number `beam` stops        */
+#define AW_FAULT_ROTOR_DAMAGE    15   /* model 4: rotor `beam` keeps strength (0..1)
+                                         of its thrust, reaction torque and power  */
 
 /* ---- Structs ------------------------------------------------------------ */
 typedef struct aw_world aw_world;   /* opaque: one running simulation */
@@ -151,7 +163,8 @@ typedef struct {       /* one range-finder beam (from the last control step) */
 typedef struct {       /* fault injected at run time (experiment hooks) */
     int32_t kind;      /* AW_FAULT_* */
     int32_t drone_id;
-    int32_t beam;      /* AW_FAULT_RANGE_DEAD_BEAM and _BURST only */
+    int32_t beam;      /* AW_FAULT_RANGE_DEAD_BEAM and _BURST: the beam;
+                          AW_FAULT_ROTOR_*: the rotor number */
     int32_t pad;
     double  duration;  /* s; <= 0 = until the end of the run */
     double  strength;
@@ -209,6 +222,7 @@ typedef struct {       /* final fate of one message for one receiver */
 #define AW_OVR_NO_FAULTS            8   /* active faults end now, new ones don't start  */
 #define AW_OVR_NO_WIND              9   /* no steady wind, zones or gusts               */
 #define AW_OVR_PERFECT_ALTITUDE    10   /* no barometer noise or drift, no GPS z error  */
+#define AW_OVR_NO_DOWNWASH         11   /* model 4: it feels no other drone's downwash  */
 
 /* ---- 3D structs, used by the *3 functions --------------------------------
    Engine model 3 flies in 3D: z is up, the ground is z = 0. The 2D structs
@@ -218,8 +232,8 @@ typedef struct {
     int32_t kind;      /* AW_CMD_* */
     double  a;
     double  b;
-    double  c;         /* AW_CMD_VELOCITY3 and AW_CMD_TURN3 only */
-    double  d;         /* unused, 0 */
+    double  c;         /* 3D kinds only, see AW_CMD_* */
+    double  d;         /* AW_CMD_ATTITUDE, _RATES and _MOTORS only */
 } aw_command3;
 
 typedef struct {       /* exact state */
@@ -229,7 +243,8 @@ typedef struct {       /* exact state */
     double  vx, vy, vz;
     double  heading;
     double  tilt;      /* rad from vertical of the thrust */
-    double  thrust;    /* |thrust| / (thrust_ratio x weight), 0..1 */
+    double  thrust;    /* |thrust| / (thrust_ratio x weight), 0..1; model 4: the
+                          rotors' thrust / the most they give at full voltage */
     double  radius;    /* m */
     double  battery;   /* 0..1 */
 } aw_state3;
@@ -274,12 +289,33 @@ typedef struct {
    counter-clockwise from above). A turn-command drone has no thrust vector, so
    its roll and pitch rates are 0. All 0 at step 0. */
 #define AW_IMU_PRESENT  0x1   /* aw_imu_reading3.flags: this drone has an IMU and is flying */
+/* Model 4 sets this too: the readings are what a real IMU feels. ax, ay, az are
+   the specific force (acceleration less gravity: 0, 0, 9.81 at rest) over the
+   last control step, in the body axes, and the rates are the body rates about x,
+   y and z. Without it (model 3) they are as described above. */
+#define AW_IMU_SPECIFIC_FORCE 0x2
 typedef struct {
     int32_t drone_id;
     int32_t flags;     /* AW_IMU_* bits; 0 = no IMU or out of play (the rest is 0) */
     double  ax, ay, az;                        /* m/s^2, body frame */
     double  roll_rate, pitch_rate, yaw_rate;   /* rad/s, body frame */
 } aw_imu_reading3;
+
+/* Engine model 4: the rigid body and its rotors. Body axes: x forward, y left,
+   z up along the thrust; q turns body into world. Rotor i sits (i + 1/2) 360/n
+   degrees from the nose, counter-clockwise, and rotor 0 spins counter-clockwise
+   seen from above, the next one clockwise. All 0 (but id and status) on models
+   1 to 3; rotors the drone does not have read 0. */
+typedef struct {
+    int32_t drone_id;
+    int32_t status;              /* AW_DRONE_* */
+    double  qw, qx, qy, qz;      /* attitude quaternion */
+    double  wx, wy, wz;          /* body rates, rad/s */
+    double  rotor0, rotor1, rotor2, rotor3, rotor4, rotor5, rotor6, rotor7; /* rad/s */
+    double  voltage;             /* V, the pack's; 3.8 without a "battery"    */
+    double  power;               /* W, taken by rotors and idle_power     */
+    double  wake;                /* m/s of downwash at its centre */
+} aw_state4;
 
 /* ---- Functions ---------------------------------------------------------- */
 
@@ -297,7 +333,7 @@ AW_API const char* aw_build_info(void);
    then aw_last_error(NULL) says why. cheat != 0 marks the run as cheat mode. */
 AW_API aw_world*   aw_create(const char* scenario_json, uint64_t seed, int cheat);
 
-/* The engine model the world flies by (scenario key "model"): 1, 2 or 3.
+/* The engine model the world flies by (scenario key "model"): 1, 2, 3 or 4.
    Returns a negative error if w is NULL. */
 AW_API int         aw_model_version(const aw_world* w);
 
@@ -363,7 +399,7 @@ AW_API int         aw_snapshot(aw_world* w, void* buf, int size);
 AW_API int         aw_restore(aw_world* w, const void* buf, int size);
 
 /* The 3D versions. They work on every model: on models 1 and 2 they report
-   z = vz = tilt = thrust = altitude = 0, and commands ignore c. On model 3 the
+   z = vz = tilt = thrust = altitude = 0, and commands ignore c. On models 3 and 4 the
    2D functions report the x/y part, and a 2D command holds the altitude. Each
    step uses whichever function was called. */
 AW_API int         aw_step3(aw_world* w, const aw_command3* cmds, int n);
@@ -375,11 +411,37 @@ AW_API int         aw_ranges3(aw_world* w, aw_range3* out, int max);
 AW_API int         aw_ground_observations3(aw_world* w, aw_ground_obs3* out, int max);
 
 /* One entry per drone (id order): the IMU readings of the last control step. Model 3
-   drones whose type has "imu": true get flags AW_IMU_PRESENT; every other entry,
-   and every entry on models 1 and 2, is all zero. */
+   and 4 drones whose type has "imu": true get flags AW_IMU_PRESENT; every other
+   entry, and every entry on models 1 and 2, is all zero. */
 AW_API int         aw_imu3(aw_world* w, aw_imu_reading3* out, int max);
 
-/* Model 3 only: give the world a voxel occupancy grid, beside its obstacles.
+/* One entry per drone (id order). */
+AW_API int         aw_truth4(aw_world* w, aw_state4* out, int max);
+
+/* Model 4 only: the force (N) and torque (N m) on a drone for a given velocity
+   through the air (body axes, m/s), body rates (rad/s) and rotor speeds (rad/s,
+   one per rotor of the drone): rotors, body drag, the damping of a tumble and the
+   rotors' gyroscopic torque. Not gravity, not the torque of speeding the rotors
+   up, no ground effect, wake or damage. airspeed, rates, force and torque hold 3
+   numbers. No world changes. */
+AW_API int         aw_rotor_model(aw_world* w, int32_t drone_id, const double* airspeed,
+                                  const double* rates, const double* rotor_speeds,
+                                  double* force, double* torque);
+
+/* Measure the closest approach (on != 0) or stop. Off in a new world: the search
+   costs time in every tick. Not part of the snapshot, and it only looks, so
+   flights are the same either way. Every model. */
+AW_API int         aw_track_separation(aw_world* w, int on);
+
+/* One entry per drone (id order): the smallest gap to another drone, centre
+   distance minus both radii (3D on models 3 and 4), over every physics tick of
+   the last control step; before the first step, right after switching tracking
+   on and after aw_restore, as the drones stand. A drone counts in a tick if it
+   was flying when the tick began, so both of a collision are measured. Infinity
+   if there was no other. An error unless aw_track_separation is on. */
+AW_API int         aw_min_separation(aw_world* w, double* out, int max);
+
+/* Models 3 and 4: give the world a voxel occupancy grid, beside its obstacles.
    Cell (ix,iy,iz) covers [origin + i*cell, origin + (i+1)*cell] on each axis. bits
    holds nbytes = ceil(nx*ny*nz / 8) bytes: bit n = (ix*ny + iy)*nz + iz, row-major
    x, y, z (z fastest), least significant bit of each byte first; 1 = solid.

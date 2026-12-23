@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>A rulebook for shared sky</title>
+<style>
+:root { color-scheme: light dark; --back: #f6f5f1; --card: #fff; --text: #22252a; --soft: #5b616b; --edge: #d3d2cb;
+  --accent: #1f5f8b; --on: #fff; --bad: #b3261e; --block: #b5b1a7; }
+@media (prefers-color-scheme: dark) { :root { --back: #191b1f; --card: #23262b; --text: #e8e6e1; --soft: #a9adb5;
+  --edge: #3b3f47; --accent: #7db7dd; --on: #10202c; --bad: #ff7a70; --block: #555a58; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0 auto; max-width: 860px; padding: 24px 16px 40px; background: var(--back); color: var(--text);
+  font: 17px/1.5 system-ui, sans-serif; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 12px; }
+h2 { font-size: 21px; margin: 36px 0 8px; }
+p { margin: 0 0 10px; }
+.big { font-size: 20px; }
+.rule { font-weight: 600; margin-bottom: 4px; }
+ol { padding-left: 26px; }
+ol > li { margin-bottom: 22px; }
+button, input { font: inherit; }
+button { min-height: 42px; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent);
+  color: var(--on); cursor: pointer; text-align: left; }
+:focus-visible { outline: 3px solid #c25a00; outline-offset: 2px; }
+.wide { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--edge); font-variant-numeric: tabular-nums; }
+.ours td { font-weight: 600; }
+.marks b { display: inline-block; min-width: 64px; }
+#film { background: var(--card); border: 1px solid var(--edge); border-radius: 6px; padding: 14px; scroll-margin-top: 8px; }
+#film h2 { margin-top: 0; }
+#pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+figure { margin: 0; }
+canvas { width: 100%; aspect-ratio: 1; display: block; background: var(--back); border-radius: 4px; }
+.row { display: flex; gap: 12px; align-items: center; margin: 10px 0; }
+#play { min-width: 84px; text-align: center; }
+#time { flex: 1; min-width: 0; height: 40px; }
+@media (max-width: 560px) { body { font-size: 16px; } #pair { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<!--BODY-->
+<script>
+"use strict";
+(() => {
+  const FILMS = /*FILMS*/null, $ = id => document.getElementById(id), HZ = 5;
+  let film = null, at = 0, playing = false, before = 0;
+  const colour = name => getComputedStyle(document.documentElement).getPropertyValue(name);
+
+  function draw(id, flight) {
+    const c = $(id), size = c.clientWidth, dpr = Math.min(2, devicePixelRatio || 1), g = c.getContext("2d");
+    if (c.width !== Math.round(size * dpr)) c.width = c.height = Math.round(size * dpr);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, size, size);
+    const half = film.half, X = x => (x / 10 - 110 + half) / (2 * half) * size, Y = y => size - X(y);
+    g.fillStyle = colour("--block");
+    for (const points of film.solid) {
+      g.beginPath();
+      for (const [x, y] of points) g.lineTo(X(10 * x), Y(10 * y));
+      g.fill();
+    }
+    const k = Math.min(Math.floor(at), flight.frames.length - 1), now = flight.frames[k];
+    const next = flight.frames[Math.min(k + 1, flight.frames.length - 1)], part = at < flight.frames.length - 1 ? at - k : 0;
+    g.font = "11px system-ui";
+    for (let i = 0; i < now.length; i += 4) {
+      if (now[i + 3] === 2) continue;                       // arrived
+      const mix = j => now[i + j] + part * (next[i + j] - now[i + j]), x = X(mix(0)), y = Y(mix(1));
+      const lost = now[i + 3] === 1;
+      g.strokeStyle = g.fillStyle = colour(lost ? "--bad" : "--accent");
+      g.lineWidth = 1.5;
+      if (!lost) {
+        g.beginPath();
+        for (let t = Math.max(0, k - 12); t <= k; t++) g.lineTo(X(flight.frames[t][i]), Y(flight.frames[t][i + 1]));
+        g.stroke();
+        g.beginPath();
+        g.arc(x, y, 4, 0, 7);
+        g.fill();
+        g.fillText(Math.round(mix(2) / 10), x + 6, y - 4);
+      } else {
+        g.lineWidth = 2.5;
+        g.beginPath();
+        g.moveTo(x - 5, y - 5); g.lineTo(x + 5, y + 5); g.moveTo(x + 5, y - 5); g.lineTo(x - 5, y + 5);
+        g.stroke();
+      }
+    }
+  }
+
+  function show() {
+    draw("with", film.with);
+    draw("without", film.without);
+    $("time").value = Math.floor(at);
+    $("clock").textContent = (at / HZ).toFixed(1) + " s";
+    $("play").textContent = playing ? "Pause" : "Play";
+  }
+
+  function tick(t) {
+    if (playing) {
+      at = Math.min(film.last, at + Math.min(0.1, (t - before) / 1000) * HZ * 1.5);
+      if (at >= film.last) playing = false;
+      show();
+    }
+    before = t;
+    requestAnimationFrame(tick);
+  }
+
+  for (const b of document.querySelectorAll("[data-film]")) {
+    if (!FILMS || !FILMS[b.dataset.film]) {
+      b.hidden = true;
+      b.nextElementSibling.hidden = false;
+      continue;
+    }
+    b.onclick = () => {
+      film = FILMS[b.dataset.film];
+      film.last = Math.max(film.with.frames.length, film.without.frames.length) - 1;
+      const first = film.with.frames[0];
+      film.half = 5 + Math.max(...first.map((v, i) => i % 4 < 2 ? Math.abs(v / 10 - 110) : 0));
+      const lost = [...film.without.fate].filter(f => f === "c").length;
+      $("filmTitle").textContent = `In ${film.place}: ${lost} crash without this rule`;
+      $("time").max = film.last;
+      at = 0;
+      playing = true;
+      $("film").hidden = false;
+      show();
+      $("film").scrollIntoView({ block: "start" });
+    };
+  }
+  $("play").onclick = () => { if (at >= film.last) at = 0; playing = !playing; show(); };
+  $("time").oninput = () => { at = Number($("time").value); playing = false; show(); };
+  addEventListener("resize", () => film && show());
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

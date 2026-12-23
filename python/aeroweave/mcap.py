@@ -418,7 +418,7 @@ def _read_scenario(folder):
 
 
 def _read_dims(folder):
-    """3 for a model 3 run (meta.json says "dims": 3), else 2."""
+    """3 for a 3D run (meta.json says "dims": 3), else 2."""
     try:
         meta = json.loads((folder / "meta.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):

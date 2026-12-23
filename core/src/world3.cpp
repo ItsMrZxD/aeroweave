@@ -1,6 +1,6 @@
 // Engine model 3: flight in 3D, the ground and obstacle tops, and the height
 // parts of the sensors. Everything shared with models 1 and 2 is in world.cpp.
-// Rules: docs/p1-3d-spec.md, part A.
+// Rules: docs/design.md.
 //
 // Per physics tick: move3 (here), battery, walls and ceiling, touch_surfaces
 // (here), then obstacles, drones and the rest as on every model.
@@ -19,16 +19,20 @@ namespace {
 // weight. Below 1 because the lag only closes in on hover thrust.
 const double kHoverShare = 0.999;
 
-// The share of the way to its target a first-order lag goes in one tick.
-double lag_share(double tau) { return tau > 0.0 ? 1.0 - std::exp(-kDt / tau) : 1.0; }
+// The share of the way to its target a first-order lag goes in one tick. Model 3
+// only, like lagged_thrust below, so the system's maths.
+double lag_share(double tau) {
+    return tau > 0.0 ? 1.0 - Maths{}.exp(-kDt / tau) : 1.0;
+}
 
-double norm(Vec3 v) { return std::hypot(std::hypot(v.x, v.y), v.z); }
+double norm(Vec3 v, const Maths& m) { return m.hypot(m.hypot(v.x, v.y), v.z); }
 
 // What the motors and the attitude loop make of the wanted thrust: its size
 // follows as a first-order lag, and so does its direction.
 Vec3 lagged_thrust(const DroneType& type, Vec3 now, Vec3 wanted) {
-    const double size_now = norm(now);
-    const double size_wanted = norm(wanted);
+    const Maths m{};
+    const double size_now = norm(now, m);
+    const double size_wanted = norm(wanted, m);
     const double tau = size_wanted > size_now ? type.motor_tau_up : type.motor_tau_down;
     if (!(tau > 0.0) && !(type.tilt_tau > 0.0)) return wanted;  // no lag at all
 
@@ -42,7 +46,7 @@ Vec3 lagged_thrust(const DroneType& type, Vec3 now, Vec3 wanted) {
     const double share = lag_share(type.tilt_tau);
     Vec3 dir{from.x + (to.x - from.x) * share, from.y + (to.y - from.y) * share,
              from.z + (to.z - from.z) * share};
-    const double length_now = norm(dir);  // both point up, so it is never 0
+    const double length_now = norm(dir, m);  // both point up, so it is never 0
     dir = {dir.x / length_now, dir.y / length_now, dir.z / length_now};
     return {dir.x * size, dir.y * size, dir.z * size};
 }
@@ -95,7 +99,7 @@ void World::fly_multicopter(size_t i) {
     // 2. The thrust for it, per kg. Altitude comes first: the level part gives
     // way to the tilt limit and then to the thrust limit.
     double up = std::max(a_up + kGravity, 0.0);  // it cannot push itself down
-    Vec2 side = clamp_length(a, up * std::tan(type.max_tilt));
+    Vec2 side = clamp_length(a, up * math_.tan(type.max_tilt));
     const double most = type.thrust_ratio * effects_[i].motor * kGravity;
     if (up >= most) {
         up = most;
@@ -122,7 +126,7 @@ void World::fly_multicopter(size_t i) {
     s.x[i] += v.x * kDt;
     s.y[i] += v.y * kDt;
     s.z[i] += s.vz[i] * kDt;
-    if (length(v) > kHeadingMinSpeed) s.heading[i] = std::atan2(v.y, v.x);
+    if (length(v) > kHeadingMinSpeed) s.heading[i] = math_.atan2(v.y, v.x);
 }
 
 // Fixed-wing style: level flight as on models 1 and 2, and a climb rate through
@@ -159,7 +163,7 @@ void World::fall(size_t i) {
 
 void World::cut_motors(size_t i) {
     WorldState& s = state_;
-    s.failed[i] = 1;
+    s.failed[i] = 1;  // model 4: its motors are told to stop, and run down
     s.speed[i] = 0.0;
     s.thrust_x[i] = 0.0;
     s.thrust_y[i] = 0.0;
@@ -208,7 +212,7 @@ void World::touch_surfaces(size_t i) {
         return;
     }
     s.vz[i] = std::max(s.vz[i], 0.0);
-    const double thrust = norm({s.thrust_x[i], s.thrust_y[i], s.thrust_z[i]});
+    const double thrust = norm({s.thrust_x[i], s.thrust_y[i], s.thrust_z[i]}, math_);
     if (!type.turn && thrust < kHoverShare * kGravity) {  // standing on it
         s.x[i] = before_[i].x;
         s.y[i] = before_[i].y;
@@ -244,8 +248,8 @@ double World::surface_below(size_t i) const {
 int World::set_voxels(double ox, double oy, double oz, double cell, int nx, int ny, int nz,
                       const void* bits, int nbytes, std::string& error) {
     constexpr size_t kMaxCells = size_t{1} << 28;  // 32 MiB of bits
-    if (!model3()) {
-        error = "aw_set_voxels: the world is not on model 3";
+    if (!three_d()) {
+        error = "aw_set_voxels: the world is not on model 3 or 4";
         return AW_ERR_INVALID_ARG;
     }
     if (state_.tick != 0 || state_.step_count != 0) {
@@ -282,7 +286,14 @@ int World::set_voxels(double ox, double oy, double oz, double cell, int nx, int 
     const uint8_t* raw = static_cast<const uint8_t*>(bits);
     grid.bits.assign(raw, raw + nbytes);
     for (size_t i = 0; i < drone_count(); ++i) {  // as for obstacles
-        if (voxels_touch(grid, position(i), type_of(i).radius, kRestSlack)) {
+        bool inside = false;
+        if (model4()) {
+            ball_voxels(grid, position(i), type_of(i).radius,
+                        [&](Vec3, double) { inside = true; });
+        } else {
+            inside = voxels_touch(grid, position(i), type_of(i).radius, kRestSlack);
+        }
+        if (inside) {
             error = "aw_set_voxels: drone " + std::to_string(scenario_.drones[i].id) +
                     " starts inside a solid cell";
             return AW_ERR_INVALID_ARG;
@@ -292,6 +303,15 @@ int World::set_voxels(double ox, double oy, double oz, double cell, int nx, int 
     voxels_ = std::move(grid);
     for (size_t i = 0; i < drone_count(); ++i) {
         state_.rng_range[i] = Rng(stream_seed(state_.seed, scenario_.drones[i].id, kStreamRange));
+    }
+    if (model4()) {  // a drone may now have a foot under a top
+        for (size_t i = 0; i < drone_count(); ++i) {
+            const double was = state_.z[i];
+            stand4(i);
+            state_.obs_z[i] += state_.z[i] - was;
+            state_.obs_altitude[i] += state_.z[i] - was;
+        }
+        sense_neighbours();
     }
     sense_ranges3();
     return AW_OK;
@@ -306,7 +326,7 @@ void World::sense_height(size_t i, bool fresh) {
     const int32_t id = scenario_.drones[i].id;
     const double step_time = scenario_.ticks_per_step * kDt;
     const auto draw = [&](int stream) {
-        return gaussian_pair_keyed(s.seed, stream, id, 0, s.step_count, 0).x;
+        return gaussian_pair_keyed(s.seed, stream, id, 0, s.step_count, 0, math_).x;
     };
 
     if (s.step_count > 0) {  // the slow errors: no time has passed at step 0
@@ -346,16 +366,20 @@ void World::sense_imu(size_t i) {
     WorldState& s = state_;
     ImuState& m = s.imu[i];
     const double step_time = scenario_.ticks_per_step * kDt;
-    const double c = std::cos(s.heading[i]);
-    const double sn = std::sin(s.heading[i]);
+    if (model4()) {
+        sense_imu4(i);
+        return;
+    }
+    double sn = 0.0, c = 0.0;
+    math_.sincos(s.heading[i], sn, c);
 
     // The lean of the thrust vector, in the heading frame (a turn drone has none).
     double roll = 0.0, pitch = 0.0;
-    if (norm({s.thrust_x[i], s.thrust_y[i], s.thrust_z[i]}) > 0.0) {
+    if (norm({s.thrust_x[i], s.thrust_y[i], s.thrust_z[i]}, math_) > 0.0) {
         const double forward = s.thrust_x[i] * c + s.thrust_y[i] * sn;
         const double left = -s.thrust_x[i] * sn + s.thrust_y[i] * c;
-        roll = std::atan2(-left, s.thrust_z[i]);
-        pitch = std::atan2(forward, s.thrust_z[i]);
+        roll = math_.atan2(-left, s.thrust_z[i]);
+        pitch = math_.atan2(forward, s.thrust_z[i]);
     }
 
     if (s.step_count > 0 && active(i)) {
@@ -377,14 +401,25 @@ void World::sense_imu(size_t i) {
     m.prev_roll = roll;
     m.prev_pitch = pitch;
 
+    add_imu_noise(i);
+}
+
+// Truth plus keyed noise (none in cheat mode). The noise never feeds into the
+// next step.
+void World::add_imu_noise(size_t i) {
+    WorldState& s = state_;
+    ImuState& m = s.imu[i];
     const DroneType& type = type_of(i);
     if (!cheat_ && s.step_count > 0 && active(i) &&
         (type.imu_accel_noise > 0.0 || type.imu_gyro_noise > 0.0)) {
         const int32_t id = scenario_.drones[i].id;
-        const Vec2 a01 = gaussian_pair_keyed(s.seed, kStreamImuAccel, id, 0, s.step_count, 0);
-        const Vec2 a2 = gaussian_pair_keyed(s.seed, kStreamImuAccel, id, 0, s.step_count, 1);
-        const Vec2 g01 = gaussian_pair_keyed(s.seed, kStreamImuGyro, id, 0, s.step_count, 0);
-        const Vec2 g2 = gaussian_pair_keyed(s.seed, kStreamImuGyro, id, 0, s.step_count, 1);
+        const auto pair = [&](int stream, int k) {
+            return gaussian_pair_keyed(s.seed, stream, id, 0, s.step_count, k, math_);
+        };
+        const Vec2 a01 = pair(kStreamImuAccel, 0);
+        const Vec2 a2 = pair(kStreamImuAccel, 1);
+        const Vec2 g01 = pair(kStreamImuGyro, 0);
+        const Vec2 g2 = pair(kStreamImuGyro, 1);
         m.ax += a01.x * type.imu_accel_noise;
         m.ay += a01.y * type.imu_accel_noise;
         m.az += a2.x * type.imu_accel_noise;
@@ -432,8 +467,10 @@ void World::sense_ranges3() {
                 r.angle = -0.5 * f.fov + (beam % f.beams + 0.5) * f.fov / f.beams;
                 const double angle = s.heading[i] + r.angle;
                 const double elevation = type.range_rows[static_cast<size_t>(row)];
-                const double flat = std::cos(elevation);
-                d = {flat * std::cos(angle), flat * std::sin(angle), std::sin(elevation)};
+                double rise = 0.0, flat = 0.0, sine = 0.0, cosine = 0.0;
+                math_.sincos(elevation, rise, flat);
+                math_.sincos(angle, sine, cosine);
+                d = {flat * cosine, flat * sine, rise};
             } else {
                 const bool down = type.range_down && beam == in_rows;
                 d = {0.0, 0.0, down ? -1.0 : 1.0};
@@ -471,8 +508,8 @@ void World::sense_ranges3() {
                 } else if (u <= f.p_short + f.p_max + f.p_rand) {
                     r.distance = uniform(1) * f.max_range;
                 } else {
-                    const double n = keyed ? gaussian_pair_from(keyed_draw(key, 2)).x
-                                           : rng.gaussian_pair().x;
+                    const double n = keyed ? gaussian_pair_from(keyed_draw(key, 2), math_).x
+                                           : rng.gaussian_pair(math_).x;
                     r.distance = std::clamp(hit + n * f.noise, 0.0, f.max_range);
                 }
             }

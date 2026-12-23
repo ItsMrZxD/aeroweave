@@ -1,4 +1,4 @@
-"""Many training episodes stepped together (docs/p3-spec.md, P3b).
+"""Many training episodes stepped together (docs/guide.md).
 
     venv = AeroVecEnv("scenarios/3d/wall-hop.json", 8, seed=1)
     obs, infos = venv.reset()                       # lists, one entry per episode

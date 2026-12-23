@@ -13,9 +13,11 @@
 
 #include "aeroweave.h"
 #include "grid.h"
+#include "maths.h"
 #include "rng.h"
 #include "scenario.h"
 #include "voxels.h"
+#include "world4.h"
 
 namespace aw {
 
@@ -32,7 +34,6 @@ const int kHitDrone = 2;
 const int kHitGround = 3;  // model 3
 
 const double kPi = 3.141592653589793238462643383279;
-const double kGravity = 9.81;  // m/s^2
 // Below this speed (m/s) the heading is left as it was.
 const double kHeadingMinSpeed = 0.05;
 // Bits of WorldState::wall_contact.
@@ -92,6 +93,9 @@ struct Effects {
     double jump_x = 0.0;        // m, gps_jump offset of the position reading
     double jump_y = 0.0;
     double baro_rate = 0.0;  // m/s, model 3
+    // Model 4 rotor faults, by rotor number.
+    bool   rotor_off[kMaxRotors] = {};
+    double rotor_health[kMaxRotors] = {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0};
 };
 
 // A running range_burst: beams beam-1..beam+1 read strength x the true distance.
@@ -146,6 +150,24 @@ struct ImuState {
     double roll_rate = 0.0, pitch_rate = 0.0, yaw_rate = 0.0;
     double prev_vx = 0.0, prev_vy = 0.0, prev_vz = 0.0;
     double prev_heading = 0.0, prev_roll = 0.0, prev_pitch = 0.0;
+};
+
+// Model 4: a bump going on, so that one contact gives one collision event
+// (amendment 25).
+struct Bump {
+    int32_t drone = 0;  // drone index
+    int32_t what = 0;   // kHit*
+    int64_t other = 0;  // the edge, the obstacle (-1: solid cells) or the drone index
+    int64_t tick = 0;   // the last tick they touched
+};
+
+// What the contact of one substep found (contact4).
+struct Contact4 {
+    bool   touching = false;  // a point within 1 mm of its surface
+    bool   deep = false;      // a point was below it
+    bool   rest = false;      // it lies still: speed and rates are now 0
+    bool   on_top = false;    // the hardest one hit a top, not the ground
+    double fastest = 0.0;     // the fastest approach to a surface, m/s
 };
 
 // Everything that changes, and so everything a snapshot holds (snapshot.cpp
@@ -206,7 +228,7 @@ struct WorldState {
 
     std::vector<uint32_t> overrides;  // per drone, bit AW_OVR_* set = switched on
 
-    // Model 3. On models 1 and 2 all of these stay 0 (and neighbour_z empty).
+    // Models 3 and 4. On models 1 and 2 all of these stay 0 (and neighbour_z empty).
     std::vector<double>  z, vz;
     std::vector<double>  cmd_c;  // last vertical command (vz or climb rate)
     std::vector<double>  thrust_x, thrust_y, thrust_z;  // applied, per kg, m/s^2
@@ -220,6 +242,10 @@ struct WorldState {
     // Model 3 IMU: the reading, and the state it was last measured from. Part of a
     // snapshot only if some drone type has an IMU.
     std::vector<ImuState> imu;
+
+    // Model 4: empty on the others, so their snapshots are unchanged.
+    std::vector<Body4> body;
+    std::vector<Bump>  bumps;
 };
 
 class World {
@@ -238,8 +264,8 @@ public:
     // Queues a fault for the start of the next step. Same return rule as step().
     int inject(const aw_fault* fault, std::string& error);
 
-    // Model 3 only: attaches (or replaces) the voxel occupancy grid, before the first
-    // step. `bits` holds `nbytes` bytes, see voxels.h. Same return rule as step().
+    // Models 3 and 4: attaches (or replaces) the voxel occupancy grid, before the
+    // first step. `bits` holds `nbytes` bytes, see voxels.h. Same return rule as step().
     int set_voxels(double ox, double oy, double oz, double cell, int nx, int ny, int nz,
                    const void* bits, int nbytes, std::string& error);
 
@@ -264,6 +290,23 @@ public:
     void neighbours3(aw_neighbour3* out) const;
     void ranges3(aw_range3* out) const;
     void imu3(aw_imu_reading3* out) const;
+    void truth4(aw_state4* out) const;  // all zero on models 1 to 3
+    // Switches the closest-approach search on or off (off at the start).
+    void track_separation(bool on);
+    bool tracking() const { return track_; }
+    // The smallest gap to another drone over the ticks of the last control step
+    // (before the first: as they stand), infinity if there was none. Only while
+    // tracking.
+    void min_separation(double* out) const {
+        std::copy(gap_.begin(), gap_.end(), out);
+    }
+    // Model 4: the wind at drone i's centre now, m/s.
+    Vec3 wind4(size_t i) const;
+    // Force and torque on a model 4 drone for a given airspeed, body rates and
+    // rotor speeds. Changes nothing. Same return rule as step().
+    int rotor_model(int32_t drone_id, const double* airspeed, const double* rates,
+                    const double* rotor_speeds, double* force, double* torque,
+                    std::string& error) const;
     void out_of_range_counts(int64_t* out) const {
         std::copy(state_.out_of_range.begin(), state_.out_of_range.end(), out);
     }
@@ -292,8 +335,32 @@ public:
 private:
     const Scenario scenario_;
     const bool     cheat_;
+    const Maths    math_;  // std:: for models 1 to 3, pm:: for model 4
     WorldState     state_;
-    VoxelGrid      voxels_;  // model 3: empty unless set_voxels was called
+    VoxelGrid      voxels_;  // 3D: empty unless set_voxels was called
+
+    std::vector<model4::Airframe> frames_;  // model 4: one per drone type
+
+    // The closest approach (aw_min_separation), when asked for. It only looks:
+    // none of this is part of the state, and it has a grid of its own.
+    bool track_ = false;
+    std::vector<double>   gap_;       // per drone, over the ticks of this step
+    std::vector<int32_t>  gap_in_;    // 1 = counts in this tick
+    std::vector<uint32_t> gap_near_;  // the closest drone last tick, to start from
+    Grid                  gap_grid_;
+
+    // Model 4, worked out afresh at the start of every tick (none of it is state).
+    model4::Ripples             ripples_;  // the wind field's waves
+    std::vector<double>         ripple_now_;  // rate x time + phase of each
+    uint64_t                    ripple_seed_ = 0;  // the seed they were drawn from
+    std::vector<Vec3>           air_;    // the wind at each drone's centre
+    std::vector<Vec3>           wake_;   // downwash: kMaxRotors hubs, then the centre
+    std::vector<uint8_t>        in_wake_;
+    std::vector<double>         under_;  // the height of what is below each hub
+    std::vector<model4::Wake>   wakes_;  // one per drone that blows one
+    std::vector<uint32_t>       wake_by_, wake_order_;  // whose they are; by position
+    Grid                        wake_grid_;
+    std::vector<int32_t>        wake_at_;  // 1 = can stand in a wake
 
     // Largest values over all drone types, for the grid.
     double max_radius_ = 0.0;
@@ -311,6 +378,18 @@ private:
     Grid grid_;
     std::vector<size_t> near_;
     std::vector<std::pair<size_t, size_t>> hits_;
+    struct Pair4 {  // two drones touching on model 4
+        double at[3];    // their midpoint: the order of the impulses
+        double n[3];     // from the second to the first
+        double overlap;
+        size_t i, j;
+    };
+    struct Hit4 {
+        size_t i, other;
+        bool fast;
+    };
+    std::vector<Pair4> pairs4_;
+    std::vector<Hit4> hit4_;
     std::vector<const Obstacle*> near_obstacles_;
     std::vector<double> air2_;     // model 2: airspeed squared in this tick, per drone
     std::vector<int32_t> msg_no_;  // model 2: messages so far per sender, this step
@@ -321,14 +400,15 @@ private:
     size_t index_of(int32_t id) const;
     bool active(size_t i) const { return state_.status[i] == AW_DRONE_ACTIVE; }
     bool model2() const { return scenario_.model == 2; }
-    bool model3() const { return scenario_.model == 3; }
-    // Models 2 and 3 key their neighbour, radio, ground link and fault draws.
+    bool model4() const { return scenario_.model == 4; }
+    bool three_d() const { return scenario_.three_d(); }  // models 3 and 4
+    // Models 2 to 4 key their neighbour, radio, ground link and fault draws.
     bool keyed_model() const { return scenario_.model >= 2; }
     Vec3 position(size_t i) const { return {state_.x[i], state_.y[i], state_.z[i]}; }
-    // Between two drones: flat on models 1 and 2, 3D on model 3.
+    // Between two drones: flat on models 1 and 2, 3D on models 3 and 4.
     double distance(size_t i, size_t j) const {
-        const double flat = std::hypot(state_.x[j] - state_.x[i], state_.y[j] - state_.y[i]);
-        return model3() ? std::hypot(flat, state_.z[j] - state_.z[i]) : flat;
+        const double flat = math_.hypot(state_.x[j] - state_.x[i], state_.y[j] - state_.y[i]);
+        return three_d() ? math_.hypot(flat, state_.z[j] - state_.z[i]) : flat;
     }
     // True if the override AW_OVR_* is on for drone i. Every random draw is made
     // whether or not it is, so nothing else in the run moves.
@@ -356,7 +436,47 @@ private:
     void sense_ranges();
     aw_obs3 observation(size_t i) const;
 
-    // world3.cpp: model 3
+    void measure_gaps();  // over the drones in gap_in_
+
+    // world4.cpp: model 4
+    void start4();                        // the initial state, in the constructor
+    void make_waves4();                   // the wind field of state_.seed
+    void look4();                         // wind, downwash and what is below, for all
+    void downwash4();
+    void move4(size_t i);                 // one tick: controller, motors, forces
+    bool moving4(size_t i) const {        // in play, or a wreck not yet at rest
+        return active(i) || !(state_.body[i].flags & kResting);
+    }
+    double rotor_limit(size_t i) const;   // the most its rotors can turn now, rad/s
+    // What the velocity loop wants for this tick: the force (N, world), its
+    // direction and the attitude that goes with it.
+    struct Plan4 {
+        Vec3 force;
+        Vec3 axis{0.0, 0.0, 1.0};
+        model4::Quat wanted;
+        double thrust = 0.0;  // collective of an attitude command, N
+    };
+    Plan4 plan4(size_t i, Vec3 wind);
+    void battery4(size_t i, bool drain);
+    Vec3 own_air_force4(size_t i, Vec3 wind) const;  // what the velocity loop cancels
+    void truth3_of4(size_t i, aw_state3& out) const;  // tilt and thrust
+
+    // contact4.cpp: model 4 contact (section 6)
+    void bump4();                 // model 4: edges, obstacles and drones, once per tick
+    void bump_world4(size_t i);
+    void bump_drones4();
+    bool new_bump(size_t i, int32_t what, int64_t other);  // false while one goes on
+    void stand4(size_t i);        // lifts a drone that starts with a foot under a surface
+    // Whether a contact point can reach a surface in this tick; fills near_obstacles_
+    // with the obstacles whose tops it could be.
+    bool near_surface4(size_t i);
+    // The height of the ground or the highest top under (x, y) that is at most
+    // `bound`. Obstacles: those of near_obstacles_.
+    double surface4(double x, double y, double bound) const;
+    Contact4 contact4(size_t i, const model4::Mat& at, Vec3& rate, const double* start_z,
+                      double thrust);
+
+    // world3.cpp: models 3 and 4
     double wind_up_at(size_t i) const;  // the vertical part of the wind
     void move3(size_t i);
     void fly_multicopter(size_t i);
@@ -368,6 +488,8 @@ private:
     void sense_height(size_t i, bool fresh);
     void sense_ranges3();
     void sense_imu(size_t i);  // after sense() has filled the truth into the readings
+    void sense_imu4(size_t i);  // world4.cpp: what a real IMU feels
+    void add_imu_noise(size_t i);
 
     // faults.cpp
     void update_faults();  // ends and starts, at the start of a control step

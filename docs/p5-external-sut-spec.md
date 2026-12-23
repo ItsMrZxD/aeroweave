@@ -21,9 +21,13 @@ when this is built.
 
 Software-in-the-loop only. No radio link to a vehicle, no hardware, no flight.
 
-## The open problem: the engine is not a rotor model
+## The open problem: motor commands
 
-Both autopilots command motors. The engine takes velocity or turn commands for a point
+This was written before engine model 4. Model 4 has rotors and takes motor levels
+(`Command.motors`, 4 rotors), so a third way is open now: let the autopilot drive it. That is
+not tried, and its torques are its weakest part (see the guide). What follows holds for models 1 to 3.
+
+Both autopilots command motors. Models 1 to 3 take velocity or turn commands for a point
 mass (model 3 adds a thrust vector, not rotors). Two ways around it, neither free:
 
 1. **Outer loop only.** The autopilot is used for what it decides (offboard velocity

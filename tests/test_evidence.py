@@ -1,4 +1,4 @@
-"""Evidence bundle, claim ledger and report (docs/p5-spec.md, P5e)."""
+"""Evidence bundle, claim ledger and report (docs/guide.md)."""
 
 import json
 import pathlib
@@ -99,7 +99,7 @@ class BundleTests(unittest.TestCase):
         self.assertIn("couriers.py", data["campaign"]["sut"]["B"]["sources"])
         self.assertEqual(data["campaign"]["profiles"]["small"]["sha256"],
                          self.profile.hash)
-        self.assertEqual(data["provenance"]["api_version"], 11)
+        self.assertEqual(data["provenance"]["api_version"], 12)
         self.assertIn("evidence.py", data["provenance"]["analysis_code"]["files"])
 
     def test_same_campaign_same_head(self):

@@ -29,7 +29,7 @@ from fake_engine import FakeEngine
 
 BENCH = ROOT / "scenarios" / "benchmark"
 # sha256 of bench-1.json itself. bench-1 is frozen: if this fails, undo the change
-# (or make bench-2); do not update the number. Updated once, in review fix round 2,
+# (or make bench-2); do not update the number. Updated once, with a later fix,
 # which added "model" and "tiers": scenarios, seeds and their hashes did not change.
 BENCH_1 = "a2f3cef170a96029d939331b6886111a2a7e370b079790f6dd140bd2e86070e4"
 EAST = Command.velocity(10, 0)

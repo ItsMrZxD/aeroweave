@@ -1,4 +1,4 @@
-"""P1 part B (docs/p1-3d-spec.md): the Python side of engine model 3 - recording,
+"""P1 part B (docs/design.md): the Python side of engine model 3 - recording,
 metrics, the scenarios in scenarios/3d/, the two examples, the MCAP height, and one
 smoke test each for a run, an experiment, a search and a counterfactual replay on a
 3D scenario. Needs the engine DLL (build it first: build.ps1)."""

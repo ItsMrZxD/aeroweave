@@ -1,4 +1,4 @@
-"""Black-box flight recorder (docs/m6-spec.md section 4).
+"""Black-box flight recorder (docs/design.md).
 
 The last blackbox_seconds of control steps are kept for every drone. When
 something goes wrong with a drone, its buffer runs on for AFTER more seconds
@@ -43,10 +43,11 @@ what happened in the control step that began then:
     ground_age  only in ground-link runs: age (s) of the newest observation the
               station had of this drone when the controller looked, null = none
 
-On model 3 (scenario "model": 3) each part also holds the third dimension, added
-after the 2D fields: truth gets z, vz, tilt; obs gets z, vz, altitude; a neighbour
-row gets dz, dvz after its heading; an "others" row gets z, vz after its heading.
-Models 1 and 2 write exactly what is listed above.
+On the 3D models (3 and 4) each part also holds the third dimension, added after
+the 2D fields: truth gets z, vz, tilt; obs gets z, vz, altitude; a neighbour row
+gets dz, dvz after its heading; an "others" row gets z, vz after its heading. On
+model 4 cmd is [kind, a, b, c, d]. Models 1 and 2 write exactly what is listed
+above.
 """
 
 import math
@@ -56,6 +57,7 @@ from itertools import islice
 
 from . import explain
 from .command import Command
+from .models import is_3d, model_of
 from .types import (CMD_NONE, CMD_TURN, DRONE_ACTIVE, EV_COLLISION, EV_DRONE_LOST,
                     EV_FAULT, EV_FAULT_END, FAULT_NAMES, LOST_NAMES)
 
@@ -151,7 +153,8 @@ class BlackBox:
                  skip_overruns=False, max_files=10, seed=0):
         self.scene = explain.Scene(scenario, control_dt, window)
         self.output = output
-        self._three_d = scenario.get("model", 2) == 3
+        self._three_d = is_3d(scenario)
+        self._four = model_of(scenario) == 4     # commands of four numbers
         self.skip_overruns = skip_overruns
         self._written = max(1, round(seconds / control_dt))     # steps in a file
         # The explanations may look further back than a file does: the window, a
@@ -343,13 +346,17 @@ class BlackBox:
         obs = step.obs.get(drone_id)
         command = step.commands.get(drone_id)
         reach = 1.5 * self.scene.drones[drone_id].neighbour_range or OTHERS_RADIUS
+        cmd = None
+        if command is not None:
+            cmd = [command.kind, float(command.a), float(command.b)]
+            if self._four:
+                cmd += [float(command.c), float(command.d)]
         entry = {
             "t": step.t,
             "truth": {"status": me.status, "x": me.x, "y": me.y, "vx": me.vx,
                       "vy": me.vy, "heading": me.heading, "battery": me.battery},
             "obs": None if obs is None else _obs(obs, self._three_d),
-            "cmd": None if command is None else
-                   [command.kind, float(command.a), float(command.b)],
+            "cmd": cmd,
             "send": [] if command is None else [to for to, _data in command.messages],
             "notes": step.notes.get(drone_id, {}),
             "radio": [[o.sent, o.done, o.link_name, o.msg_id, o.from_id, o.to_id,

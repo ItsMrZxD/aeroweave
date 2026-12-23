@@ -1,4 +1,4 @@
-"""What changes a failure? Replay it (docs/m7-spec.md sections 2, 5 and 8).
+"""What changes a failure? Replay it (docs/design.md).
 
 While a run goes on, the runner keeps a ring of checkpoints: the engine's
 snapshot, the controllers and hooks, the messages under way and the state of the
@@ -66,6 +66,7 @@ from .controller import DroneController, FleetController
 from .engine import EngineError
 from .explain import Failure
 from .hooks import Hooks
+from .models import model_of
 from .stats import mcnemar_exact, newcombe_paired
 from .types import DRONE_ACTIVE, Neighbour
 
@@ -94,6 +95,7 @@ _TESTS = (
     ("perfect_ground_link", ("perfect_ground_link",), "ground_link", False),
     ("no_faults", ("no_faults",), "faults", True),
     ("no_wind", ("no_wind",), "wind", False),
+    ("no_downwash", ("no_downwash",), "downwash", False),     # model 4: it feels none
 )
 ALL_PERFECT = "all_perfect"      # every test that applies, at once: the upper bound
 TEST_NAMES = tuple(name for name, *_rest in _TESTS) + (ALL_PERFECT,)
@@ -118,7 +120,8 @@ def scenario_has(scenario):
         "ground_link": "ground" in scenario,
         "faults": bool(scenario.get("faults")),
         "wind": (any(wind.get("steady", ())) or wind.get("gust_strength", 0) > 0
-                 or bool(wind.get("zones"))),
+                 or bool(wind.get("zones")) or bool(wind.get("waves"))),
+        "downwash": model_of(scenario) == 4 and len(scenario.get("drones", [])) > 1,
     }
     return {name for name, present in found.items() if present}
 

@@ -1,4 +1,4 @@
-"""Proof of the evidence ledger and assurance report (docs/p5-spec.md, P5e).
+"""Proof of the evidence ledger and assurance report (docs/guide.md).
 
     python examples/assurance_proof.py [--out DIR]
 

@@ -1,4 +1,4 @@
-"""Determinism qualification (docs/p5-spec.md, P5b)."""
+"""Determinism qualification (docs/guide.md)."""
 
 import json
 import pathlib
@@ -54,7 +54,7 @@ class QualifyTests(unittest.TestCase):
         self.assertEqual(len(set(q.trace_hashes)), 1)
         self.assertEqual(q.schedule_sha256, proof.SCHEDULE.hash)
         self.assertEqual(len(q.scenario_sha256), 64)
-        self.assertEqual(q.fingerprint["api_version"], 11)
+        self.assertEqual(q.fingerprint["api_version"], 12)
         self.assertEqual(len(q.fingerprint["engine_binary_sha256"]), 64)
         self.assertNotIn(str(pathlib.Path.home()), json.dumps(q.to_dict()))
 

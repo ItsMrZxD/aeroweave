@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>AEROWEAVE lab</title>
+<style>
+/*CSS*/
+</style>
+</head>
+<body>
+<header>
+  <h1>AEROWEAVE lab</h1>
+  <label>Scene <select id="scene"></select></label>
+</header>
+<main>
+  <section id="stage" aria-label="Flight">
+    <div id="views">
+      <figure><canvas id="viewA" aria-label="The flight. Drag to turn, scroll or pinch to zoom, tap a drone to pick it."></canvas><figcaption id="nameA" hidden>As it was</figcaption></figure>
+      <figure id="second" hidden><canvas id="viewB" aria-label="The same flight with one cause taken away."></canvas><figcaption id="nameB"></figcaption></figure>
+      <p id="look"></p>
+    </div>
+    <div id="time">
+      <button id="play" type="button">Pause</button>
+      <div id="track"><input id="slider" type="range" min="0" max="3000" value="0" aria-label="Time"><div id="marks" aria-hidden="true"></div></div>
+      <output id="clock">0.0 s</output>
+      <label>Speed <select id="speed"><option value="0.25">1/4</option><option value="1" selected>1</option><option value="4">4</option></select></label>
+    </div>
+  </section>
+  <aside>
+    <div id="story" role="status" aria-live="polite" hidden></div>
+    <section aria-labelledby="breakTitle">
+      <h2 id="breakTitle">Break it</h2>
+      <label id="whoRow">Which drone <select id="who"></select></label>
+      <div id="breaks"></div>
+    </section>
+    <section aria-labelledby="ifTitle">
+      <h2 id="ifTitle">What if</h2>
+      <p>Take one thing away from here on and watch both flights.</p>
+      <div class="row"><select id="cause" aria-label="What to take away"></select><button id="split" type="button">Split</button></div>
+    </section>
+    <section aria-labelledby="linkTitle">
+      <h2 id="linkTitle">Pass it on</h2>
+      <p>The link holds the whole flight. Whoever opens it gets the same one.</p>
+      <div class="row"><button id="copy" type="button">Copy the link</button><button id="save" type="button">Save as file</button></div>
+      <input id="linkText" readonly hidden aria-label="The link">
+      <p id="print"></p>
+    </section>
+    <section aria-labelledby="setTitle">
+      <h2 id="setTitle">Start again with</h2>
+      <label>Pilot <select id="pilot"></select></label>
+      <label id="dronesRow">Drones <input id="drones" type="range"><output id="dronesOut"></output></label>
+      <label>Wind <input id="wind" type="range" min="0" max="15" step="1"><output id="windOut"></output></label>
+      <label>From <input id="from" type="range" min="0" max="345" step="15"><output id="fromOut"></output></label>
+      <label>Gusts <input id="gust" type="range" min="0" max="5" step="0.5"><output id="gustOut"></output></label>
+      <label>Seed <input id="seed" type="number" min="0" max="4294967295" step="1"></label>
+      <button id="again" type="button">Start again</button>
+    </section>
+    <details id="own">
+      <summary>Fly it with your own code</summary>
+      <p>JavaScript. It runs on your PC only, shut off from this page and the network.</p>
+      <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your controller"></textarea>
+      <button id="runCode" type="button">Fly with this code</button>
+      <p id="codeSays" role="status"></p>
+    </details>
+  </aside>
+</main>
+<footer>This is a simulator. What works here is no proof that a real drone is safe.</footer>
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>

@@ -3,7 +3,9 @@
 //
 // Layout: header (magic, format, engine model, scenario check, cheat, drone
 // count), the state fields in the order of visit_state, then a hash of everything before it.
+#include <algorithm>
 #include <cstring>
+#include <limits>
 #include <type_traits>
 
 #include "world.h"
@@ -94,7 +96,7 @@ private:
 // Every field of WorldState, once, for both directions. (InFlight has no
 // padding bytes, and the C structs are filled with zeroed padding.)
 template <class Archive, class State>
-void visit_state(Archive& a, State& s, bool imu) {
+void visit_state(Archive& a, State& s, bool imu, bool four) {
     a.value(s.seed);
     a.value(s.tick);
     a.value(s.end_reason);
@@ -165,6 +167,8 @@ void visit_state(Archive& a, State& s, bool imu) {
     a.per_drone(s.baro_error);
     a.list(s.neighbour_z);
     if (imu) a.per_drone(s.imu);  // only when a drone type has an IMU: other snapshots are unchanged
+    a.per_drone(s.body);          // model 4; empty on the others, so theirs are unchanged
+    if (four) a.list(s.bumps);
 }
 
 static_assert(sizeof(InFlight) ==
@@ -176,7 +180,10 @@ static_assert(sizeof(aw_range) == 2 * sizeof(int32_t) + 2 * sizeof(double));
 static_assert(sizeof(aw_command3) == 2 * sizeof(int32_t) + 4 * sizeof(double));
 static_assert(sizeof(aw_obs3) == 2 * sizeof(int32_t) + 9 * sizeof(double));
 static_assert(sizeof(ImuState) == 12 * sizeof(double));
+static_assert(sizeof(Body4) ==
+              (4 + 3 + kMaxRotors + 3 * 3 + 5) * sizeof(double) + 2 * sizeof(int64_t));
 static_assert(sizeof(Vec2) == 2 * sizeof(double));
+static_assert(sizeof(Bump) == 2 * sizeof(int32_t) + 2 * sizeof(int64_t));
 static_assert(sizeof(aw_fault) == 4 * sizeof(int32_t) + 2 * sizeof(double));
 static_assert(sizeof(aw_radio_outcome) == 2 * sizeof(double) + 6 * sizeof(int32_t));
 
@@ -190,7 +197,7 @@ std::vector<uint8_t> World::snapshot() const {
     w.value(scenario_.check);
     w.value(static_cast<uint32_t>(cheat_ ? 1 : 0));
     w.value(static_cast<uint32_t>(drone_count()));
-    visit_state(w, state_, any_imu_);
+    visit_state(w, state_, any_imu_, model4());
     w.value(hash_bytes(w.bytes.data(), w.bytes.size()));
     return std::move(w.bytes);
 }
@@ -238,13 +245,19 @@ bool World::restore(const void* data, size_t size, std::string& error) {
     }
 
     WorldState s = state_;  // gives the per-drone arrays their size
-    visit_state(r, s, any_imu_);
+    visit_state(r, s, any_imu_, model4());
     if (!r.ok() || !r.at_end()) {
         error = damaged;
         return false;
     }
     state_ = std::move(s);
     refresh_effects();
+    if (model4() && state_.seed != ripple_seed_) make_waves4();  // the wind goes with the seed
+    // The closest approach is not part of the state: as the drones stand now.
+    if (track_) {
+        track_ = false;
+        track_separation(true);
+    }
     return true;
 }
 

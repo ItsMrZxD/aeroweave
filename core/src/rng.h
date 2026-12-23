@@ -6,6 +6,7 @@
 #include <cmath>
 #include <cstdint>
 
+#include "maths.h"
 #include "vec2.h"
 
 namespace aw {
@@ -58,6 +59,9 @@ inline uint64_t splitmix64(uint64_t x) {
 //                         every beam but the first level row (elevation 0),
 //                         which keeps stream 7
 //
+//   22 wind field of model 4  triple, 0, 0; k 0..2 its rotation
+//                         wave, 1, 0; k 0 phase, 1 rate of change
+//
 // A stream drone that is out of play draws nothing more from gust and range,
 // which is safe: it never comes back, and no other drone uses its stream.
 const int kStreamPosition = 0;
@@ -82,6 +86,7 @@ const int kStreamNeighbourZ = 18;
 const int kStreamRangeRows = 19;
 const int kStreamImuAccel = 20;
 const int kStreamImuGyro = 21;
+const int kStreamTurbulence = 22;  // model 4: see the table above
 
 inline uint64_t stream_seed(uint64_t seed, int32_t drone_id, int sensor_index) {
     return splitmix64(seed
@@ -95,10 +100,13 @@ inline double unit_interval(uint64_t bits) {
 }
 
 // Two independent standard normal values from two uniform ones (Box-Muller).
-inline Vec2 box_muller(double u1, double u2) {
-    const double r = std::sqrt(-2.0 * std::log(u1));
+// Always said which maths: a default would let a model 4 world slip into std::.
+inline Vec2 box_muller(double u1, double u2, const Maths& m) {
+    const double r = std::sqrt(-2.0 * m.log(u1));
     const double angle = 6.283185307179586476925286766559 * u2;
-    return {r * std::cos(angle), r * std::sin(angle)};
+    double s = 0.0, c = 0.0;
+    m.sincos(angle, s, c);
+    return {r * c, r * s};
 }
 
 // The part of a key that several draws share (all but k).
@@ -126,13 +134,13 @@ inline double uniform_keyed(uint64_t seed, int stream, int64_t a, int64_t b, int
 }
 
 // Two standard normal values from the bits of one keyed draw.
-inline Vec2 gaussian_pair_from(uint64_t bits) {
-    return box_muller(unit_interval(bits), unit_interval(splitmix64(bits)));
+inline Vec2 gaussian_pair_from(uint64_t bits, const Maths& m) {
+    return box_muller(unit_interval(bits), unit_interval(splitmix64(bits)), m);
 }
 
 inline Vec2 gaussian_pair_keyed(uint64_t seed, int stream, int64_t a, int64_t b, int64_t tick,
-                                int k) {
-    return gaussian_pair_from(keyed(seed, stream, a, b, tick, k));
+                                int k, const Maths& m) {
+    return gaussian_pair_from(keyed(seed, stream, a, b, tick, k), m);
 }
 
 // xoshiro256** (Blackman, Vigna).
@@ -161,10 +169,10 @@ public:
     double uniform() { return unit_interval(next()); }
 
     // Two independent standard normal values (Box-Muller).
-    Vec2 gaussian_pair() {
+    Vec2 gaussian_pair(const Maths& m) {
         const double u1 = uniform();
         const double u2 = uniform();
-        return box_muller(u1, u2);
+        return box_muller(u1, u2, m);
     }
 
 private:

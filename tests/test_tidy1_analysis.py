@@ -1,4 +1,4 @@
-"""Tidy-up 1, part B (docs/tidy-1-spec.md): the gps_noisy factor and the
+"""Tidy-up 1, part B (docs/design.md): the gps_noisy factor and the
 experiment key record_every."""
 
 import json
@@ -104,7 +104,7 @@ class TestGpsNoisy(Base):
         self.assertEqual(list(why["primary"]), ["gps_noisy"])
 
     def test_the_viewer_knows_every_cause(self):
-        text = (ROOT / "viewer" / "index.html").read_text(encoding="utf-8")
+        text = (ROOT / "viewer" / "js" / "base.js").read_text(encoding="utf-8")
         listed = text.split("const CAUSES = [", 1)[1].split("]", 1)[0]
         for name in CAUSES:
             self.assertIn(f'"{name}"', listed)

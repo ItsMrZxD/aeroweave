@@ -1,5 +1,5 @@
 // A voxel occupancy grid (model 3): solid / empty cells on a regular grid, beside
-// the obstacle prisms. Rules: docs/p2-spec.md, section P2b.
+// the obstacle prisms. Rules: docs/guide.md.
 //
 // Cell (ix, iy, iz) covers [origin + i * cell, origin + (i + 1) * cell] on each axis.
 // Bit number ((ix * ny + iy) * nz + iz), row-major x -> y -> z (z runs fastest), is
@@ -116,6 +116,94 @@ inline double voxel_top_below(const VoxelGrid& g, Vec2 p, double r, double bound
         return false;
     });
     return best;
+}
+
+// The highest top of a solid cell under the point (x, y) that is at most `bound`
+// and has no solid cell on it; -infinity if there is none.
+inline double voxel_top_at(const VoxelGrid& g, double x, double y, double bound) {
+    const double none = -std::numeric_limits<double>::infinity();
+    if (x < g.ox || y < g.oy || x > g.ox + g.nx * g.cell || y > g.oy + g.ny * g.cell) {
+        return none;
+    }
+    const double up = std::floor((bound - g.oz) / g.cell) - 1.0;
+    if (up < 0.0) return none;
+    const int ix = voxel_detail::cell_of(x, g.ox, g.cell, g.nx);
+    const int iy = voxel_detail::cell_of(y, g.oy, g.cell, g.ny);
+    for (int iz = static_cast<int>(std::min(up, static_cast<double>(g.nz - 1))); iz >= 0; --iz) {
+        if (g.solid(ix, iy, iz) && !g.solid(ix, iy, iz + 1)) return g.oz + (iz + 1) * g.cell;
+    }
+    return none;
+}
+
+// The top of the solid cells stacked on cell (ix, iy, iz), which is solid.
+inline double stack_top(const VoxelGrid& g, int ix, int iy, int iz) {
+    while (g.solid(ix, iy, iz + 1)) ++iz;
+    return g.oz + (iz + 1) * g.cell;
+}
+
+// The solid cells against a ball (centre c, radius r), by the rules of
+// ball_touches: body(n, depth) for each, n out of the cell. A face with a solid
+// cell on it is not free.
+template <class Body>
+void ball_voxels(const VoxelGrid& g, Vec3 c, double r, Body body) {
+    const double from[3] = {c.x, c.y, c.z};
+    const double low[3] = {g.ox, g.oy, g.oz};
+    const int count[3] = {g.nx, g.ny, g.nz};
+    int first[3], last[3], here[3];
+    bool inside = true;
+    for (int a = 0; a < 3; ++a) {
+        if (from[a] + r < low[a] || from[a] - r > low[a] + count[a] * g.cell) return;
+        first[a] = voxel_detail::cell_of(from[a] - r, low[a], g.cell, count[a]);
+        last[a] = voxel_detail::cell_of(from[a] + r, low[a], g.cell, count[a]);
+        here[a] = voxel_detail::cell_of(from[a], low[a], g.cell, count[a]);
+        inside = inside && from[a] >= low[a] && from[a] <= low[a] + count[a] * g.cell;
+    }
+    if (inside && g.solid(here[0], here[1], here[2])) {  // out by the nearest free face
+        if (!(stack_top(g, here[0], here[1], here[2]) > c.z + 0.01)) return;
+        double best = std::numeric_limits<double>::infinity();
+        double n[3] = {};
+        for (int a = 0; a < 3; ++a) {
+            for (const int step : {1, -1}) {
+                int at[3] = {here[0], here[1], here[2]};
+                while (g.solid(at[0], at[1], at[2])) at[a] += step;
+                const double face = low[a] + (at[a] + (step < 0 ? 1 : 0)) * g.cell;
+                if (a == 2 && at[a] < 0 && !(g.oz > 0.0)) continue;  // the ground
+                const double far = std::fabs(face - from[a]);
+                if (far < best) {
+                    best = far;
+                    n[0] = n[1] = n[2] = 0.0;
+                    n[a] = step;
+                }
+            }
+        }
+        body(Vec3{n[0], n[1], n[2]}, best + r);
+        return;
+    }
+    for (int ix = first[0]; ix <= last[0]; ++ix) {
+        for (int iy = first[1]; iy <= last[1]; ++iy) {
+            for (int iz = first[2]; iz <= last[2]; ++iz) {
+                if (!g.solid(ix, iy, iz)) continue;
+                const int at[3] = {ix, iy, iz};
+                double d[3];
+                bool free_face = true;
+                for (int a = 0; a < 3; ++a) {
+                    const double start = low[a] + at[a] * g.cell;
+                    d[a] = from[a] - std::clamp(from[a], start, start + g.cell);
+                    if (d[a] != 0.0) {  // the cell on that side is nearer
+                        int next[3] = {ix, iy, iz};
+                        next[a] += d[a] > 0.0 ? 1 : -1;
+                        free_face = free_face && !g.solid(next[0], next[1], next[2]);
+                    }
+                }
+                if (!free_face) continue;
+                const double far = std::sqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
+                if (!(far < r) || !(stack_top(g, ix, iy, iz) > c.z + 0.01)) continue;
+                // far = 0 only for a centre exactly on a face: any way out will do.
+                body(far > 1e-12 ? Vec3{d[0] / far, d[1] / far, d[2] / far} : Vec3{0.0, 0.0, 1.0},
+                     r - far);
+            }
+        }
+    }
 }
 
 // From p in the direction d (length 1) to the first solid cell, by grid traversal

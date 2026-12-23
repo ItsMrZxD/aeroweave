@@ -1,4 +1,4 @@
-"""World import pipeline (docs/p2-spec.md, P2c): readers, voxelizer, world files, and
+"""World import pipeline (docs/guide.md): readers, voxelizer, world files, and
 a scenario that points at a world file, flown on the engine."""
 
 import base64

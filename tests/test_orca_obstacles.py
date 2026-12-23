@@ -1,4 +1,4 @@
-"""ORCA's static obstacles (docs/review-fix-2-spec.md, part D). Geometry by hand
+"""ORCA's static obstacles (docs/design.md). Geometry by hand
 first, then runs: the C++ ones need the engine (build.ps1) and skip without it."""
 
 import hashlib

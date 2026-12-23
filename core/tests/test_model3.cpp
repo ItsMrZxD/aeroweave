@@ -1,4 +1,4 @@
-// Engine model 3 (3D): docs/p1-3d-spec.md, part A.
+// Engine model 3 (3D): docs/design.md.
 #include <algorithm>
 #include <cmath>
 #include <string>
@@ -155,8 +155,8 @@ void test_scenario3() {
     aw_world* c = aw_create(scene(quad(), one).c_str(), 1, 0);
     CHECK(c != nullptr && aw_model_version(c) == 3);
     aw_destroy(c);
-    CHECK(std::string(aw_engine_version()) == "0.3.0");
-    CHECK(aw_api_version() == 11);
+    CHECK(std::string(aw_engine_version()) == "0.4.0");
+    CHECK(aw_api_version() == 12);
 }
 
 /* ---- Flight --------------------------------------------------------------- */

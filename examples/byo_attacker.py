@@ -1,4 +1,4 @@
-"""Bring your own attacker (docs/byo-attacker-spec.md).
+"""Bring your own attacker (docs/guide.md).
 
     python examples/byo_attacker.py [--seed N]
 

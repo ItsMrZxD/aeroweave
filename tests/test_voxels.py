@@ -1,4 +1,4 @@
-"""Voxel occupancy collision (docs/p2-spec.md, P2b) through the Python bindings: the
+"""Voxel occupancy collision (docs/guide.md) through the Python bindings: the
 tower proof. The engine rules are tested in core/tests/test_voxels.cpp."""
 
 import pathlib

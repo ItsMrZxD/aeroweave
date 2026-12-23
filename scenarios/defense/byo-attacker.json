@@ -1,7 +1,7 @@
 {
   "format": 1,
   "name": "defense-byo-attacker",
-  "description": "Same defense as defense-single, but the intruder is supplied by the scenario's \"attackers\" block instead of the runner script: here it names a built-in CurvedApproach with a wide bend. Run it with TeamRunner.run(..., attackers=\"allow\") because a \"code\" entry imports Python. Shows the bring-your-own-attacker plug-in point (docs/byo-attacker-spec.md); swap the block for your own \"code\" class or \"policy\" file.",
+  "description": "Same defense as defense-single, but the intruder is supplied by the scenario's \"attackers\" block instead of the runner script: here it names a built-in CurvedApproach with a wide bend. Run it with TeamRunner.run(..., attackers=\"allow\") because a \"code\" entry imports Python. Shows the bring-your-own-attacker plug-in point (docs/guide.md); swap the block for your own \"code\" class or \"policy\" file.",
   "model": 3,
   "world": {"width": 100, "height": 60, "ceiling": 30},
   "control_hz": 50,

@@ -1,4 +1,4 @@
-"""Independent-reference filter-consistency test (review 2, C6 full).
+"""Independent-reference filter-consistency test (the full form).
 
 The tracker's Kalman update is consistent when the normalised innovation squared
 (NIS = y^T S^-1 y) of each update is a chi-square(dof) draw, dof = the measurement

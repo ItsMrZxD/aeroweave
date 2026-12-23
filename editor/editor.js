@@ -1,5 +1,5 @@
 "use strict";
-/* AEROWEAVE world editor (docs/p2-spec.md, P2a).
+/* AEROWEAVE world editor (docs/guide.md).
    Draws a world top-down and writes an ordinary scenario .json: prism obstacles
    (z0/z1), zones, drones, waypoints, a ground station, a coverage box. No engine
    change. Zero dependencies; runs from disk. The page state is plain JSON, so undo is

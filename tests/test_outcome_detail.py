@@ -1,4 +1,4 @@
-"""Radio outcome detail levels (docs/review-fix-1-spec.md A.2): the engine
+"""Radio outcome detail levels (docs/design.md A.2): the engine
 wrapper and the delivery metrics."""
 
 import pathlib

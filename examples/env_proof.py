@@ -1,4 +1,4 @@
-"""P3a proof (docs/p3-spec.md): the training environment works end to end.
+"""P3a proof (docs/guide.md): the training environment works end to end.
 
     python examples/env_proof.py
 

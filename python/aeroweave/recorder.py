@@ -1,4 +1,4 @@
-"""Writes one run to disk (docs/design.md section 9, docs/m1-spec.md section 3).
+"""Writes one run to disk (docs/design.md section 9).
 
 frames.jsonl holds nothing wall-clock: the same run gives the same bytes.
 """
@@ -12,7 +12,7 @@ from .types import (EV_COLLISION, EV_DRONE_LOST, EV_FAULT, EV_FAULT_END, FAULT_N
 
 FORMAT_VERSION = 1
 _HIT_NAMES = {HIT_EDGE: "edge", HIT_OBSTACLE: "obstacle", HIT_DRONE: "drone",
-              HIT_GROUND: "ground"}       # ground: model 3 only
+              HIT_GROUND: "ground"}       # ground: 3D models only
 
 
 def _dumps(value):
@@ -57,7 +57,8 @@ class NullRecorder:
     def write_world(self, world):
         pass
 
-    def write_frame(self, time, truth, commands, obs=None, ranges=None, notes=None):
+    def write_frame(self, time, truth, commands, obs=None, ranges=None, notes=None,
+                    body=None):
         pass
 
     def write_blackbox(self, filename, entries):
@@ -93,13 +94,23 @@ class Recorder:
 
     battery: add each drone's battery as an 8th value of its truth row (the
     runner asks for it when a drone type in the scenario has a battery).
-    dims: 3 for a model 3 run (docs/p1-3d-spec.md B1). Its rows then carry the
-    height and the climb rate too, and the battery comes as the 11th value:
+    dims: 3 for a 3D run, models 3 and 4 (docs/design.md). Its rows then
+    carry the height and the climb rate too, and the battery comes as the 11th
+    value:
 
         truth  [id, status, x, y, z, vx, vy, vz, heading, tilt(, battery)]
         obs    [id, flags, x, y, z, vx, vy, vz, heading, altitude]
 
     Rows of models 1 and 2 (dims 2) are exactly as they always were.
+
+    A model 4 run adds what only it has, and only when write_frame() gets `body`
+    (World.truth4()):
+
+        cmd    [id, kind, a, b, c, d]     all four numbers of the command
+        body   [id, qw, qx, qy, qz, wx, wy, wz, W0 .. W7]     attitude (body to
+               world), body rates (rad/s), rotor speeds (rad/s, 0 = no rotor)
+
+    Models 1 to 3 have cmd rows of [id, kind, a, b] and no "body" key.
     """
 
     def __init__(self, runs_dir, name, battery=False, dims=2):
@@ -121,10 +132,12 @@ class Recorder:
         viewer: world.json. Only written for a scenario with a world.file."""
         self._write_json("world.json", world)
 
-    def write_frame(self, time, truth, commands, obs=None, ranges=None, notes=None):
+    def write_frame(self, time, truth, commands, obs=None, ranges=None, notes=None,
+                    body=None):
         """truth: States. commands: {drone_id: Command}. obs: Obs list or None.
         ranges: {drone_id: (distance or None for a dead beam, ...)} or None.
-        notes: {drone_id: {key: value}} or None.
+        notes: {drone_id: {key: value}} or None. body: State4s of a model 4 world,
+        else None.
         """
         if self.dims == 3:
             rows = [[s.drone_id, s.status, s.x, s.y, s.z, s.vx, s.vy, s.vz, s.heading,
@@ -135,12 +148,15 @@ class Recorder:
         if self.battery:
             for row, s in zip(rows, truth):
                 row.append(s.battery)
-        frame = {
-            "t": time,
-            "truth": rows,
-            "cmd": [[i, c.kind, float(c.a), float(c.b)]
-                    for i, c in sorted(commands.items())],
-        }
+        if body is None:
+            cmd = [[i, c.kind, float(c.a), float(c.b)]
+                   for i, c in sorted(commands.items())]
+        else:
+            cmd = [[i, c.kind, float(c.a), float(c.b), float(c.c), float(c.d)]
+                   for i, c in sorted(commands.items())]
+        frame = {"t": time, "truth": rows, "cmd": cmd}
+        if body is not None:
+            frame["body"] = [[b.drone_id, *b.q, *b.rates, *b.rotor_speeds] for b in body]
         if obs is not None:
             if self.dims == 3:
                 frame["obs"] = [[o.drone_id, o.flags, o.x, o.y, o.z, o.vx, o.vy, o.vz,

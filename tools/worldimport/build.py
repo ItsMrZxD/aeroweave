@@ -1,5 +1,5 @@
 """Place a model in a world, voxelize it, and write the world file and a scenario
-(docs/p2-spec.md, P2c). Standard library only."""
+(docs/guide.md). Standard library only."""
 
 import json
 import math

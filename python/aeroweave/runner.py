@@ -27,6 +27,7 @@ from .explain import cause_counts
 from .hooks import Hooks
 from .metrics import (AgeOfInformation, Altitude, Coverage, Flight, GroundLink,
                       LinkOutcomes, Separation)
+from .models import is_3d, model_of
 from .recorder import FORMAT_VERSION, NullRecorder, Recorder, default_run_name
 from .scenario import load_scenario, scenario_hash, validate_scenario
 from .worldfile import resolve_scenario, world_for_viewer
@@ -51,7 +52,7 @@ class DroneOutcome:
     lost_at: float | None       # s, None if it was never lost
     lost_cause: str | None      # "crash", "battery", "failure" or None
     hit: str | None             # what it crashed into: "drone <id>", "obstacle",
-                                # "ground" (model 3) or "edge" (an edge does not
+                                # "ground" (3D models) or "edge" (an edge does not
                                 # stop a drone); None
     waypoints_done: int
     waypoints_total: int
@@ -172,10 +173,13 @@ def _rng(seed, drone_id):
     return random.Random(f"aeroweave/{seed}/{drone_id}")
 
 
-def _checked(command):
+def _checked(command, four=False):
+    """four: model 4, where all four numbers are used; other models ignore d, and
+    models 1 and 2 ignore c."""
     if not isinstance(command, Command):
         raise TypeError(f"expected a Command, got {type(command).__name__}")
-    if not (math.isfinite(command.a) and math.isfinite(command.b)):
+    if not (math.isfinite(command.a) and math.isfinite(command.b)
+            and (not four or math.isfinite(command.c) and math.isfinite(command.d))):
         raise ValueError(f"command values must be finite: {command}")
     return command
 
@@ -184,6 +188,7 @@ class _Fleet:
     """Drives one FleetController."""
 
     is_fleet = True
+    four = False           # a model 4 world: check all four command numbers
 
     def __init__(self, controller):
         self.controller = controller
@@ -204,7 +209,7 @@ class _Fleet:
             if not isinstance(commands, dict):
                 raise TypeError("FleetController.step must return a dict, got "
                                 f"{type(commands).__name__}")
-            return {i: _checked(c) for i, c in commands.items()}
+            return {i: _checked(c, self.four) for i, c in commands.items()}
         except Exception as e:
             raise _ControllerFailure(-1, e) from e
 
@@ -220,6 +225,7 @@ class _PerDrone:
     """Drives one DroneController per drone."""
 
     is_fleet = False
+    four = False           # as in _Fleet
 
     def __init__(self, factory, drone_ids):
         self.controllers = {}
@@ -246,7 +252,8 @@ class _PerDrone:
             if not o.flags or o.drone_id in self.lost:
                 continue
             try:
-                commands[o.drone_id] = _checked(self.controllers[o.drone_id].step(o))
+                commands[o.drone_id] = _checked(self.controllers[o.drone_id].step(o),
+                                                self.four)
             except Exception as e:
                 raise _ControllerFailure(o.drone_id, e) from e
         return commands
@@ -396,9 +403,17 @@ def _drone_outcomes(scenario, truth, events):
     return outcomes
 
 
-def _model_of(world):
-    """The engine model of a world (1 or 2 for an engine that does not say)."""
-    return world.model_version() if hasattr(world, "model_version") else 2
+def _track_separation(world):
+    """Ask the engine to measure the closest approach on every physics tick. False
+    if it cannot (ToyEngine, older engines): then only the samples count."""
+    switch = getattr(world, "track_separation", None)
+    if switch is None:
+        return False
+    try:
+        switch(True)
+    except EngineError:
+        return False
+    return True
 
 
 def _wrap(controller, drone_ids):
@@ -542,6 +557,7 @@ def run(scenario, controller, seed=0, *, engine=None, cheat=False, runs_dir="run
         control_dt = 1.0 / scenario.get("control_hz", 50)
         infos = _drone_infos(scenario, control_dt, seed)
         driver = _wrap(controller, list(infos))
+        driver.four = model_of(world) == 4
         coverage = Coverage.from_scenario(scenario)
         link = None
         ground = scenario.get("ground")
@@ -554,7 +570,7 @@ def run(scenario, controller, seed=0, *, engine=None, cheat=False, runs_dir="run
             folder = name or default_run_name(scenario.get("name", "scenario"),
                                               driver.name, seed)
             output = Recorder(runs_dir, folder, battery=battery,
-                              dims=3 if _model_of(world) == 3 else 2)
+                              dims=3 if is_3d(world) else 2)
         else:
             output = NullRecorder()
             record_ranges = False
@@ -580,7 +596,7 @@ def run(scenario, controller, seed=0, *, engine=None, cheat=False, runs_dir="run
                 })
                 if hasattr(world, "model_version"):
                     meta["model"] = world.model_version()
-                    if meta["model"] == 3:
+                    if is_3d(world):
                         meta["dims"] = 3       # models 1 and 2 leave it out
                 recorder.write_meta(meta)
                 recorder.write_scenario(scenario)
@@ -642,7 +658,10 @@ def _loop(world, driver, recorder, scenario, control_dt, infos, record_obs, reco
     end_reason = None
     controller_ms = []
     failure = None
-    three_d = _model_of(world) == 3
+    three_d = is_3d(world)
+    # Attitude and rotors are only there to be recorded.
+    with_body = model_of(world) == 4 and recorder.path is not None
+    ticks = _track_separation(world)
     separation = Separation(three_d)
     flight = Flight(three_d)
     altitude = Altitude() if three_d else None
@@ -666,6 +685,8 @@ def _loop(world, driver, recorder, scenario, control_dt, infos, record_obs, reco
         nonlocal last_truth, ground_crashes
         truth = last_truth = world.truth()
         separation.add(truth)
+        if ticks:
+            separation.add_ticks(world.min_separation())
         flight.add(truth)
         if altitude:
             altitude.add(truth)
@@ -681,6 +702,8 @@ def _loop(world, driver, recorder, scenario, control_dt, infos, record_obs, reco
                       world.ground_observations())
         frame = (world.time(), truth, commands, obs if record_obs else None, ranges,
                  notes if record_notes else None)
+        if with_body:
+            frame += (world.truth4(),)
         if steps % record_every == 0:
             recorder.write_frame(*frame)
             unwritten = None

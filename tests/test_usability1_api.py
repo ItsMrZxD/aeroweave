@@ -1,5 +1,5 @@
 """Usability round 1, part A: install files, per-drone outcomes and InjectAt
-(docs/usability-1-spec.md). Most tests need no DLL; the last class does."""
+(docs/design.md). Most tests need no DLL; the last class does."""
 
 import dataclasses
 import json

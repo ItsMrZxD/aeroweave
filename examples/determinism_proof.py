@@ -1,4 +1,4 @@
-"""Proof of fault schedules and determinism qualification (docs/p5-spec.md, P5b).
+"""Proof of fault schedules and determinism qualification (docs/guide.md).
 
     python examples/determinism_proof.py [--seed N] [--repeats K]
 

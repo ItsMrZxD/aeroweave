@@ -359,7 +359,7 @@ class TestTypes(unittest.TestCase):
 
 class TestResponseTimeGuard(unittest.TestCase):
     """A response_time below ~4 physics ticks makes the velocity relaxation unstable
-    (review 2, docs/review-2-response.md C3)."""
+."""
 
     @staticmethod
     def _validate(response_time):

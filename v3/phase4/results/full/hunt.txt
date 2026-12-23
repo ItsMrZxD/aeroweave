@@ -1,0 +1,12 @@
+inside the limits: 5000 flights, 0 touches, 0 with an alarm, closest 0.0198 m (580 s)
+  wind, times the bound       first touch at 4 (after 38 flights); none at 1.25, 1.5, 2, 3; alarm in 33 % of flights
+  position error, times E     first touch at 1.25 (after 20 flights); none at no level; alarm in 72 % of flights
+  motor at this share         no touch up to 0.2, closest 1.429 m; none at 0.9, 0.8, 0.6, 0.4, 0.2; alarm in 98 % of flights
+  slower response, tau times  no touch up to 4, closest 1.345 m; none at 1.1, 1.25, 1.5, 2, 4; alarm in 92 % of flights
+  faster response, tau times  first touch at 0.2 (after 124 flights); none at 0.8, 0.6, 0.4; alarm in 100 % of flights
+  push, times D               first touch at 5 (after 8 flights); none at no level; alarm in 31 % of flights
+  watchman off:
+  motor at this share         first touch at 0.9 (after 13 flights); none at no level; alarm in 0 % of flights
+  watchman off:
+  slower response, tau times  first touch at 1.25 (after 1 flights); none at 1.1; alarm in 0 % of flights
+mark j: met (1435 s)

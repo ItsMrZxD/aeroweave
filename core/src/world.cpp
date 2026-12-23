@@ -1,7 +1,6 @@
 // World stepping: physics v1, walls, collisions, waypoints, end conditions,
 // sensors. Radio is in radio.cpp, snapshots in snapshot.cpp.
-// Rules: docs/m1-spec.md section 2, docs/m3-spec.md section 2 and
-// docs/m4-spec.md section 1. Faults are in faults.cpp.
+// Rules: docs/design.md. Faults are in faults.cpp.
 #include "world.h"
 
 #include <algorithm>
@@ -64,7 +63,8 @@ aw_obs flat(const aw_obs3& o) {
 }
 
 // A command as the engine keeps it: kind AW_CMD_NONE, _VELOCITY or _TURN, with
-// c = 0 unless it is a 3D one on model 3. Other kinds are left as they are.
+// c = 0 unless it is a 3D one in a 3D world. Other kinds are left as they are;
+// the model 4 ones (5 to 7) keep all four numbers.
 aw_command3 as_command3(const aw_command& c, bool) {
     return {c.drone_id, c.kind, c.a, c.b, 0.0, 0.0};
 }
@@ -74,13 +74,17 @@ aw_command3 as_command3(const aw_command3& c, bool three_d) {
     if (c.kind == AW_CMD_VELOCITY3) out.kind = AW_CMD_VELOCITY;
     if (c.kind == AW_CMD_TURN3) out.kind = AW_CMD_TURN;
     if (three_d && (c.kind == AW_CMD_VELOCITY3 || c.kind == AW_CMD_TURN3)) out.c = c.c;
+    if (c.kind >= AW_CMD_ATTITUDE && c.kind <= AW_CMD_MOTORS) {
+        out.c = c.c;
+        out.d = c.d;
+    }
     return out;
 }
 
 }  // namespace
 
 World::World(Scenario scenario, uint64_t seed, bool cheat)
-    : scenario_(std::move(scenario)), cheat_(cheat) {
+    : scenario_(std::move(scenario)), cheat_(cheat), math_{scenario_.model == 4} {
     const size_t n = drone_count();
     WorldState& s = state_;
     s.seed = seed;
@@ -120,18 +124,20 @@ World::World(Scenario scenario, uint64_t seed, bool cheat)
         s.y.push_back(d.y);
         s.heading.push_back(d.heading);
         s.z[i] = d.z;
-        if (model3() && !type.turn) s.thrust_z[i] = kGravity;  // hovering
+        if (three_d() && !type.turn) s.thrust_z[i] = kGravity;  // hovering
         if (type.turn) {  // already flying, straight ahead at the lowest speed
             s.heading[i] = wrap_angle(d.heading);
             s.speed[i] = type.min_speed;
             s.cmd_a[i] = type.min_speed;
-            s.vx[i] = type.min_speed * std::cos(s.heading[i]);
-            s.vy[i] = type.min_speed * std::sin(s.heading[i]);
+            double sine = 0.0, cosine = 0.0;
+            math_.sincos(s.heading[i], sine, cosine);
+            s.vx[i] = type.min_speed * cosine;
+            s.vy[i] = type.min_speed * sine;
             if (scenario_.wind.on) {
                 const Vec2 wind = wind_at(i);
                 s.vx[i] += wind.x;
                 s.vy[i] += wind.y;
-                if (model3()) s.vz[i] = wind_up_at(i);
+                if (three_d()) s.vz[i] = wind_up_at(i);
             }
         }
         s.rng_position.emplace_back(stream_seed(seed, d.id, kStreamPosition));
@@ -144,18 +150,18 @@ World::World(Scenario scenario, uint64_t seed, bool cheat)
         s.rng_range.emplace_back(stream_seed(seed, d.id, kStreamRange));
         s.rng_ground.emplace_back(stream_seed(seed, d.id, kStreamGround));
         if (type.velocity_bias > 0.0 && !cheat_) {
-            const Vec2 bias = s.rng_drift[i].gaussian_pair() * type.velocity_bias;
+            const Vec2 bias = s.rng_drift[i].gaussian_pair(math_) * type.velocity_bias;
             s.bias_x[i] = bias.x;
             s.bias_y[i] = bias.y;
         }
-        if (model3() && type.velocity_bias > 0.0 && !cheat_) {
-            s.bias_z[i] = gaussian_pair_keyed(seed, kStreamClimbBias, d.id, 0, 0, 0).x *
+        if (three_d() && type.velocity_bias > 0.0 && !cheat_) {
+            s.bias_z[i] = gaussian_pair_keyed(seed, kStreamClimbBias, d.id, 0, 0, 0, math_).x *
                           type.velocity_bias;
         }
         if (type.range.beams > 0) {
             max_beam_range_ = std::max(max_beam_range_, type.range.max_range);
         }
-        if (model3() && type.imu) any_imu_ = true;
+        if (three_d() && type.imu) any_imu_ = true;
         max_radius_ = std::max(max_radius_, type.radius);
         max_neighbour_range_ = std::max(max_neighbour_range_, type.neighbour_range);
         max_radio_range_ = std::max(max_radio_range_, type.radio_range);
@@ -172,6 +178,7 @@ World::World(Scenario scenario, uint64_t seed, bool cheat)
     s.ground_obs.assign(n, aw_obs3{});
     for (size_t i = 0; i < n; ++i) s.ground_obs[i].drone_id = scenario_.drones[i].id;
     s.ground_made.assign(n, -1);
+    if (model4()) start4();
     sense();  // readings for step 0
 }
 
@@ -184,7 +191,7 @@ size_t World::index_of(int32_t id) const {
 }
 
 int World::set_override(int kind, int32_t drone_id, bool on, std::string& error) {
-    if (kind < AW_OVR_PERFECT_NEIGHBOURS || kind > AW_OVR_PERFECT_ALTITUDE) {
+    if (kind < AW_OVR_PERFECT_NEIGHBOURS || kind > AW_OVR_NO_DOWNWASH) {
         error = "aw_override: unknown override kind " + std::to_string(kind);
         return AW_ERR_INVALID_ARG;
     }
@@ -243,9 +250,9 @@ int World::run_step(const char* fn, const Command* cmds, int n, bool ground,
         const bool turn = type_of(i).turn;
         // The 3D kinds only exist in aw_command3.
         const int32_t last_kind =
-            std::is_same_v<Command, aw_command3> ? AW_CMD_TURN3 : AW_CMD_TURN;
+            std::is_same_v<Command, aw_command3> ? AW_CMD_MOTORS : AW_CMD_TURN;
         const bool known = cmd.kind >= AW_CMD_NONE && cmd.kind <= last_kind;
-        const aw_command3 plain = as_command3(cmd, model3());
+        const aw_command3 plain = as_command3(cmd, three_d());
         const int32_t kind = known ? plain.kind : cmd.kind;
         if (kind == AW_CMD_TURN && !turn) {
             error = who + ": turn command sent to a velocity drone";
@@ -259,8 +266,18 @@ int World::run_step(const char* fn, const Command* cmds, int n, bool ground,
             error = who + ": unknown command kind " + std::to_string(cmd.kind);
             return AW_ERR_INVALID_ARG;
         }
+        if (kind >= AW_CMD_ATTITUDE) {
+            if (!model4()) {
+                error = who + ": attitude, rates and motor commands need \"model\": 4";
+                return AW_ERR_INVALID_ARG;
+            }
+            if (kind == AW_CMD_MOTORS && type_of(i).frame.rotors != 4) {
+                error = who + ": motor commands are for drones with 4 rotors";
+                return AW_ERR_INVALID_ARG;
+            }
+        }
         if (kind != AW_CMD_NONE && !(std::isfinite(plain.a) && std::isfinite(plain.b) &&
-                                     std::isfinite(plain.c))) {
+                                     std::isfinite(plain.c) && std::isfinite(plain.d))) {
             error = who + ": command is not a finite number";
             return AW_ERR_INVALID_ARG;
         }
@@ -272,16 +289,21 @@ int World::run_step(const char* fn, const Command* cmds, int n, bool ground,
     for (int c = 0; c < n; ++c) {
         if (cmds[c].kind == AW_CMD_NONE) continue;
         const size_t i = target[static_cast<size_t>(c)];
-        const aw_command3 cmd = as_command3(cmds[c], model3());
+        const aw_command3 cmd = as_command3(cmds[c], three_d());
         if (ground) {
             send_uplink(cmd, i);
         } else {
             state_.cmd_a[i] = cmd.a;
             state_.cmd_b[i] = cmd.b;
             state_.cmd_c[i] = cmd.c;
+            if (model4()) {
+                state_.body[i].kind = cmd.kind;
+                state_.body[i].cmd_d = cmd.d;
+            }
         }
     }
 
+    if (track_) std::fill(gap_.begin(), gap_.end(), std::numeric_limits<double>::infinity());
     send_outbox();
     for (int t = 0; t < scenario_.ticks_per_step && !done(); ++t) tick();
     ++state_.step_count;
@@ -313,14 +335,25 @@ int World::step_ground3(const aw_command3* cmds, int n, std::string& error) {
     return run_step("aw_step_ground3", cmds, n, true, error);
 }
 
-// The order of the phases is fixed (docs/m3-spec.md section 2).
+// The order of the phases is fixed (docs/design.md).
 void World::tick() {
     ++state_.tick;
     apply_uplink();
+    if (track_) {
+        for (size_t i = 0; i < drone_count(); ++i) gap_in_[i] = active(i) ? 1 : 0;
+    }
+    if (model4()) {
+        look4();
+        for (size_t i = 0; i < drone_count(); ++i) battery4(i, true);
+    }
     for (size_t i = 0; i < drone_count(); ++i) {
+        if (model4()) {  // wrecks fly on until they lie still
+            if (moving4(i)) move4(i);
+            continue;
+        }
         if (!active(i)) continue;
         if (scenario_.wind.gust_strength > 0.0) update_gust(i);
-        if (model3()) {
+        if (three_d()) {
             move3(i);
         } else if (type_of(i).turn) {
             move_turn_drone(i);
@@ -331,15 +364,16 @@ void World::tick() {
     for (size_t i = 0; i < drone_count(); ++i) {
         if (active(i)) drain_battery(i);
     }
+    if (model4()) bump4();
     for (size_t i = 0; i < drone_count(); ++i) {
-        if (active(i)) hit_walls(i);
+        if (active(i) && !model4()) hit_walls(i);
     }
-    if (model3()) {
+    if (three_d() && !model4()) {
         for (size_t i = 0; i < drone_count(); ++i) {
             if (active(i)) touch_surfaces(i);
         }
     }
-    if (scenario_.collisions_crash) {
+    if (scenario_.collisions_crash && !model4()) {
         if (!scenario_.obstacles.empty() || !voxels_.empty()) {
             for (size_t i = 0; i < drone_count(); ++i) {
                 if (active(i)) hit_obstacles(i);
@@ -349,6 +383,14 @@ void World::tick() {
     }
     for (size_t i = 0; i < drone_count(); ++i) {
         if (active(i)) check_waypoint(i);
+    }
+    // Where the drones that moved ended up, the two of a collision included. One
+    // that ran out of battery was set down somewhere else: not a close pass.
+    if (track_) {
+        for (size_t i = 0; i < drone_count(); ++i) {
+            if (state_.status[i] == AW_DRONE_LANDED && !model4()) gap_in_[i] = 0;
+        }
+        measure_gaps();
     }
     deliver_radio();
     deliver_downlink();
@@ -373,7 +415,7 @@ void World::update_gust(size_t i) {
     WorldState& s = state_;
     const double time = scenario_.wind.gust_time;
     const double kick = scenario_.wind.gust_strength * std::sqrt(2.0 * kDt / time);
-    const Vec2 n = s.rng_gust[i].gaussian_pair();
+    const Vec2 n = s.rng_gust[i].gaussian_pair(math_);
     s.gust_x[i] += -s.gust_x[i] / time * kDt + kick * n.x;
     s.gust_y[i] += -s.gust_y[i] / time * kDt + kick * n.y;
 }
@@ -411,7 +453,7 @@ void World::move_velocity_drone(size_t i) {
     s.vy[i] = v.y;
     s.x[i] += v.x * kDt;
     s.y[i] += v.y * kDt;
-    if (length(v) > kHeadingMinSpeed) s.heading[i] = std::atan2(v.y, v.x);
+    if (length(v) > kHeadingMinSpeed) s.heading[i] = math_.atan2(v.y, v.x);
 }
 
 // Fixed-wing style: a speed and a heading, no drag.
@@ -433,14 +475,16 @@ void World::move_turn_drone(size_t i) {
                             type.max_speed);
     double limit = type.max_turn_rate;
     if (type.max_bank > 0.0) {  // a coordinated turn: faster means wider
-        limit = std::min(limit, kGravity * std::tan(type.max_bank) /
+        limit = std::min(limit, kGravity * math_.tan(type.max_bank) /
                                     std::max(s.speed[i], kBankMinSpeed));
     }
     const double rate = std::clamp(s.cmd_b[i], -limit, limit);
     s.heading[i] = wrap_angle(s.heading[i] + rate * kDt);
 
-    s.vx[i] = s.speed[i] * std::cos(s.heading[i]);
-    s.vy[i] = s.speed[i] * std::sin(s.heading[i]);
+    double sine = 0.0, cosine = 0.0;
+    math_.sincos(s.heading[i], sine, cosine);
+    s.vx[i] = s.speed[i] * cosine;
+    s.vy[i] = s.speed[i] * sine;
     if (scenario_.wind.on) {  // the speed is through the air
         const Vec2 wind = wind_at(i);
         s.vx[i] += wind.x;
@@ -456,10 +500,10 @@ void World::drain_battery(size_t i) {
     if (!(type.hover_drain > 0.0 || type.speed_drain > 0.0)) return;
 
     double rate = 0.0;
-    if (model3() && !type.turn) {
+    if (three_d() && !type.turn) {
         // By the thrust: hovering costs hover_drain, as on model 2.
         const double load =
-            std::hypot(std::hypot(s.thrust_x[i], s.thrust_y[i]), s.thrust_z[i]) / kGravity;
+            math_.hypot(math_.hypot(s.thrust_x[i], s.thrust_y[i]), s.thrust_z[i]) / kGravity;
         rate = type.hover_drain * (load * std::sqrt(load));  // load^1.5
     } else {
         // Model 1 drains by the speed over the ground, model 2 (and a turn drone
@@ -477,7 +521,7 @@ void World::drain_battery(size_t i) {
     // It lands inside the world (the wall phase comes after this one).
     s.x[i] = std::clamp(s.x[i], type.radius, scenario_.width - type.radius);
     s.y[i] = std::clamp(s.y[i], type.radius, scenario_.height - type.radius);
-    if (model3()) s.z[i] = surface_below(i);
+    if (three_d()) s.z[i] = surface_below(i);
     lose(i, AW_LOST_BATTERY);
 }
 
@@ -495,7 +539,7 @@ void World::hit_walls(size_t i) {
                                 s.wall_contact[i]);
     new_touches += wall_axis(s.y[i], vy, r, scenario_.height - r, kWallBottom, kWallTop,
                              s.wall_contact[i]);
-    if (model3()) {  // the ceiling counts as an edge
+    if (three_d()) {  // the ceiling counts as an edge
         double& vz = type.turn ? unused_x : s.vz[i];
         new_touches += wall_axis(s.z[i], vz, -std::numeric_limits<double>::infinity(),
                                  scenario_.ceiling, 0, kWallCeiling, s.wall_contact[i]);
@@ -511,7 +555,7 @@ void World::hit_obstacles(size_t i) {
     const double r = type_of(i).radius;
     for (const Obstacle& o : scenario_.obstacles) {
         if (!disk_touches(o, p, r)) continue;
-        if (model3() && !heights_overlap(o, state_.z[i], r)) continue;
+        if (three_d() && !heights_overlap(o, state_.z[i], r)) continue;
         const int32_t id = scenario_.drones[i].id;
         emit(AW_EV_COLLISION, id, -1, kHitObstacle);
         lose(i, AW_LOST_CRASH);
@@ -539,7 +583,7 @@ void World::hit_drones() {
         grid_.visit(p.x, p.y, r + max_radius_, [&](size_t j) {
             if (j <= i) return;
             if (!disks_overlap(p, r, {s.x[j], s.y[j]}, type_of(j).radius)) return;
-            if (model3() && !(std::fabs(s.z[j] - s.z[i]) < r + type_of(j).radius)) return;
+            if (three_d() && !(std::fabs(s.z[j] - s.z[i]) < r + type_of(j).radius)) return;
             hits_.emplace_back(i, j);
             hits_.emplace_back(j, i);
         });
@@ -563,9 +607,11 @@ void World::lose(size_t i, int reason) {
     if (reason == AW_LOST_BATTERY) state_.status[i] = AW_DRONE_LANDED;
 }
 
-// The drone stops where it is.
+// The drone stops where it is. On model 4 it keeps its motion: the wreck falls
+// and tumbles (amendment 26).
 void World::crash(size_t i) {
     state_.status[i] = AW_DRONE_CRASHED;
+    if (model4()) return;
     state_.vx[i] = 0.0;
     state_.vy[i] = 0.0;
     state_.speed[i] = 0.0;
@@ -573,6 +619,86 @@ void World::crash(size_t i) {
     state_.thrust_x[i] = 0.0;
     state_.thrust_y[i] = 0.0;
     state_.thrust_z[i] = 0.0;
+}
+
+void World::track_separation(bool on) {
+    if (on == track_) return;
+    track_ = on;
+    if (!on) return;
+    const size_t n = drone_count();
+    gap_.assign(n, std::numeric_limits<double>::infinity());
+    gap_in_.assign(n, 0);
+    for (size_t i = 0; i < n; ++i) gap_in_[i] = active(i) ? 1 : 0;
+    gap_near_.assign(n, static_cast<uint32_t>(n));
+    measure_gaps();
+}
+
+// The smallest gap (centre distance minus both radii) from every drone in gap_in_
+// to another of them, kept in gap_ if it is the smallest yet. With more than a
+// few drones a grid finds the ones close enough to matter, starting from last
+// tick's closest drone: usually a handful of distances per drone, never more
+// than all pairs. Only square roots, so no maths library.
+void World::measure_gaps() {
+    const WorldState& s = state_;
+    const size_t n = drone_count();
+    const bool high = three_d();
+    size_t in = 0;
+    for (size_t i = 0; i < n; ++i) in += gap_in_[i] != 0;
+    if (in < 2) return;
+
+    const auto gap = [&](size_t i, size_t j) {
+        const double dx = s.x[j] - s.x[i];
+        const double dy = s.y[j] - s.y[i];
+        const double dz = high ? s.z[j] - s.z[i] : 0.0;
+        return std::sqrt(dx * dx + dy * dy + dz * dz) - type_of(i).radius - type_of(j).radius;
+    };
+    const size_t kFew = 32;  // up to here all pairs are cheaper than a grid
+    if (n <= kFew) {
+        for (size_t i = 0; i < n; ++i) {
+            if (!gap_in_[i]) continue;
+            for (size_t j = i + 1; j < n; ++j) {
+                if (!gap_in_[j]) continue;
+                const double g = gap(i, j);
+                gap_[i] = std::min(gap_[i], g);
+                gap_[j] = std::min(gap_[j], g);
+            }
+        }
+        return;
+    }
+
+    const double cell = 4.0 * max_radius_;
+    gap_grid_.build(scenario_.width, scenario_.height, cell, s.x, s.y, gap_in_, 1);
+    for (size_t i = 0; i < n; ++i) {
+        if (!gap_in_[i]) continue;
+        double best = std::numeric_limits<double>::infinity();
+        size_t nearest = n;
+        const size_t last = gap_near_[i];
+        if (last < n && last != i && gap_in_[last]) {
+            best = gap(i, last);
+            nearest = last;
+        }
+        // A drone closer than `best` has its centre within this of ours.
+        const double pad = type_of(i).radius + max_radius_;
+        double reach = nearest < n ? std::max(best + pad, 0.0) : cell;
+        // Further than this and everything has been looked at, wherever it is (a
+        // drone may be placed outside the world, until the walls move it in).
+        const double all = scenario_.width + scenario_.height + std::fabs(s.x[i]) +
+                           std::fabs(s.y[i]);
+        for (;;) {
+            gap_grid_.visit(s.x[i], s.y[i], reach, [&](size_t j) {
+                if (j == i) return;
+                const double g = gap(i, j);
+                if (g < best || (g == best && j < nearest)) {
+                    best = g;
+                    nearest = j;
+                }
+            });
+            if (best + pad <= reach || reach > all) break;
+            reach = nearest < n ? best + pad : 2.0 * reach;
+        }
+        gap_near_[i] = static_cast<uint32_t>(nearest);
+        gap_[i] = std::min(gap_[i], best);
+    }
 }
 
 void World::build_grid(double min_cell) {
@@ -586,7 +712,7 @@ void World::find_near(size_t i, double range, bool flat) {
     grid_.visit(s.x[i], s.y[i], range, [&](size_t j) {
         if (j == i) return;
         const double far =
-            flat ? std::hypot(s.x[j] - s.x[i], s.y[j] - s.y[i]) : distance(i, j);
+            flat ? math_.hypot(s.x[j] - s.x[i], s.y[j] - s.y[i]) : distance(i, j);
         if (far <= range) near_.push_back(j);
     });
     std::sort(near_.begin(), near_.end());  // id order, whatever the grid did
@@ -599,7 +725,7 @@ void World::check_waypoint(size_t i) {
 
     const Waypoint& w = drone.waypoints[next];
     double far = length({w.x - state_.x[i], w.y - state_.y[i]});
-    if (w.has_z) far = std::hypot(far, w.z - state_.z[i]);  // model 3 only
+    if (w.has_z) far = math_.hypot(far, w.z - state_.z[i]);  // 3D only
     if (far > w.radius) return;
 
     emit(AW_EV_GOAL_REACHED, drone.id, -1, static_cast<double>(next));
@@ -654,27 +780,27 @@ void World::sense() {
         s.obs_vx[i] = s.vx[i];
         s.obs_vy[i] = s.vy[i];
         s.obs_heading[i] = s.heading[i];
-        if (model3()) {
+        if (three_d()) {
             if (fresh) s.obs_z[i] = s.z[i];
             s.obs_vz[i] = s.vz[i];
             s.obs_altitude[i] = s.z[i];
         }
-        if (model3() && type.imu) sense_imu(i);  // exact in cheat mode, noisy otherwise
+        if (three_d() && type.imu) sense_imu(i);  // exact in cheat mode, noisy otherwise
         if (cheat_) continue;
 
-        const Vec2 p = s.rng_position[i].gaussian_pair();
-        const Vec2 v = s.rng_velocity[i].gaussian_pair();
-        const Vec2 h = s.rng_heading[i].gaussian_pair();  // second value unused
+        const Vec2 p = s.rng_position[i].gaussian_pair(math_);
+        const Vec2 v = s.rng_velocity[i].gaussian_pair(math_);
+        const Vec2 h = s.rng_heading[i].gaussian_pair(math_);  // second value unused
         if (s.step_count > 0) {  // the slow errors: no time has passed at step 0
             if (type.position_drift > 0.0) {  // Gauss-Markov
                 const double time = type.position_drift_time;
                 const double kick = type.position_drift * std::sqrt(2.0 * step_time / time);
-                const Vec2 n = s.rng_drift[i].gaussian_pair();
+                const Vec2 n = s.rng_drift[i].gaussian_pair(math_);
                 s.drift_x[i] += -s.drift_x[i] / time * step_time + kick * n.x;
                 s.drift_y[i] += -s.drift_y[i] / time * step_time + kick * n.y;
             }
             if (type.heading_drift > 0.0) {  // random walk
-                const Vec2 n = s.rng_drift[i].gaussian_pair();  // second value unused
+                const Vec2 n = s.rng_drift[i].gaussian_pair(math_);  // second value unused
                 s.compass_error[i] += type.heading_drift * std::sqrt(step_time) * n.x;
             }
             s.compass_error[i] += fx.compass_rate * step_time;
@@ -708,10 +834,10 @@ void World::sense() {
                 s.obs_heading[i] = wrap_angle(s.obs_heading[i] + s.compass_error[i]);
             }
         }
-        if (model3()) sense_height(i, fresh);
+        if (three_d()) sense_height(i, fresh);
     }
     sense_neighbours();
-    if (model3()) {
+    if (three_d()) {
         sense_ranges3();
     } else {
         sense_ranges();
@@ -719,7 +845,7 @@ void World::sense() {
     send_downlink();
 }
 
-// Range finder: the beam model (docs/research.md B12). Drones that are out of
+// Range finder: the beam model (docs/design.md). Drones that are out of
 // play have no readings. Draws: per drone, beams in order.
 void World::sense_ranges() {
     WorldState& s = state_;
@@ -745,7 +871,8 @@ void World::sense_ranges() {
             r.beam = beam;
             r.angle = -0.5 * f.fov + (beam + 0.5) * f.fov / f.beams;
             const double angle = s.heading[i] + r.angle;
-            const Vec2 d{std::cos(angle), std::sin(angle)};
+            Vec2 d{};
+            math_.sincos(angle, d.y, d.x);
 
             // The first hit: world edges, obstacles, other drones.
             double hit = f.max_range;
@@ -770,8 +897,8 @@ void World::sense_ranges() {
                 } else if (u <= f.p_short + f.p_max + f.p_rand) {
                     r.distance = rng.uniform() * f.max_range;
                 } else {
-                    r.distance =
-                        std::clamp(hit + rng.gaussian_pair().x * f.noise, 0.0, f.max_range);
+                    r.distance = std::clamp(hit + rng.gaussian_pair(math_).x * f.noise, 0.0,
+                                            f.max_range);
                 }
             }
             for (const Burst& b : bursts_[i]) {  // a ghost obstacle on three beams
@@ -818,18 +945,18 @@ void World::sense_neighbours() {
                                   unit_interval(keyed_draw(key, 0)) <= type.neighbour_miss;
                 if (miss && !exact) continue;
                 if (!exact) {
-                    const Vec2 p = gaussian_pair_from(keyed_draw(key, 1));
-                    const Vec2 v = gaussian_pair_from(keyed_draw(key, 2));
-                    const Vec2 h = gaussian_pair_from(keyed_draw(key, 3));  // one used
+                    const Vec2 p = gaussian_pair_from(keyed_draw(key, 1), math_);
+                    const Vec2 v = gaussian_pair_from(keyed_draw(key, 2), math_);
+                    const Vec2 h = gaussian_pair_from(keyed_draw(key, 3), math_);  // one used
                     n.dx += p.x * type.neighbour_noise;
                     n.dy += p.y * type.neighbour_noise;
                     n.dvx += v.x * type.velocity_noise;
                     n.dvy += v.y * type.velocity_noise;
                     n.heading += h.x * type.heading_noise;
-                    if (model3()) {
+                    if (three_d()) {
                         const Vec2 q = gaussian_pair_keyed(s.seed, kStreamNeighbourZ,
                                                            n.observer_id, n.other_id,
-                                                           s.step_count, 0);
+                                                           s.step_count, 0, math_);
                         up.x += q.x * type.neighbour_noise;
                         up.y += q.y * type.velocity_noise;
                     }
@@ -840,9 +967,9 @@ void World::sense_neighbours() {
                 const bool miss = rng.uniform() <= type.neighbour_miss;
                 if (miss && !exact) continue;
                 if (!miss) {
-                    const Vec2 p = rng.gaussian_pair();
-                    const Vec2 v = rng.gaussian_pair();
-                    const Vec2 h = rng.gaussian_pair();  // second value unused
+                    const Vec2 p = rng.gaussian_pair(math_);
+                    const Vec2 v = rng.gaussian_pair(math_);
+                    const Vec2 h = rng.gaussian_pair(math_);  // second value unused
                     if (!exact) {
                         n.dx += p.x * type.neighbour_noise;
                         n.dy += p.y * type.neighbour_noise;
@@ -853,7 +980,7 @@ void World::sense_neighbours() {
                 }
             }
             s.neighbours.push_back(n);
-            if (model3()) s.neighbour_z.push_back(up);
+            if (three_d()) s.neighbour_z.push_back(up);
         }
     }
 }
@@ -865,7 +992,7 @@ aw_obs3 World::observation(size_t i) const {
     if (s.status[i] == AW_DRONE_ACTIVE) {
         o.flags = AW_OBS_VELOCITY | AW_OBS_HEADING | AW_OBS_BATTERY;
         if (s.position_fresh[i]) o.flags |= AW_OBS_POSITION;
-        if (model3()) o.flags |= AW_OBS_ALTITUDE;
+        if (three_d()) o.flags |= AW_OBS_ALTITUDE;
         o.x = s.obs_x[i];
         o.y = s.obs_y[i];
         o.z = s.obs_z[i];
@@ -942,10 +1069,12 @@ void World::truth3(aw_state3* out) const {
         t.vy = s.vy[i];
         t.vz = s.vz[i];
         t.heading = s.heading[i];
-        const double flat_thrust = std::hypot(s.thrust_x[i], s.thrust_y[i]);
-        const double thrust = std::hypot(flat_thrust, s.thrust_z[i]);
-        if (thrust > 0.0) {  // never on models 1 and 2, or for a turn drone
-            t.tilt = std::atan2(flat_thrust, s.thrust_z[i]);
+        const double flat_thrust = math_.hypot(s.thrust_x[i], s.thrust_y[i]);
+        const double thrust = math_.hypot(flat_thrust, s.thrust_z[i]);
+        if (model4()) {
+            truth3_of4(i, t);
+        } else if (thrust > 0.0) {  // never on models 1 and 2, or for a turn drone
+            t.tilt = math_.atan2(flat_thrust, s.thrust_z[i]);
             t.thrust = std::min(1.0, thrust / (type.thrust_ratio * kGravity));
         }
         t.radius = type.radius;
@@ -968,7 +1097,7 @@ void World::ranges3(aw_range3* out) const {
     for (size_t k = 0; k < state_.ranges.size(); ++k) {
         const aw_range& r = state_.ranges[k];
         double elevation = 0.0;
-        if (model3()) {
+        if (three_d()) {
             const DroneType& type = type_of(index_of(r.drone_id));
             if (r.beam < type.row_beams()) {
                 elevation = type.range_rows[static_cast<size_t>(r.beam / type.range.beams)];
@@ -985,9 +1114,9 @@ void World::imu3(aw_imu_reading3* out) const {
     for (size_t i = 0; i < drone_count(); ++i) {
         aw_imu_reading3 r{};
         r.drone_id = scenario_.drones[i].id;
-        if (model3() && type_of(i).imu && state_.status[i] == AW_DRONE_ACTIVE) {
+        if (three_d() && type_of(i).imu && state_.status[i] == AW_DRONE_ACTIVE) {
             const ImuState& m = state_.imu[i];
-            r.flags = AW_IMU_PRESENT;
+            r.flags = AW_IMU_PRESENT | (model4() ? AW_IMU_SPECIFIC_FORCE : 0);
             r.ax = m.ax;
             r.ay = m.ay;
             r.az = m.az;

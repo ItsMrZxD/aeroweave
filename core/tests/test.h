@@ -38,6 +38,7 @@ std::vector<Test> m7_tests();         // test_m7.cpp
 std::vector<Test> detail_tests();     // test_detail.cpp
 std::vector<Test> model2_tests();     // test_model2.cpp
 std::vector<Test> model3_tests();     // test_model3.cpp
+std::vector<Test> model4_tests();     // test_model4.cpp
 std::vector<Test> voxel_tests();      // test_voxels.cpp
 std::vector<Test> unchanged_tests();  // test_unchanged.cpp
 

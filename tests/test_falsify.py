@@ -1,4 +1,4 @@
-"""Falsification search and minimal counter-example (docs/p5-spec.md, P5c)."""
+"""Falsification search and minimal counter-example (docs/guide.md)."""
 
 import contextlib
 import io

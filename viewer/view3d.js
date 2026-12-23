@@ -1,4 +1,4 @@
-// The 3D view of the replay map, for runs recorded in 3D (docs/p1-3d-spec.md,
+// The 3D view of the replay map, for runs recorded in 3D (docs/design.md,
 // part C). Plain WebGL2, no library, and a classic script, so index.html still
 // works when opened from disk. z is up and the ground is z = 0.
 //
@@ -249,7 +249,7 @@ window.AwView3D = (() => {
     }
   }
 
-  /* ---- Imported worlds (world.json: docs/p2-spec.md, P2c) ---------------- */
+  /* ---- Imported worlds (world.json: docs/guide.md) ---------------- */
 
   // The occupancy grid of a world file as {nx, ny, nz, cell, origin, solid} with
   // solid[(ix * ny + iy) * nz + iz] = 1 (the file's packed bits, least significant

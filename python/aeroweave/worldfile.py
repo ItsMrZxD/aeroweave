@@ -1,4 +1,4 @@
-"""World files (docs/p2-spec.md): `worlds/<name>.json`, a world a scenario can point at.
+"""World files (docs/guide.md): `worlds/<name>.json`, a world a scenario can point at.
 
     "world": {"file": "worlds/maze.json", "ceiling": 20}
 
@@ -24,6 +24,7 @@ import json
 from pathlib import Path
 
 from .engine import EngineError
+from .models import is_3d
 from .scenario import ScenarioError, validate_world_file
 
 FORMAT = 1
@@ -116,8 +117,8 @@ def resolve_scenario(scenario):
         if key not in own and key in size:
             own[key] = size[key]
     collision = data.get("collision", {})
-    if collision.get("voxels") is not None and out.get("model") != 3:
-        raise ScenarioError('world.file has voxels, which only "model": 3 flies')
+    if collision.get("voxels") is not None and not is_3d(out):
+        raise ScenarioError('world.file has voxels, which only "model": 3 or 4 flies')
     out["obstacles"] = (copy.deepcopy(collision.get("prisms", []))
                         + list(out.get("obstacles", [])))
     own["_resolved"] = True

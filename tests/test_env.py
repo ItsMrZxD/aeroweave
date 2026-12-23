@@ -1,4 +1,4 @@
-"""P3a (docs/p3-spec.md): the training environment, AeroEnv, its spaces and
+"""P3a (docs/guide.md): the training environment, AeroEnv, its spaces and
 PolicyController. Needs the engine DLL (build it first: build.ps1)."""
 
 import copy

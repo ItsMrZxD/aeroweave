@@ -1,4 +1,4 @@
-"""The viewer in a headless Chrome (docs/review-fix-2-spec.md, part F): every kind
+"""The viewer in a headless Chrome (docs/design.md): every kind
 of folder in tests/fixtures/viewer is opened by link with ?test=1, and what the
 page reports is checked. Skips without Chrome. The fixtures are rebuilt with
 tests/fixtures/viewer/make_fixtures.py."""
@@ -70,7 +70,7 @@ class Server(http.server.ThreadingHTTPServer):
 
 class TestFaultNames(unittest.TestCase):
     def test_viewer_knows_every_fault(self):
-        source = VIEWER.read_text(encoding="utf-8")
+        source = (VIEWER.parent / "js" / "base.js").read_text(encoding="utf-8")
         found = re.search(r"const FAULT_NAMES = (\[.*?\]);", source, re.DOTALL)
         self.assertEqual(json.loads(found.group(1)),
                          [""] + [FAULT_NAMES[code] for code in sorted(FAULT_NAMES)])
@@ -95,18 +95,25 @@ class TestViewer(unittest.TestCase):
                f"?test=1&open=tests/fixtures/viewer/{open_}")
         if compare:
             url += f"&compare=tests/fixtures/viewer/{compare}"
-        # A profile of its own: a Chrome that is already open is left alone.
-        with tempfile.TemporaryDirectory(prefix="aw-chrome-",
-                                         ignore_cleanup_errors=True) as profile:
-            command = [self.chrome, "--headless=new", "--disable-gpu", "--no-first-run",
-                       "--no-default-browser-check", "--window-size=1400,900",
-                       f"--user-data-dir={profile}", "--virtual-time-budget=15000", *flags]
-            if os.environ.get("CI") and sys.platform != "win32":
-                command += ["--no-sandbox", "--disable-dev-shm-usage"]
-            done = subprocess.run(command + ["--dump-dom", url], capture_output=True,
-                                  timeout=120)
-        page = done.stdout.decode("utf-8", "replace")
-        found = REPORT.search(page)
+        # Chrome's virtual clock can run out before a slow machine has served the files:
+        # then the page is not finished and has no report. It gets one longer try. A page
+        # that is broken has no report then either.
+        for budget in (15000, 90000):
+            # A profile of its own: a Chrome that is already open is left alone.
+            with tempfile.TemporaryDirectory(prefix="aw-chrome-",
+                                             ignore_cleanup_errors=True) as profile:
+                command = [self.chrome, "--headless=new", "--disable-gpu", "--no-first-run",
+                           "--no-default-browser-check", "--window-size=1400,900",
+                           f"--user-data-dir={profile}", f"--virtual-time-budget={budget}",
+                           *flags]
+                if os.environ.get("CI") and sys.platform != "win32":
+                    command += ["--no-sandbox", "--disable-dev-shm-usage"]
+                done = subprocess.run(command + ["--dump-dom", url], capture_output=True,
+                                      timeout=120)
+            page = done.stdout.decode("utf-8", "replace")
+            found = REPORT.search(page)
+            if found:
+                break
         self.assertIsNotNone(found, f"no aw-test in the page (exit {done.returncode}, "
                              f"{len(page)} characters)\n"
                              + done.stderr.decode("utf-8", "replace")[-2000:])

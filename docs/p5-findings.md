@@ -24,7 +24,8 @@ MinGW-Builds) asserts the same hashes and passed (906 tests).
 
 **Windows to Linux: it does not hold.** The Linux CI job (g++ 15.2) reports differences
 in 63 of the pinned hashes (58 from the C++ tests, 5 from the Python tests). The cause
-has not been investigated.
+was found later: the system's maths library. Engine model 4 has its own maths functions and
+gives the same runs on both systems; models 1 to 3 still differ.
 
 **Limits of what was tested**
 

@@ -1,4 +1,4 @@
-"""The first defense scenario (docs/p4-spec.md, P4a): teams, one protected zone, and
+"""The first defense scenario (docs/guide.md): teams, one protected zone, and
 the two abstract outcomes.
 
     python examples/defense_hello.py [--seed N]

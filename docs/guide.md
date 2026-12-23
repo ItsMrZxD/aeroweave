@@ -1,6 +1,6 @@
 # AEROWEAVE user guide
 
-This guide is for someone who has never seen the project. Install first: see the quick start in [`README.md`](../README.md).
+This guide is for someone who has never seen the project. New here? Start with [getting started](start.md), which installs and flies a first drone.
 
 All commands and samples run from the repository root. The Python samples need `import aeroweave` to work. Either run `pip install -e .` once, or set the path in your PowerShell window:
 
@@ -12,9 +12,9 @@ Contents: [What it is and is not](#what-aeroweave-is-and-is-not) · [1 Concepts]
 
 ## What AEROWEAVE is and is not
 
-**It is** a tool for stress testing multi-agent algorithms in a flat (planar) world: many drones, noisy sensors, radio, wind, obstacles and faults, repeated over seeds, with statistics.
+**It is** a tool for stress testing multi-agent algorithms in a simulated world, flat (models 1 and 2) or with height (models 3 and 4): many drones, noisy sensors, radio, wind, obstacles and faults, repeated over seeds, with statistics.
 
-**It is not** a flight-dynamics simulator, and nothing here validates one. Models 1 and 2 have no height at all. Model 3 adds height and a tilt-and-thrust flight model (a point mass, see [model 3](#model-3-flying-in-3d)), but still no rotors, no attitude loop beyond a first-order lag and no aerodynamics beyond drag. It is enough to test swarm and defence algorithms, not to tune a flight controller. There is no sim-to-real evidence yet: no result has been compared with real drones.
+**It is not** a flight-dynamics simulator, and nothing here validates one. Models 1 and 2 have no height at all. Model 3 adds height and a tilt-and-thrust flight model (a point mass, see [model 3](#model-3-flying-in-3d)), but still no rotors, no attitude loop beyond a first-order lag and no aerodynamics beyond drag. [Model 4](#model-4-rotors-weight-and-air) has rotors, weight, spin, contact and downwash, and its forces were compared with recorded flights of two real drones; what that showed, good and bad, is listed there. All of them are for testing swarm and defence algorithms, not for tuning a flight controller, and no whole mission has been compared with real drones.
 
 So read every result as "in this simulator, engine version X". An intervention effect, a confirmed failure or a passed rule says how the simulated system behaves. It does not say how a real fleet will.
 
@@ -22,8 +22,8 @@ So read every result as "in this simulator, engine version X". An intervention e
 
 | Word | Meaning |
 |---|---|
-| World | A flat 2D rectangle with walls, obstacles, wind and radio conditions |
-| Drone | A disk that flies in the world |
+| World | A rectangle with walls, obstacles, wind and radio conditions. Flat on models 1 and 2, with height on 3 and 4 |
+| Drone | A disk that flies in the world. On model 4 it is a body on spinning rotors |
 | Drone type | A named set of size, limits, sensors, battery and radio. Drones share types |
 | Scenario | A JSON file: world, drone types, drones, mission, faults |
 | Controller | Your Python class. It reads observations and returns commands |
@@ -34,7 +34,7 @@ So read every result as "in this simulator, engine version X". An intervention e
 
 **Units.** Metres, seconds, radians. Speeds in m/s. Battery from 0 to 1.
 
-**Coordinates.** The origin is the bottom-left corner of the world. `x` points right, `y` points up. On model 3 `z` is height above the ground (`z = 0`) and points up too; models 1 and 2 have no `z`.
+**Coordinates.** The origin is the bottom-left corner of the world. `x` points right, `y` points up. On models 3 and 4 `z` is height above the ground (`z = 0`) and points up too; models 1 and 2 have no `z`.
 
 **Heading.** 0 points along +x. Angles grow counter-clockwise, so `pi/2` points along +y.
 
@@ -152,7 +152,7 @@ Needs `sensors.neighbour_range` above 0. A neighbour is any other flying drone w
 
 So its position is about `(obs.x + n.dx, obs.y + n.dy)`. A neighbour can be missing for a step (`neighbour_miss`).
 
-On model 3 a neighbour also has `dz` (its height minus yours, m) and `dvz` (m/s), both 0.0 on models 1 and 2. `neighbour_range` is then a **3D** distance, so a drone in another height layer can still be inside it: filter on `abs(n.dz)` yourself if you want layers.
+On models 3 and 4 a neighbour also has `dz` (its height minus yours, m) and `dvz` (m/s), both 0.0 on models 1 and 2. `neighbour_range` is then a **3D** distance, so a drone in another height layer can still be inside it: filter on `abs(n.dz)` yourself if you want layers.
 
 ### Range beams
 
@@ -185,8 +185,8 @@ Needs `radio.range` above 0 in the sender's drone type. Sending without a radio 
 
 | Call | For | Meaning |
 |---|---|---|
-| `Command.velocity(vx, vy, vz=0.0, messages=None)` | velocity drones | Fly at this velocity, world axes. `vz` (m/s, up is positive) is model 3 only: models 1 and 2 ignore it |
-| `Command.turn(speed, rate, climb=0.0, messages=None)` | turn drones | Speed in m/s, turn rate in rad/s, positive = counter-clockwise. `climb` (m/s) is model 3 only |
+| `Command.velocity(vx, vy, vz=0.0, messages=None)` | velocity drones | Fly at this velocity, world axes. `vz` (m/s, up is positive) is for the 3D models (3 and 4): models 1 and 2 ignore it |
+| `Command.turn(speed, rate, climb=0.0, messages=None)` | turn drones | Speed in m/s, turn rate in rad/s, positive = counter-clockwise. `climb` (m/s) is model 3 only (model 4 has no turn drones) |
 | `Command.hold(messages=None)` | velocity drones only | The same as velocity (0, 0) |
 
 **Limits.** A velocity is cut to `max_speed`. The drone then changes speed at most at `max_accel`, and takes about `response_time` to follow. A turn drone's speed is kept between `min_speed` and `max_speed`, its turn rate within `max_turn_rate`. The wrong kind of command, or a number that is not finite, ends the run with an error. `Command.hold()` on a turn drone is the wrong kind.
@@ -443,11 +443,11 @@ Save as `my_scenario.json`.
 | Key | Default | Meaning |
 |---|---|---|
 | `format` | required | Must be `1` |
-| `model` | 2 | Engine model, `1`, `2` or `3` (3D). [What changes](#model-versions) |
+| `model` | 2 | Engine model, `1`, `2`, `3` (3D) or `4` (3D with rotors). [What changes](#model-versions) |
 | `name` | required | Only `a-z`, `0-9` and `-`, not empty |
 | `world.width`, `world.height` | required | Size in m |
-| `world.ceiling` | 50 | m, model 3. Flying above it is an edge collision |
-| `start_altitude` | 5 | m, model 3. Height of a drone that has no `z` |
+| `world.ceiling` | 50 | m, models 3 and 4. Flying above it is an edge collision |
+| `start_altitude` | 5 | m, models 3 and 4. Height of a drone that has no `z` |
 | `time_limit` | required | The run ends at this time (s) |
 | `control_hz` | 50 | Controller rate. `200 / control_hz` must be a whole number |
 | `drone_types` | required | Name → drone type |
@@ -466,7 +466,7 @@ Save as `my_scenario.json`.
 
 A run also ends when no drone is flying.
 
-On model 3, `drones` and `mission.waypoints` also take an optional `z`, and obstacles, zones and the ground station take height keys. All of them are listed in [model 3](#model-3-flying-in-3d).
+On models 3 and 4, `drones` and `mission.waypoints` also take an optional `z`, and obstacles, zones and the ground station take height keys. All of them are listed in [model 3](#model-3-flying-in-3d).
 
 **Shapes** are used for obstacles, wind zones and radio zones:
 
@@ -624,17 +624,76 @@ A drone with no `z` in its start position starts at `start_altitude` already fly
 
 **Models 1 and 2 and the 3D calls.** The engine has `*3` functions (`aw_step3`, `aw_truth3`, `aw_observations3`, ...) next to the old ones, with their own structs (`aw_command3`, `aw_state3`, `aw_obs3`, `aw_neighbour3`, `aw_range3`; see `core/include/aeroweave.h`). The old structs did not change, so the pinned hashes did not. The `*3` functions work on every model: on 1 and 2 they report `z = vz = tilt = thrust = altitude = 0` and ignore the vertical command. Python uses the `*3` calls on model 3 and the old ones on 1 and 2, and hides the difference: you use `State.z`, `Obs.z` and so on. `State` also has `tilt` (rad from vertical) and `thrust` (`|thrust| / (thrust_ratio × weight)`, 0..1).
 
-**Ready scenarios** (`scenarios/3d/`; each one is a model-3 scenario):
+**Ready scenarios** (`scenarios/3d/`; model 3, except the last):
 
 | File | What is in it |
 |---|---|
 | `crossing-3d.json` | The v1 crossing, 20 drones, in 4 altitude layers 3 m apart (ceiling 20 m) |
 | `wall-hop.json` | One drone, a low wall (`z1` = 4 m) between start and goal, ceiling 20 m |
 | `tower-field.json` | Tall towers, a floating slab (`z0` = 6, `z1` = 8) to fly under, and a low block to fly over |
+| `rotor-lab.json` | Model 4: two palm-size drones, a racing quad and a camera drone, each with its own weight, motors and battery |
 
 Examples: [`examples/crossing_3d.py`](#9-example-controllers) (naive vs ORCA, flat world vs 4 layers) and `examples/climb_over.py` (go round a wall vs climb over it). `build.ps1 -Bench` and [`scale.md`](scale.md) have the model-3 speed.
 
-### World files and importing a world (model 3)
+### Model 4: rotors, weight and air
+
+Put `"model": 4` in a scenario (API 12, engine 0.4.0; the full specification is docs/model4.md). A drone is then a rigid body on 4, 6 or 8 spinning rotors with a built-in flight controller. Every controller that flies model 3 with velocity commands flies model 4 unchanged. Turn drones are refused. Try `scenarios/3d/rotor-lab.json`: four real drones with their own numbers.
+
+What is new compared with model 3:
+
+- Mass, inertia and motor strength matter. Top speed follows from thrust, tilt and drag.
+- **Downwash:** a drone pushes down whoever flies below it. **Ground effect:** more lift close to the ground or a roof.
+- **Wind** grows with height, and turbulence is one field shared by all drones: two drones side by side feel nearly the same gust.
+- **Contact:** a drone bounces, slides, tips over and lies still. Only a hit faster than `crash_speed` is a crash. A lost drone falls as a wreck; it no longer touches other drones.
+- **A battery with a voltage** that drops under load and as it empties, and takes top rotor speed with it.
+- **A dead or chipped rotor** makes it spin, as a real quadcopter does.
+- Its maths functions are its own, so a run gives the same bytes on Windows, Linux and in WebAssembly.
+
+`z` is the height of the drone's centre, so a landed drone shows its `skid_height`, not 0.
+
+**Drone type keys** (besides `mass`, `max_speed`, `max_accel`, `max_tilt`, `max_climb`, `max_descent`, `crash_speed`, `response_time`, `motor_tau_up`, `motor_tau_down` and `radius`, which mean what they do on model 3; `radius` defaults to the arm plus the rotor radius). The defaults are a camera quad of about 1 kg.
+
+| Key | Default | Meaning |
+|---|---|---|
+| `rotors` | 4, arm 0.17, radius 0.1016 | `count` (4, 6, 8), `arm` (m, centre to hub, or `[x, y]` for 4 rotors), `radius` (m) |
+| `inertia` | [0.007, 0.007, 0.012] | kg m² about nose, side and up |
+| `thrust_coeff`, `torque_coeff` | 5.3e-6, 7.0e-8 | Thrust (N) and torque (N m) per (rad/s)² |
+| `rotor_inertia` | 3.0e-5 | kg m² |
+| `max_rotor_speed`, `min_rotor_speed` | 1100, 100 | rad/s |
+| `zero_thrust_pitch` | 0.022 | m per rad: thrust lost when climbing |
+| `rotor_drag`, `translational_lift` | 6.0e-5, 0.002 | In-plane drag and extra lift in forward flight |
+| `drag_area` | [0.01, 0.01, 0.03] | Drag coefficient times area, m², per body axis |
+| `skid_height` | 0.08 | m from the rotor plane down to the feet |
+| `yaw` | "travel" | Faces where it flies, or "hold" |
+| `k_rate`, `k_att`, `kv` | from the motors | Controller gains |
+| `battery` | none | `capacity_wh` (needed), `cells` 4, `resistance` 0 (ohm), `idle_power` 0 (W), `efficiency` 1. Without it the drone never tires |
+
+Model 3's `drag`, `thrust_ratio`, `tilt_tau`, `hover_drain` and `speed_drain` are refused.
+
+**Scenario keys:** `substeps` (4, from 1 to 20 per 1/200 s), `air_density` (1.225), `wind.roughness` (0.1 m; 0 = the same wind at every height; `steady` is the wind at 10 m), `wind.gust_length` (20 m), `wind.waves` (an explicit list instead of random turbulence).
+
+**Direct commands** for controllers that want more than a velocity: `Command.attitude(roll, pitch, yaw_rate, thrust)`, `Command.rates(p, q, r, thrust)` and `Command.motors(m0, m1, m2, m3)` (4 rotors only). Thrust and levels go from 0 to 1. Positive pitch is nose down, so the drone flies forward.
+
+**Faults** only model 4 has: `rotor_failure` and `rotor_damage` (`strength` 0 to 1 is what is left, default 0.5). The rotor number goes in `beam`; rotor 0 is the first one counter-clockwise from the nose. `World.truth4()` gives attitude, body rates, rotor speeds, voltage, power and the downwash a drone feels. The override `no_downwash` asks "what if" about it.
+
+**The flight controller sees the true state**, on every model. Sensor noise reaches your controller only. It cancels disturbances quickly, and noise would make that harder on a real drone.
+
+#### How model 4 was checked
+
+- Free fall, hover, spinning without outside forces and halved time steps against textbook values.
+- A second version, written in plain Python from the specification alone, flies 16 test flights (faults, landings, crashes and turbulence among them) and ends within 0.001 mm of the engine.
+- Recorded flights of a racing quad (NeuroBEM, their own 13 test segments, not used for fitting): force error 0.613 N against 0.805 N for model 3's law, both fitted on the other flights. With published numbers instead of fitted ones it only ties model 3 (0.804 N). The racing drone in `rotor-lab.json` flies with the published numbers, so 0.804 N is the one that applies to it. The authors of the data report, on the same segments, 1.49 N for a simple rotor law, 0.98 N for their blade model, 0.61 N for a polynomial fit and 0.34 N with a neural network.
+- Recorded flights of a 45 g drone (the nano-drone benchmark, 3 test flights): force error 0.0092 N against 0.0096 N for model 3's law, close to a tie. Half a second ahead, the place is 0.11 m off with either law when the recorded turning is used, and 0.71 m off when model 4's own torques turn the drone. Staying put as a guess is 0.68 m off.
+
+#### Where model 4 is known to be wrong
+
+- **Turning forces at speed.** On the recorded flights its torque is almost 4 times worse than predicting none: a turning force that grows with speed is missing.
+- **Downwash is too strong.** 62 cm below a small drone, the lower one keeps 70 % of its lift here; measured, 95 to 98 %. Meetings one above the other are harsher than in reality.
+- The Phantom preset can't hold 12.8 m/s into an 8 m/s wind: its tilt limit is too small. It stays about 30 % short of the speed it was told.
+- Many preset numbers are guesses, above all inertia, drag area and gains. The palm-size and racing drones have the most measured ones.
+- Left out: airflow round buildings, bending blades, stall, sinking into one's own downwash, vibration, fixed wings.
+
+### World files and importing a world (models 3 and 4)
 
 A scenario can fly in a world that lives in its own file instead of inline obstacles:
 
@@ -650,7 +709,7 @@ A world file (`worlds/<name>.json`, `"format": 1`):
 |---|---|
 | `size` | `{width, height, ceiling}` (width and height required) |
 | `collision.prisms` | Obstacles in the scenario's own shapes (rect / polygon, `z0`, `z1`) |
-| `collision.voxels` | `{origin: [x, y, z], cell, nx, ny, nz, bits}`: an occupancy grid, solid cells collide and block range beams. `bits` is base64, bit n = `(ix*ny + iy)*nz + iz`, least significant bit first, 1 = solid (`engine.pack_voxels`). Voxels need `"model": 3` |
+| `collision.voxels` | `{origin: [x, y, z], cell, nx, ny, nz, bits}`: an occupancy grid, solid cells collide and block range beams. `bits` is base64, bit n = `(ix*ny + iy)*nz + iz`, least significant bit first, 1 = solid (`engine.pack_voxels`). Voxels need `"model": 3` or `4` |
 | `visual.meshes` | `[{name, vertices: [x,y,z,...], indices: [a,b,c,...]}]`: triangles for the viewer only, in world metres, z up. The engine never reads it |
 | any `_key`, `note`, `tags` | Comments |
 
@@ -749,14 +808,14 @@ One control step, with `control_hz` = 50 (4 physics ticks of 5 ms):
 5. The engine senses the new state. Frame N+1 records the new true state, the commands used, and the observations, ranges and notes **read at N**.
 6. Hooks `after_step`, then `on_lost` for drones that just went out.
 
-Metrics such as `min_separation` look at true states once per control step, so a closer pass between two steps is not seen. Collisions are caught on every tick. Over a ground link, commands and observations are also lost or delayed.
+`min_separation` is the engine's closest approach over every physics tick. With an engine that does not measure it (the toy engine) it only looks at true states once per control step, so a closer pass between two steps is not seen; the other metrics always look once per step. Collisions are caught on every tick. Over a ground link, commands and observations are also lost or delayed.
 
 ### Reproducibility contract
 
 - **Same engine binary, same platform**, same scenario, controller, arguments and seed: the same run, byte for byte in `frames.jsonl`. Not repeatable: the wall-clock metrics (`controller_ms_mean`, `controller_ms_max`, `wall_time_s`, `realtime_factor`), the start time, and anything decided by the clock.
-- **Across platforms, compilers or engine builds: not promised.** CI builds on Windows, where the pinned hashes are recorded and must match, and on Linux, where a mismatch is only reported ([Tests and CI](#11-tests-and-ci)).
+- **Across platforms, compilers or engine builds: not promised for models 1 to 3** (model 4 is checked to be the same on Windows, Linux and in WebAssembly, see [model 4](#model-4-rotors-weight-and-air)). CI builds on Windows, where the pinned hashes are recorded and must match, and on Linux, where a mismatch is only reported ([Tests and CI](#11-tests-and-ci)).
 - **Model 1** reproduces engine 0.1 runs byte for byte. `meta.json` records the `model`.
-- **The engine version is the model version.** `meta.json` records `engine` (`version`, `api_version`, `build_info`), the git commit and the Python version. Compare results only within one version.
+- **The engine version** changes when a model is added or changes (0.4.0: model 4 was added, models 1 to 3 give the same bytes as in 0.3.0). `meta.json` records `engine` (`version`, `api_version`, `build_info`), the git commit and the Python version. Compare results only within one version.
 - **`meta.json` `"reproducible"`** is `false` when `budget_mode` is `"skip"` or the run timeout fired. `true` does not certify your controller: it must use [`info["rng"]`](#random-numbers-use-inforng) and keep no unseeded randomness or clock reads in its decisions.
 - `scenario.json` is the scenario the run used, and `scenario_sha256` in `meta.json` its hash (canonical JSON: sorted keys, no spaces).
 
@@ -791,8 +850,8 @@ Metrics such as `min_separation` look at true states once per control step, so a
 
 | File | Content |
 |---|---|
-| `meta.json` | `scenario`, `scenario_sha256`, `reproducible`, `model`, seed, controller, cheat, engine, git commit, Python version, start time, `record_every`. Model 3 runs also have `"dims": 3` (models 1 and 2 leave the key out) |
-| `scenario.json` | The scenario the run used (with a `world.file` applied, see [world files](#world-files-and-importing-a-world-model-3)) |
+| `meta.json` | `scenario`, `scenario_sha256`, `reproducible`, `model`, seed, controller, cheat, engine, git commit, Python version, start time, `record_every`. Runs of models 3 and 4 also have `"dims": 3` (models 1 and 2 leave the key out) |
+| `scenario.json` | The scenario the run used (with a `world.file` applied, see [world files](#world-files-and-importing-a-world-models-3-and-4)) |
 | `world.json` | Only if the scenario has a `world.file`: a copy of the world file, for the viewer |
 | `frames.jsonl` | One line per step: `t`, `truth` rows `[id, status, x, y, vx, vy, heading]` (+ battery if any type has one), `cmd` rows `[id, kind, a, b]`, optional `obs`, `ranges` (-1 = dead beam), `notes`. Status: 0 active, 1 crashed, 2 landed. Kind: 0 none, 1 velocity, 2 turn. [`dims: 3` rows](#frames-of-a-3d-run) differ |
 | `events.jsonl` | `collision`, `drone_lost`, `goal_reached`, `fault`, `fault_end`, `end`, `budget_overrun`, `controller_error` |
@@ -803,14 +862,14 @@ Metrics such as `min_separation` look at true states once per control step, so a
 
 #### Frames of a 3D run
 
-A run on model 3 has `"dims": 3` in `meta.json`. Its frame rows carry height, so they are wider. Models 1 and 2 still write exactly the rows above, byte for byte, and old run folders still open.
+A run on model 3 or 4 has `"dims": 3` in `meta.json`. Its frame rows carry height, so they are wider. Models 1 and 2 still write exactly the rows above, byte for byte, and old run folders still open.
 
 | Row | `dims` missing (models 1, 2) | `dims: 3` |
 |---|---|---|
 | `truth` | `[id, status, x, y, vx, vy, heading(, battery)]` | `[id, status, x, y, z, vx, vy, vz, heading, tilt(, battery)]` |
 | `obs` | `[id, flags, x, y, vx, vy, heading]` | `[id, flags, x, y, z, vx, vy, vz, heading, altitude]` |
 
-`tilt` is the angle of the thrust from vertical (rad). Battery is the 11th value of a truth row when it is recorded, as it is the 8th on 2D rows. `cmd` rows stay `[id, kind, a, b]`: the vertical command `c` is not recorded. `ranges` rows stay `[id, d0, d1, ...]` in the beam order given [above](#range-beams); the beams' elevations come from the scenario (`range_rows`, `range_down`, `range_up`). `scenario.json` carries obstacles' `z0` and `z1` as written. The MCAP export writes `z` into the drone positions of a 3D run.
+`tilt` is the angle of the thrust from vertical (rad). Battery is the 11th value of a truth row when it is recorded, as it is the 8th on 2D rows. On model 3 `cmd` rows stay `[id, kind, a, b]`: the vertical command `c` is not recorded. On model 4 they are `[id, kind, a, b, c, d]` (black box: `[kind, a, b, c, d]`), and every frame also has `body` rows `[id, qw, qx, qy, qz, wx, wy, wz, W0 .. W7]`: attitude (body to world), body rates (rad/s) and rotor speeds (rad/s, 0 for a rotor the drone does not have). `ranges` rows stay `[id, d0, d1, ...]` in the beam order given [above](#range-beams); the beams' elevations come from the scenario (`range_rows`, `range_down`, `range_up`). `scenario.json` carries obstacles' `z0` and `z1` as written. The MCAP export writes `z` into the drone positions of a 3D run.
 
 ### Metrics
 
@@ -827,8 +886,8 @@ A run on model 3 has `"dims": 3` in `meta.json`. Its frame rows carry height, so
 | `collisions` | count | Collision events. A two-drone crash counts 2. Wall touches count | |
 | `drones_lost` | count | | |
 | `drones_lost_by` | dict | `crash`, `battery`, `failure` | |
-| `min_separation` | m | Smallest gap between two drones (centres minus radii; a 3D distance on model 3). Below 0 = they overlapped | Two drones were never compared: **always with one drone** |
-| `path_length_total`, `path_length_mean` | m | Distance flown (3D distance on model 3) | |
+| `min_separation` | m | Smallest gap between two drones (centres minus radii; a 3D distance on models 3 and 4). Below 0 = they overlapped | Two drones were never compared: **always with one drone** |
+| `path_length_total`, `path_length_mean` | m | Distance flown (3D distance on models 3 and 4) | |
 | `path_smoothness` | rad/m | Turning per metre, at 0.5 m/s or faster. Lower is smoother | No drone flew 1 m at that speed |
 | `mean_speed` | m/s | Over flying drones and steps | No step had a flying drone |
 | `battery_min` | 0..1 | Lowest battery seen (1.0 without batteries) | |
@@ -842,8 +901,8 @@ A run on model 3 has `"dims": 3` in `meta.json`. Its frame rows carry height, so
 | `coverage` | 0..1 | Share of the area visited | Missing without `mission.coverage` |
 | `coverage_time_90` | s | First time 90% was covered | Never reached (missing without coverage) |
 | `faults` | dict | Fault starts by name | |
-| `ground_crashes` | count | **Model 3 only.** Collision events with value 3 (ground or an obstacle top). They also count in `collisions` | Missing on models 1 and 2 |
-| `max_altitude`, `mean_altitude` | m | **Model 3 only.** Highest `z`, and mean `z`, over active drones, once per control step, the start included | Missing on models 1 and 2; `None` if no drone was active |
+| `ground_crashes` | count | **Models 3 and 4 only.** Collision events with value 3 (ground or an obstacle top). They also count in `collisions` | Missing on models 1 and 2 |
+| `max_altitude`, `mean_altitude` | m | **Models 3 and 4 only.** Highest `z`, and mean `z`, over active drones, once per control step, the start included | Missing on models 1 and 2; `None` if no drone was active |
 | `failure_causes` | dict | First flagged factor → count | |
 | `proven_causes` | dict | Replay results: failures per effective test, or per other verdict (key name kept from older versions) | Missing without `counterfactual`, or if replays were switched off |
 | `budget_overruns` | count | | |
@@ -881,7 +940,7 @@ For each failure, AEROWEAVE checks which factors were present just before it. Th
 With `counterfactual=True`, each failure (the first `cf_max_failures`) is flown again in memory from a checkpoint at least `cf_lookback` before it.
 
 1. **Exact replay.** It must fail the same way. If not, no tests run (`baseline_reproduced: false`).
-2. **Replicas.** Each condition is flown `cf_replicas` times with tiny jitter on what the controller observes. Replica n gets the same jitter in every condition, so they are paired. The baseline changes nothing. A **test** switches one source of trouble off, keeping all random draws: `perfect_neighbours`, `perfect_gps`, `perfect_velocity_heading`, `perfect_range`, `perfect_radio`, `perfect_ground_link`, `no_faults`, `no_wind` (those that apply), and `all_perfect`, all of them at once.
+2. **Replicas.** Each condition is flown `cf_replicas` times with tiny jitter on what the controller observes. Replica n gets the same jitter in every condition, so they are paired. The baseline changes nothing. A **test** switches one source of trouble off, keeping all random draws: `perfect_neighbours`, `perfect_gps`, `perfect_velocity_heading`, `perfect_range`, `perfect_radio`, `perfect_ground_link`, `no_faults`, `no_wind`, `no_downwash` (model 4) (those that apply), and `all_perfect`, all of them at once.
 3. **Effect.** `p_base` and `p_fail` are the shares of replicas in which the drone failed within 1 s of the original time. `effect` = `p_base - p_fail`, with its 95% Newcombe interval for paired proportions (`ci_low`, `ci_high`) and the exact McNemar test (`p_exact`).
 4. **Effective:** `ci_low > 0` **and** `effect >= 0.5`. The names are in `proven` (the key name is kept).
 
@@ -1364,7 +1423,7 @@ In Foxglove: open the file, add a 3D panel (turn on `/scene`, display frame `wor
 | `go_to_waypoint.py`: `GoToWaypoint` | Straight to each waypoint | position | **No** | **No** | Simplest baseline, open space |
 | `orca.py`: `Orca` | ORCA velocity choice, with obstacle lines (`Orca(obstacles=False)` turns them off) | position, velocity, neighbours, `info["scenario"]["obstacles"]` | **Yes**, from the file (known map needed). Not with certainty | Yes | Crossing swarms, also around obstacles you know |
 | `orca_robust.py`: `OrcaRobust` | ORCA that remembers missed neighbours, estimates position in dropouts, smooths GPS. Its own position estimate is used for obstacles too | position, velocity, neighbours, `info["scenario"]["obstacles"]` | **Yes**, same limits as `Orca` | Yes, also with bad sensors | Same, with faults |
-| `orca_planned.py`: `OrcaPlanned` | OrcaRobust plus a path round the known obstacles (visibility graph, replanned when the next corner is hidden) and a push away from walls. Identical to OrcaRobust with no obstacles | position, velocity, neighbours, `info["scenario"]` obstacles | **Yes**, plans round them |  |  |
+| `orca_planned.py`: `OrcaPlanned` | OrcaRobust plus a path round the known obstacles (visibility graph, replanned when the next corner is hidden) and a push away from walls. Identical to OrcaRobust with no obstacles | position, velocity, neighbours, `info["scenario"]` obstacles | **Yes**, plans round them | Yes, as `OrcaRobust` | Crossing swarms among obstacles you know |
 | `flocking.py`: `Flocking` | Separation, alignment, cohesion, goal | position, neighbours | **No** | Soft push only | Groups moving together |
 | `formation.py`: `JustHKrishnaprasad` | Turn drones line up and space out | heading, position, neighbours | **No** | Spacing push only | Turn drones (needed) |
 | `formation.py`: `LeaderFollower` | Lowest id leads, others hold their offset | position, velocity, radio | **No** | **No** | Velocity drones with radio (needed) |
@@ -1476,7 +1535,7 @@ print(run("scenarios/rrt-forest.json", Rrt, seed=1).verdict)
 
 ## 12. Training environment (P3a)
 
-`AeroEnv` (`python/aeroweave/env.py`) wraps one drone of a **model 3** scenario in the
+`AeroEnv` (`python/aeroweave/env.py`) wraps one drone of a **3D** (model 3 or 4) scenario in the
 Gymnasium shape, in plain Python (no gymnasium, numpy or torch needed). Proof:
 `python examples/env_proof.py`.
 
@@ -1716,13 +1775,13 @@ In the viewer, an opened run shows its robustness strip, the fault spans and, fo
 
 ### The frozen set: `assurance-bench-1`
 
-`assurance/assurance-bench-1.json` fixes three campaigns, their seeds and the hash of every input: the courier gate, the defense pipeline and the saved P3 pilot. Each is built, rebuilt (same head hash), tampered with and checked offline. PASS means the pipeline works as described, not that a controller is good. Run the whole set with `python examples/assurance_bench.py` (a few minutes); the defense campaign can also be run on its own with `python examples/assurance_defense.py`.
+`assurance/assurance-bench-1.json` fixes three campaigns, their seeds and the hash of every input: the courier gate, the defense pipeline and the saved P3 pilot. Each is built, rebuilt (same head hash), tampered with and checked offline. PASS means the pipeline works as described, not that a controller is good. Run the whole set with `python examples/assurance_bench.py` (a few minutes); the defense campaign can also be run on its own with `python examples/assurance_defense.py`. The first lines of `examples/couriers.py` and `tools/load_policy.py` name working notes that are not part of this repository; the files are frozen by hash, so the lines stay.
 
 ## 14. Phase-0 findings
 
 Full numbers and limits: [`p5-findings.md`](p5-findings.md).
 
-- **(a) Determinism.** Same binary and PC: native controllers are byte-identical (D0). A second Windows PC with another g++ (15.2 against 16.2) matched the pinned hashes. **Windows and Linux do not match** (63 pinned hashes differ; cause not investigated). Other processor architectures were not tried.
+- **(a) Determinism.** Same binary and PC: native controllers are byte-identical (D0). A second Windows PC with another g++ (15.2 against 16.2) matched the pinned hashes. **Windows and Linux do not match** (63 pinned hashes differ). The cause was found later: the system's maths library. Model 4 has its own and [gives the same runs on both](#model-4-rotors-weight-and-air). Other processor architectures were not tried.
 - **(b) Paired testing.** It beats the stronger simple baseline by only **+3.3 points** of detection over five held-out mutants, with fewer flights (359 against 480), and calls an unchanged version "no regression" in 100 % of campaigns against 6 %. **It is much worse on a failure the old version never had** (30 % against 100 %), and a 1 % effect is missed by both.
 - The 14 s on-time deadline was set from version A's own finishing times (about the 70th percentile), before the held-out mutants were flown.
 
@@ -1764,8 +1823,8 @@ print(defense_metrics(result.run.path)["leak_rate"])
 
 | Key | What |
 |---|---|
-| `drones[].team` | `defender`, `intruder` or `traffic`. An intruder's drone type needs a `battery` with `hover_drain` above 0: a tag sets the drone down by emptying it |
-| `zones` | Protected areas: `id`, `shape` (`disc`: centre `x`, `y` and `r`; `box`: corner `x`, `y` and size `w`, `h`), and on model 3 `z0`, `z1` |
+| `drones[].team` | `defender`, `intruder` or `traffic`. An intruder's drone type needs a `battery` with `hover_drain` above 0 (model 4: `capacity_wh`): a tag sets the drone down by emptying it |
+| `zones` | Protected areas: `id`, `shape` (`disc`: centre `x`, `y` and `r`; `box`: corner `x`, `y` and size `w`, `h`), and on models 3 and 4 `z0`, `z1` |
 | `capture_radius` | m. How close a defender must come to tag. If left out, the one in the defender's drone type counts |
 | `intercept` | `capture` (default): the defender flies on after a tag. `kamikaze`: it is set down too |
 | `sensors` | Ground posts, see below |

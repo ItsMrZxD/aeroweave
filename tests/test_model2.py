@@ -1,4 +1,4 @@
-"""Engine model 2 seen from Python (docs/review-fix-2-spec.md, part A): the
+"""Engine model 2 seen from Python (docs/design.md): the
 "model" key, what runs and found scenarios record, the new faults and pinned
 frames. The physics and the draws are tested in core/tests/test_model2.cpp."""
 
@@ -65,9 +65,9 @@ class Base(unittest.TestCase):
 
 class TestScenarioKeys(unittest.TestCase):
     def test_model(self):
-        for model in (1, 2, 3):
+        for model in (1, 2, 3, 4):
             validate_scenario(scenario(model=model))
-        for wrong in (0, 4, 1.5, "2", True, None, [2]):
+        for wrong in (0, 5, 1.5, "2", True, None, [2]):
             with self.subTest(wrong=wrong), self.assertRaises(ScenarioError):
                 validate_scenario(scenario(model=wrong))
 
@@ -103,8 +103,8 @@ class TestRealEngine(Base):
         self.engine = CEngine()
 
     def test_version(self):
-        self.assertEqual(self.engine.api_version(), 11)
-        self.assertEqual(self.engine.version(), "0.3.0")
+        self.assertEqual(self.engine.api_version(), 12)
+        self.assertEqual(self.engine.version(), "0.4.0")
         self.assertRegex(self.engine.build_info(), r", (ucrt|msvcrt|glibc \d+\.\d+)$")
         self.assertEqual(cengine.DEFAULT_DLL.name,
                          "aeroweave_core.dll" if sys.platform == "win32"

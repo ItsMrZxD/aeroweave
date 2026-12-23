@@ -325,7 +325,7 @@ class TestRules(unittest.TestCase):
         self.assertEqual(few["perfect_velocity_heading"],
                          (("perfect_velocity", 3), ("perfect_heading", 3)))
         has = {"neighbour_sensor", "range_finder", "radio", "ground_link", "faults",
-               "wind"}
+               "wind", "downwash"}
         both = dict(tests_for(has, (7, 2)))
         self.assertEqual(tuple(both), TEST_NAMES)
         self.assertEqual(both["perfect_neighbours"],
@@ -472,7 +472,7 @@ class TestOverride(unittest.TestCase):
             for name, code in OVERRIDE_CODES.items():
                 w.override(name)
                 w.override(code, 1, False)
-            for bad in (("nothing",), (0,), (11,), ("no_wind", 7), ("no_wind", -2)):
+            for bad in (("nothing",), (0,), (12,), ("no_wind", 7), ("no_wind", -2)):
                 with self.assertRaises(EngineError, msg=bad):
                     w.override(*bad)
         with ToyEngine().create(world(HEAD_ON)) as w:

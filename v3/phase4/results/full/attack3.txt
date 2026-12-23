@@ -1,0 +1,68 @@
+claim 1: 2000 flights, 0 shielded touched (0 left their height), 1999 without the shield (100.0 %, 0 left their height), alarms 0, closest 0.4820 m, replaced 86 % (415 s)
+    style wall               286    0    286
+    wind calm                336    0    336
+    error random             420    0    420
+    style corner             286    0    286
+    error optimistic         413    0    412
+    style obstacle           286    0    286
+    style bang-bang          286    0    286
+    style random             286    0    285
+    error constant           400    0    400
+    style diver              285    0    285
+    error alternating        357    0    357
+    style not-a-number       285    0    285
+    wind steady-outward      336    0    336
+    error exact              410    0    410
+    wind stripes-x           336    0    336
+    wind checker             334    0    334
+    wind random              329    0    328
+    wind fine                329    0    329
+claim 2: 1000 flights, 0 shielded touched (0 left their height), 998 without the shield (99.8 %, 0 left their height), alarms 0, closest 0.3719 m, replaced 86 % (749 s)
+    style chase              143    0    143
+    wind calm                168    0    168
+    error alternating        183    0    182
+    style swap               143    0    141
+    style wall               143    0    143
+    error random             207    0    206
+    style bang-bang          143    0    143
+    error optimistic         212    0    212
+    style random             143    0    143
+    style diver              143    0    143
+    error constant           206    0    206
+    style not-a-number       142    0    142
+    wind steady-outward      168    0    168
+    error exact              192    0    192
+    wind stripes-x           168    0    167
+    wind checker             168    0    168
+    wind random              167    0    167
+    wind fine                161    0    160
+claim 3: 300 flights, 0 shielded touched (0 left their height), 300 without the shield (100.0 %, 0 left their height), alarms 0, closest 0.7757 m, replaced 91 % (1542 s)
+    style chase               43    0     43
+    wind calm                 55    0     55
+    error alternating         55    0     55
+    style swap                43    0     43
+    error exact               44    0     44
+    style wall                43    0     43
+    error constant            74    0     74
+    style bang-bang           43    0     43
+    error optimistic          63    0     63
+    style random              43    0     43
+    error random              64    0     64
+    style diver               43    0     43
+    style not-a-number        42    0     42
+    wind steady-outward       49    0     49
+    wind stripes-x            49    0     49
+    wind checker              49    0     49
+    wind random               49    0     49
+    wind fine                 49    0     49
+  radius without E              caught on flight 4  (closest -0.001 m)
+  stopping distance forgotten   caught on flight 1  (closest 0.000 m)
+  plan taken without the test   caught on flight 1  (closest 0.000 m)
+  book not asked                caught on flight 1  (closest -0.051 m)
+  other's body forgotten        caught on flight 1  (closest -0.003 m)
+  own body forgotten            caught on flight 1  (closest -0.005 m)
+  never pulls                   NOT CAUGHT in 10.0 minutes (closest 0.785 m)
+mark c: met
+mark d: met
+mark e: met
+(1571 s)

@@ -1,6 +1,6 @@
 """Two ways to fly in formation.
 
-JustHKrishnaprasad (P27: Justh & Krishnaprasad 2002) is for drones that fly at
+JustHKrishnaprasad (Justh & Krishnaprasad 2002) is for drones that fly at
 constant speed and only steer. Each drone averages, over the neighbours it sees:
 
     turn rate =  MU    * (neighbour's heading, seen to my left or right)   align

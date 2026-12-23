@@ -84,6 +84,12 @@ bool write_layout() {
            F(aw_imu_reading3, ax), F(aw_imu_reading3, ay), F(aw_imu_reading3, az),
            F(aw_imu_reading3, roll_rate), F(aw_imu_reading3, pitch_rate),
            F(aw_imu_reading3, yaw_rate));
+    STRUCT(aw_state4, F(aw_state4, drone_id), F(aw_state4, status), F(aw_state4, qw),
+           F(aw_state4, qx), F(aw_state4, qy), F(aw_state4, qz), F(aw_state4, wx),
+           F(aw_state4, wy), F(aw_state4, wz), F(aw_state4, rotor0), F(aw_state4, rotor1),
+           F(aw_state4, rotor2), F(aw_state4, rotor3), F(aw_state4, rotor4),
+           F(aw_state4, rotor5), F(aw_state4, rotor6), F(aw_state4, rotor7),
+           F(aw_state4, voltage), F(aw_state4, power), F(aw_state4, wake));
 
     // build.ps1 compiles with full paths, so __FILE__ leads to the repo root
     // wherever the tests are started from.

@@ -1,4 +1,4 @@
-"""Bring your own intruder controller (docs/byo-attacker-spec.md). Pure stdlib.
+"""Bring your own intruder controller (docs/guide.md). Pure stdlib.
 
 A scenario may name what flies an intruder:
 

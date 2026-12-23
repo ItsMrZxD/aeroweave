@@ -1,4 +1,4 @@
-"""Temporal-logic oracles over a run (docs/p5-spec.md, P5a).
+"""Temporal-logic oracles over a run (docs/guide.md).
 
 A requirement is an STL formula over signals sampled from a run. Every operator
 gives a verdict (True or False) and a signed robustness margin: how far the run
@@ -33,6 +33,7 @@ from collections import deque
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .models import is_3d
 from .scenario import load_scenario
 from .teams import roles_of, zones_of, Zone
 from .types import DRONE_ACTIVE, FAULT_NAMES
@@ -286,7 +287,7 @@ class Trace:
 
     @property
     def three_d(self):
-        return self.scenario.get("model") == 3
+        return is_3d(self.scenario)
 
     @classmethod
     def from_signals(cls, times, signals):
@@ -482,9 +483,9 @@ def _geofence_margin(trace, zones=None, drones=None):
 
 
 def _altitude_margin(trace, lo, hi, drones=None):
-    """How far inside the height band lo..hi (m), model 3."""
+    """How far inside the height band lo..hi (m), 3D models."""
     if not trace.three_d:
-        raise SignalUnavailable("altitude needs a model 3 run")
+        raise SignalUnavailable("altitude needs a 3D run (model 3 or 4)")
     return [min((min(d.pos[2] - lo, hi - d.pos[2]) for _, d in sample),
                 default=math.inf) for sample in trace.present(drones)]
 

@@ -1,4 +1,4 @@
-"""Review fix round 1, part B: run integrity (docs/review-fix-1-spec.md)."""
+"""Run integrity (docs/design.md)."""
 
 import hashlib
 import inspect

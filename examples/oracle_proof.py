@@ -1,4 +1,4 @@
-"""Proof of the temporal-logic oracles (docs/p5-spec.md, P5a): two drones cross a
+"""Proof of the temporal-logic oracles (docs/guide.md): two drones cross a
 field past a tower's keep-out zone, and specs/flight-safety.json judges the run.
 
     python examples/oracle_proof.py [--seed N] [--severity S]

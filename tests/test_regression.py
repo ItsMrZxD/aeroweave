@@ -1,4 +1,4 @@
-"""Statistical regression gating (docs/p5-spec.md, P5d)."""
+"""Statistical regression gating (docs/guide.md)."""
 
 import json
 import math

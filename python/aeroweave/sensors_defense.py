@@ -1,4 +1,4 @@
-"""Detection sensors: ground posts that watch for drones (docs/p4b-spec.md, P4b).
+"""Detection sensors: ground posts that watch for drones (docs/guide.md).
 
 Sensors protect a zone by detecting drones and do nothing else. Each control step
 they read the true states and give a noisy list of Detections: no team, no truth
@@ -29,6 +29,7 @@ import json
 import math
 from dataclasses import dataclass, fields
 
+from .models import is_3d
 from .runner import _rng
 from .scenario import load_scenario
 from .types import DRONE_ACTIVE
@@ -64,7 +65,7 @@ class Sensor:
 # alarms are 0 unless the scenario says otherwise. The cfar constants give, with
 # pfa 1e-4, a detection probability of about 0.64 at range_ref, 0.97 at half of it
 # and 0.02 at twice it for radar: the 5-10 km (radar) and 500 m (acoustic) reach
-# of P43. P43's RF reach (2 km) has no sensor type here.
+# of published figures. Radio-frequency detection has no sensor type here.
 TYPE_DEFAULTS = {
     "radar": {"range": 8000.0, "fov_az": math.pi, "fov_el": math.pi / 2,
               "snr_ref": 20.0, "range_ref": 5000.0},
@@ -73,7 +74,7 @@ TYPE_DEFAULTS = {
     "acoustic": {"range": 500.0, "fov_az": math.pi, "fov_el": math.pi / 2,
                  "snr_ref": 20.0, "range_ref": 300.0},
 }
-REFERENCE_RCS = 0.03    # m^2, a mini-UAV (P43: 0.01-0.05)
+REFERENCE_RCS = 0.03    # m^2, a mini-UAV (0.01-0.05)
 _SNR_FLOOR = 1e-12
 _MIN_DISTANCE = 1e-3    # m
 
@@ -101,7 +102,7 @@ def sensor_from(entry):
 
 
 def cfar(distance, sensor):
-    """(detection probability, error scale) at this distance (P43).
+    """(detection probability, error scale) at this distance.
 
     SNR falls with distance: radar by the radar equation,
         SNR = snr_ref * (range_ref / distance)^4 * (rcs / 0.03)
@@ -113,7 +114,7 @@ def cfar(distance, sensor):
 
     This is a CFAR-*inspired* detection curve, not a validated radar model: there is no
     clutter reference-cell estimation, no aspect-dependent RCS and no integration time
-    (review 2, docs/review-2-response.md P8). It gives a plausible, monotone range ->
+. It gives a plausible, monotone range ->
     detection relationship for experiments, not a calibrated sensor.
     """
     ratio = sensor.range_ref / max(distance, _MIN_DISTANCE)
@@ -152,7 +153,7 @@ class _Geometry:
     """What can block a line of sight: the obstacle prisms and the voxel grid."""
 
     def __init__(self, scenario):
-        self.tall = scenario.get("model") == 3
+        self.tall = is_3d(scenario)
         self.prisms = [(_footprint(o), o.get("z0", 0.0), o.get("z1", math.inf))
                        for o in scenario.get("obstacles", [])]
         self.voxels = voxel_grid(scenario) if self.tall else None
@@ -264,7 +265,7 @@ class SensorField:
     def __init__(self, scenario, seed):
         scenario = resolve_scenario(load_scenario(scenario))
         self.seed = seed
-        self.tall = scenario.get("model") == 3
+        self.tall = is_3d(scenario)
         self.sensors = tuple(sensor_from(s) for s in scenario.get("sensors", []))
         self.geometry = _Geometry(scenario)
         self.reset(None)

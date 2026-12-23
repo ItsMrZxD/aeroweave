@@ -1,4 +1,4 @@
-"""The static_obstacle factor (docs/m6-spec.md section 10): flying into an
+"""The static_obstacle factor (docs/design.md): flying into an
 obstacle or the world edge. Hand-built cases first, then the real engine (build
 it first: build.ps1)."""
 

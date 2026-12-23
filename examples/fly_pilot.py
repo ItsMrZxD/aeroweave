@@ -1,4 +1,4 @@
-"""Fly a trained pilot through run() (docs/p3-spec.md, P3c).
+"""Fly a trained pilot through run() (docs/guide.md).
 
     python examples/fly_pilot.py                         # models/pilot-course.json
     python examples/fly_pilot.py models/other.json --seed 7

@@ -1,6 +1,6 @@
 // Radio: only the envelopes live here, the payloads stay in Python.
 // The ground-station link is here too.
-// Rules: docs/m3-spec.md section 2 and docs/m4-spec.md section 1.
+// Rules: docs/design.md.
 #include <algorithm>
 #include <cmath>
 #include <tuple>
@@ -277,8 +277,8 @@ int World::radio_outcomes(aw_radio_outcome* out, int max) {
 
 bool World::in_ground_range(size_t i) const {
     const GroundStation& g = scenario_.ground;
-    const double flat = std::hypot(state_.x[i] - g.x, state_.y[i] - g.y);
-    return (model3() ? std::hypot(flat, state_.z[i] - g.z) : flat) <= g.range;
+    const double flat = math_.hypot(state_.x[i] - g.x, state_.y[i] - g.y);
+    return (three_d() ? math_.hypot(flat, state_.z[i] - g.z) : flat) <= g.range;
 }
 
 bool World::ground_link_ok(size_t i, int direction) {
@@ -331,6 +331,10 @@ void World::apply_uplink() {
         s.cmd_a[i] = c.cmd.a;
         s.cmd_b[i] = c.cmd.b;
         s.cmd_c[i] = c.cmd.c;
+        if (model4()) {
+            s.body[i].kind = c.cmd.kind;
+            s.body[i].cmd_d = c.cmd.d;
+        }
     }
 }
 

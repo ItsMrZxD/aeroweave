@@ -1,4 +1,4 @@
-// "Old scenarios unchanged" (docs/m4-spec.md section 2): every M1/M3 scenario,
+// "Old scenarios unchanged" (docs/design.md): every M1/M3 scenario,
 // flown with a fixed command sequence on engine model 1, must give exactly the
 // frames the M3 engine gave. The expected values below were recorded from the M3
 // build. The same flights on model 2 are pinned too (kModel2), and 3D flights on

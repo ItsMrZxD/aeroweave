@@ -1,4 +1,4 @@
-"""Falsification search and minimal counter-example (docs/p5-spec.md, P5c).
+"""Falsification search and minimal counter-example (docs/guide.md).
 
 The search is v1's (search.py): a search file with an "objective" is judged by a
 P5a spec instead of the run's pass rules, so the genetic search and plain random
@@ -39,6 +39,7 @@ from pathlib import Path
 from .determinism import _read_rerun, classify, qualify_runs
 from .engine import EngineError
 from .controller import FleetController
+from .models import is_3d
 from .oracle import Spec, Trace, check_spec, load_specs
 from .runner import run
 from .scenario import load_scenario, scenario_hash, validate_scenario
@@ -594,7 +595,7 @@ def falsify_search(search, out=None, *, workers=None, budget=None, engine=None, 
         out.update(case=case["case"], seed=seeds[0], minimal=small,
                    held_out=violation_rate(small.scenario, spec, made,
                                            HELD_OUT_SEEDS, engine=engine))
-        if escalate and small.scenario.get("model") != 3:
+        if escalate and not is_3d(small.scenario):     # 3D already: nothing to add
             try:
                 out["model3"] = violation_rate(to_3d(small.scenario), spec, made,
                                                ESCALATION_SEEDS, engine=engine)

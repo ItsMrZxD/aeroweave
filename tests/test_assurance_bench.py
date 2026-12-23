@@ -1,4 +1,4 @@
-"""assurance-bench-1 is frozen (docs/p5-spec.md, P5f). The campaigns themselves are
+"""assurance-bench-1 is frozen (docs/guide.md). The campaigns themselves are
 the release smoke test (examples/assurance_bench.py, a few minutes), not run here."""
 
 import pathlib

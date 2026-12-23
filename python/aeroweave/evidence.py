@@ -1,4 +1,4 @@
-"""Evidence bundle, claim ledger and assurance report (docs/p5-spec.md, P5e).
+"""Evidence bundle, claim ledger and assurance report (docs/guide.md).
 
 A bundle is a folder:
 

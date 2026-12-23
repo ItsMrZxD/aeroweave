@@ -1,7 +1,7 @@
 {
   "format": 1,
   "name": "orca-crossing",
-  "note": "No obstacle knob, kept as in M7 so results stay comparable (ORCA avoids obstacles since review fix round 2; robust-orca-crossing searches a box). radio_loss changes nothing for this controller, which never uses the radio. Wind is searched up to 2 m/s: on engine model 2 the quads (top airspeed 4 m/s) cannot cross into a stronger wind in time, so higher values only found impossible missions.",
+  "note": "No obstacle knob, kept as in M7 so results stay comparable (ORCA avoids obstacles since a later fix; robust-orca-crossing searches a box). radio_loss changes nothing for this controller, which never uses the radio. Wind is searched up to 2 m/s: on engine model 2 the quads (top airspeed 4 m/s) cannot cross into a stronger wind in time, so higher values only found impossible missions.",
   "scenario": "scenarios/swarm-crossing.json",
   "controller": {"file": "examples/orca.py", "class": "Orca", "args": {}},
   "knobs": [

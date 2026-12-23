@@ -1,4 +1,4 @@
-"""P3c (docs/p3-spec.md): train a pilot, save it, load it, fly it. Needs the engine DLL
+"""P3c (docs/guide.md): train a pilot, save it, load it, fly it. Needs the engine DLL
 (build it first: build.ps1). The committed pilot is flown in full; training is only
 tried on a tiny budget (the real run is examples/train_pilot.py, a few minutes)."""
 

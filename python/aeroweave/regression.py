@@ -1,4 +1,4 @@
-"""Statistical regression gating between two controller versions (docs/p5-spec.md, P5d).
+"""Statistical regression gating between two controller versions (docs/guide.md).
 
 Version A (the baseline) and version B (the candidate) fly a declared scenario
 profile: strata (a scenario and a fault schedule), each with its own list of

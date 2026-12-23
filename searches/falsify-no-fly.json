@@ -1,7 +1,7 @@
 {
   "format": 1,
   "name": "falsify-no-fly",
-  "note": "Searches for the lowest robustness of the no-fly requirement (docs/p5-spec.md, P5c). BlindCourier has a seeded bug.",
+  "note": "Searches for the lowest robustness of the no-fly requirement (docs/guide.md). BlindCourier has a seeded bug.",
   "scenario": "scenarios/assurance/no-fly-round.json",
   "controller": {"file": "examples/couriers.py", "class": "BlindCourier", "args": {}},
   "objective": {"specs": "specs/no-fly.json", "spec": "no-fly", "scale": 3.0},

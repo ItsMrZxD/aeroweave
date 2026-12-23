@@ -2,7 +2,7 @@
 
 The engine ignores keys it does not know, so a misspelled key would silently run
 another experiment. Here every key is checked against the keys of the formal rules
-(docs/m1-spec.md to m7-spec.md, review-fix-2-spec.md, p1-3d-spec.md,
+(docs/design.md,
 core/src/scenario.cpp,
 mission.coverage and pass in Python); types and signs are checked where that is cheap. Whether a value makes
 sense, and whether anything required is missing, is the engine's job.
@@ -55,11 +55,12 @@ def load_scenario(path_or_dict):
 def validate_scenario(scenario):
     """Raise ScenarioError for an unknown key or a value of the wrong kind."""
     _SCENARIO(scenario, "")
+    _check_model_keys(scenario)
 
 
 def validate_world_file(world):
     """Raise ScenarioError for an unknown key or a value of the wrong kind in a world
-    file's JSON (worlds/<name>.json, docs/p2-spec.md). Sizes and the voxel bits are
+    file's JSON (worlds/<name>.json, docs/guide.md). Sizes and the voxel bits are
     checked further by worldfile.load_world_file()."""
     _WORLD_FILE(world, "")
 
@@ -194,6 +195,33 @@ def _shape(value, path):
     check(value, path)
 
 
+def _pair_or_number(value, path):
+    """rotors.arm: one length, or [x, y] for a frame that is not square."""
+    if isinstance(value, (list, tuple)):
+        _pair(value, path)
+    else:
+        _positive_or_zero(value, path)
+
+
+def _sizes(value, path):
+    """[x, y, z] of an inertia or a drag area: none negative."""
+    if not isinstance(value, (list, tuple)) or len(value) != 3:
+        _fail(path, f"must be [x, y, z], got {value!r}")
+    for k, item in enumerate(value):
+        _positive_or_zero(item, f"{path}[{k}]")
+
+
+def _sizes_any(value, path):
+    """[x, y, z] of any sign."""
+    if not isinstance(value, (list, tuple)) or len(value) != 3:
+        _fail(path, f"must be [x, y, z], got {value!r}")
+    for k, item in enumerate(value):
+        _number(item, f"{path}[{k}]")
+
+
+_ROTORS = _object(count=_positive_or_zero, arm=_pair_or_number, radius=_positive_or_zero,
+                  layout=_one_of("rotor layout", ("x",)))
+
 _RANGE = _object(
     beams=_positive_or_zero, fov=_positive_or_zero, max_range=_positive_or_zero,
     noise=_positive_or_zero, p_short=_positive_or_zero, p_max=_positive_or_zero,
@@ -214,7 +242,11 @@ _DRONE_TYPE = _object(
     max_accel=_positive_or_zero, response_time=_response_time,
     drag=_positive_or_zero, min_speed=_positive_or_zero,
     max_turn_rate=_positive_or_zero, max_bank=_positive_or_zero, sensors=_SENSORS,
-    battery=_object(hover_drain=_positive_or_zero, speed_drain=_positive_or_zero),
+    # model 3 drains; model 4 has a battery of its own kind (section 7)
+    battery=_object(hover_drain=_positive_or_zero, speed_drain=_positive_or_zero,
+                    capacity_wh=_positive_or_zero, cells=_positive_or_zero,
+                    resistance=_positive_or_zero, idle_power=_positive_or_zero,
+                    efficiency=_positive_or_zero),
     radio=_object(range=_positive_or_zero, loss=_positive_or_zero,
                   delay=_positive_or_zero),
     # model 3 only
@@ -225,8 +257,19 @@ _DRONE_TYPE = _object(
     baro_noise=_positive_or_zero, baro_drift=_positive_or_zero,
     range_rows=_list(_number), range_down=_flag, range_up=_flag,
     imu=_flag, imu_accel_noise=_positive_or_zero, imu_gyro_noise=_positive_or_zero,
-    # defense (docs/p4-spec.md), read by teams.py only
+    # model 4 only (docs/model4.md section 2)
+    inertia=_sizes, rotors=_ROTORS, thrust_coeff=_positive_or_zero,
+    torque_coeff=_positive_or_zero, rotor_inertia=_positive_or_zero,
+    max_rotor_speed=_positive_or_zero, min_rotor_speed=_positive_or_zero,
+    zero_thrust_pitch=_positive_or_zero, rotor_drag=_positive_or_zero,
+    translational_lift=_positive_or_zero, drag_area=_sizes,
+    skid_height=_positive_or_zero, yaw=_one_of("yaw mode", ("travel", "hold")),
+    k_rate=_positive_or_zero, k_att=_positive_or_zero, kv=_positive_or_zero,
+    # defense (docs/guide.md), read by teams.py only
     capture_radius=_positive_or_zero)
+
+
+_WAVE = _object(k=_sizes_any, e=_sizes_any, amp=_number, phase=_number, omega=_number)
 
 
 def _drone_types(value, path):
@@ -239,8 +282,56 @@ def _drone_types(value, path):
 
 
 def _model(value, path):
-    if isinstance(value, bool) or value not in (1, 2, 3):
-        _fail(path, f"must be 1, 2 or 3, got {value!r}")
+    if isinstance(value, bool) or value not in (1, 2, 3, 4):
+        _fail(path, f"must be 1, 2, 3 or 4, got {value!r}")
+
+
+# Keys only model 4 has, and keys it has no use for (the engine says the same).
+_TYPE_KEYS_4 = (
+    "inertia", "rotors", "thrust_coeff", "torque_coeff", "rotor_inertia",
+    "max_rotor_speed", "min_rotor_speed", "zero_thrust_pitch", "rotor_drag",
+    "translational_lift", "drag_area", "skid_height", "yaw", "k_rate", "k_att", "kv")
+_BATTERY_KEYS_4 = ("capacity_wh", "cells", "resistance", "idle_power", "efficiency")
+_WIND_KEYS_4 = ("roughness", "gust_length", "waves")
+_FAULTS_4 = ("rotor_failure", "rotor_damage")        # "beam" is the rotor
+_NOT_ON_4 = ("drag", "thrust_ratio", "tilt_tau", "min_speed", "max_turn_rate",
+             "max_bank")
+
+
+def _check_model_keys(scenario):
+    """Model 4 keys on another model, or the other way round. Only when the
+    scenario says which model it is: a benchmark may set it later."""
+    if "model" not in scenario:
+        return
+    four = scenario["model"] == 4
+    if not four:
+        for key in ("substeps", "air_density"):
+            if key in scenario:
+                _fail(key, 'needs "model": 4')
+        for key in _WIND_KEYS_4:
+            if key in scenario.get("wind", {}):
+                _fail(f"wind.{key}", 'needs "model": 4')
+        for k, fault in enumerate(scenario.get("faults", ())):
+            if fault.get("fault") in _FAULTS_4:
+                _fail(f"faults[{k}].fault", f'{fault["fault"]} needs "model": 4')
+    for name, kind in scenario.get("drone_types", {}).items():
+        if not isinstance(kind, dict):
+            continue
+        path = f"drone_types.{name}"
+        for key in (_NOT_ON_4 if four else _TYPE_KEYS_4):
+            if key in kind:
+                _fail(f"{path}.{key}", 'does not apply to "model": 4' if four
+                      else 'needs "model": 4')
+        if not four:
+            for key in _BATTERY_KEYS_4:
+                if key in kind.get("battery", {}):
+                    _fail(f"{path}.battery.{key}", 'needs "model": 4')
+        if four:
+            if kind.get("commands") == "turn":
+                _fail(f"{path}.commands", "model 4 has no turn-command drones")
+            for key in ("hover_drain", "speed_drain"):
+                if key in kind.get("battery", {}):
+                    _fail(f"{path}.battery.{key}", 'does not apply to "model": 4')
 
 
 def _target(value, path):
@@ -251,11 +342,12 @@ def _target(value, path):
 
 
 _FAULT = _object(
-    fault=_one_of("fault", tuple(FAULT_CODES)), drone=_target, at=_positive_or_zero,
+    fault=_one_of("fault", tuple(FAULT_CODES)),
+    drone=_target, at=_positive_or_zero,
     chance_per_s=_positive_or_zero, duration=_positive_or_zero, strength=_number,
     beam=_positive_or_zero)
 
-# --- defense (docs/p4-spec.md): only teams.py reads these, the engine skips them ---
+# --- defense (docs/guide.md): only teams.py reads these, the engine skips them ---
 
 TEAM_ROLES = ("defender", "intruder", "traffic")
 _ZONE_KEYS = {"box": ("w", "h"), "disc": ("r",)}
@@ -299,7 +391,7 @@ def _zones(value, path):
         seen.add(zone["id"])
 
 
-# Ground posts that detect drones (docs/p4b-spec.md), read by sensors_defense.py.
+# Ground posts that detect drones (docs/guide.md), read by sensors_defense.py.
 _SENSOR_POST = _object(
     id=_zone_id, type=_one_of("sensor type", ("radar", "camera", "acoustic")),
     x=_number, y=_number, z=_number, bearing=_number, elevation=_number,
@@ -323,7 +415,7 @@ def _sensor_posts(value, path):
         seen.add(sensor["id"])
 
 
-# Tunables for the built-in defender and its tracker (docs/p4d-spec.md), read by
+# Tunables for the built-in defender and its tracker (docs/guide.md), read by
 # defender.py only. Optional throughout; absent keys take defender.py's defaults.
 _DEFENSE = _object(
     classify=_object(approach_angle=_positive_or_zero, min_closing=_positive_or_zero,
@@ -338,7 +430,7 @@ _DEFENSE = _object(
                     measurement=_one_of("measurement mode", ("convert", "ekf"))))
 
 
-# --- bring your own intruder controller (docs/byo-attacker-spec.md), read by byo.py ---
+# --- bring your own intruder controller (docs/guide.md), read by byo.py ---
 # Only the shapes are checked: nothing is imported or opened here.
 
 def _filled_text(value, path):
@@ -380,13 +472,15 @@ _SCENARIO = _object(
     format=_number,
     name=_scenario_name,
     model=_model,
-    # "file" points at a world file (docs/p2-spec.md, worldfile.py): its size and
+    # "file" points at a world file (docs/guide.md, worldfile.py): its size and
     # collision geometry fill in what is left out here.
     world=_object(file=_text, width=_positive_or_zero, height=_positive_or_zero,
                   ceiling=_positive_or_zero),
     start_altitude=_positive_or_zero,
     control_hz=_positive_or_zero,
     time_limit=_positive_or_zero,
+    substeps=_positive_or_zero,             # this and the next: model 4
+    air_density=_positive_or_zero,
     drone_types=_drone_types,
     drones=_list(_object(id=_positive_or_zero, type=_text, x=_number, y=_number,
                          heading=_number, z=_number,
@@ -409,7 +503,9 @@ _SCENARIO = _object(
     collisions=_one_of("collision rule", ("crash", "ignore")),
     wind=_object(steady=_wind, gust_strength=_positive_or_zero,
                  gust_time=_positive_or_zero,
-                 zones=_list(_object(shape=_shape, wind=_wind, **_HEIGHTS))),
+                 zones=_list(_object(shape=_shape, wind=_wind, **_HEIGHTS)),
+                 roughness=_positive_or_zero, gust_length=_positive_or_zero,
+                 waves=_list(_WAVE)),             # the last three: model 4
     radio_zones=_list(_object(shape=_shape, loss=_positive_or_zero, **_HEIGHTS)),
     ground=_object(x=_number, y=_number, z=_number, range=_positive_or_zero,
                    loss=_positive_or_zero, delay=_positive_or_zero),

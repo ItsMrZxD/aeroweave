@@ -1,4 +1,4 @@
-"""Proof of the detection sensors (docs/p4b-spec.md, P4b): sensors that watch over a
+"""Proof of the detection sensors (docs/guide.md): sensors that watch over a
 protected zone by detecting drones.
 
     python examples/detect_proof.py [--seed N] [--seeds N]

@@ -1,4 +1,4 @@
-// M6 tests: radio outcomes. Rules under test: docs/m6-spec.md section 1.
+// M6 tests: radio outcomes. Rules under test: docs/design.md.
 #include <cstring>
 #include <string>
 #include <vector>

@@ -13,6 +13,10 @@ CMD_TURN = _capi.AW_CMD_TURN
 # Only in the engine's 3D commands; Command uses the two above, with a c.
 CMD_VELOCITY3 = _capi.AW_CMD_VELOCITY3
 CMD_TURN3 = _capi.AW_CMD_TURN3
+# Engine model 4.
+CMD_ATTITUDE = _capi.AW_CMD_ATTITUDE
+CMD_RATES = _capi.AW_CMD_RATES
+CMD_MOTORS = _capi.AW_CMD_MOTORS
 
 # Drone status
 DRONE_ACTIVE = _capi.AW_DRONE_ACTIVE
@@ -56,6 +60,7 @@ OVERRIDE_CODES = {
     "no_faults": _capi.AW_OVR_NO_FAULTS,
     "no_wind": _capi.AW_OVR_NO_WIND,
     "perfect_altitude": _capi.AW_OVR_PERFECT_ALTITUDE,
+    "no_downwash": _capi.AW_OVR_NO_DOWNWASH,      # model 4
 }
 OVERRIDE_NAMES = {code: name for name, code in OVERRIDE_CODES.items()}
 
@@ -73,6 +78,8 @@ FAULT_BATTERY_DRAIN = _capi.AW_FAULT_BATTERY_DRAIN
 FAULT_GPS_JUMP = _capi.AW_FAULT_GPS_JUMP
 FAULT_RANGE_BURST = _capi.AW_FAULT_RANGE_BURST
 FAULT_BARO_DRIFT = _capi.AW_FAULT_BARO_DRIFT
+FAULT_ROTOR_FAILURE = _capi.AW_FAULT_ROTOR_FAILURE  # model 4; "beam" is the rotor
+FAULT_ROTOR_DAMAGE = _capi.AW_FAULT_ROTOR_DAMAGE    # model 4; "beam" is the rotor
 FAULT_NAMES = {
     FAULT_GPS_DROPOUT: "gps_dropout",
     FAULT_GPS_NOISE: "gps_noise",
@@ -87,6 +94,8 @@ FAULT_NAMES = {
     FAULT_GPS_JUMP: "gps_jump",
     FAULT_RANGE_BURST: "range_burst",
     FAULT_BARO_DRIFT: "baro_drift",
+    FAULT_ROTOR_FAILURE: "rotor_failure",
+    FAULT_ROTOR_DAMAGE: "rotor_damage",
 }
 FAULT_CODES = {name: code for code, name in FAULT_NAMES.items()}
 # Strength used when none is given. Faults not listed ignore it.
@@ -100,6 +109,7 @@ FAULT_STRENGTHS = {
     FAULT_GPS_JUMP: 3.0,
     FAULT_RANGE_BURST: 0.3,
     FAULT_BARO_DRIFT: 0.5,
+    FAULT_ROTOR_DAMAGE: 0.5,
 }
 
 # Radio outcomes: which link, what became of the message, what made a loss possible
@@ -213,6 +223,9 @@ class Obs:
     pitch_rate: float = 0.0
     yaw_rate: float = 0.0
     has_imu: bool = False
+    # Model 4: ax, ay, az are the specific force a real accelerometer feels (0, 0,
+    # 9.81 at rest) in the body axes, and the rates are the body rates.
+    specific_force: bool = False
 
     @property
     def has_altitude(self):
@@ -279,6 +292,19 @@ class State:
     vz: float = 0.0
     tilt: float = 0.0    # rad from vertical of the thrust
     thrust: float = 0.0  # share of the most the motors give, 0..1
+
+
+class State4(NamedTuple):
+    """The body and rotors of a model 4 drone (World.truth4); zeros on other models."""
+
+    drone_id: int
+    status: int
+    q: tuple             # (w, x, y, z), body to world
+    rates: tuple         # body rates (rad/s): x forward, y left, z up
+    rotor_speeds: tuple  # 8 numbers (rad/s), 0 for rotors it does not have
+    voltage: float       # V
+    power: float         # W
+    wake: float          # downwash it feels (m/s)
 
 
 @dataclass(frozen=True)

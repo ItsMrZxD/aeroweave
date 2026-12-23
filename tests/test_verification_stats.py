@@ -1,4 +1,4 @@
-"""Independent-reference checks of the statistics helpers against hand-computed values (review 2, docs/review-2-response.md C7)."""
+"""Independent-reference checks of the statistics helpers against hand-computed values."""
 
 import math, pathlib, sys, unittest
 ROOT = pathlib.Path(__file__).resolve().parents[1]

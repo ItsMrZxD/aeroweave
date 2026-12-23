@@ -1,4 +1,4 @@
-"""ORCA collision avoidance (P19: van den Berg, Guy, Lin, Manocha 2011).
+"""ORCA collision avoidance (van den Berg, Guy, Lin, Manocha 2011).
 
 Each drone picks the velocity closest to the one it would like (straight to its
 waypoint) that stays inside one half-plane per neighbour and per nearby obstacle
@@ -398,9 +398,9 @@ class Orca(DroneController):
         kind = info["drone_type"]
         self.max_speed = kind.get("max_speed", 10.0)
         # Neighbours are assumed to be the same size as this drone. The 3D quad
-        # (model 3) gets more room because of its tilt lag; model 1/2 keep MARGIN.
+        # (models 3 and 4) gets more room because of its tilt lag; 1 and 2 keep MARGIN.
         model = info.get("scenario", {}).get("model", 2)
-        margin = MARGIN_MODEL3 if model == 3 else MARGIN
+        margin = MARGIN_MODEL3 if model in (3, 4) else MARGIN
         self.combined_radius = 2 * kind.get("radius", 0.3) + margin
         self.obstacle_radius = kind.get("radius", 0.3) + OBSTACLE_MARGIN
         self.obstacles = (known_obstacles(info.get("scenario", {}))

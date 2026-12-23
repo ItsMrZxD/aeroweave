@@ -1,0 +1,141 @@
+{
+ "about": "flown after the exam, on its places and seeds; nothing was chosen with it",
+ "exam_level": 3,
+ "seeds_per_place": 200,
+ "drones": 6400,
+ "levels": [
+  {
+   "level": 0,
+   "starts": {
+    "start beside the line, m": 5.0,
+    "start above or below, m": 2.5,
+    "nearest start, m": 40.0,
+    "farthest start, m": 90.0
+   },
+   "failed": {
+    "none": 781,
+    "rulebook": 368
+   },
+   "crashed": {
+    "none": 781,
+    "rulebook": 368
+   },
+   "fewer": 0.5288092189500639,
+   "interval": [
+    0.4935897435897436,
+    0.5652173913043479
+   ]
+  },
+  {
+   "level": 1,
+   "starts": {
+    "start beside the line, m": 4.0,
+    "start above or below, m": 1.5,
+    "nearest start, m": 40.0,
+    "farthest start, m": 80.0
+   },
+   "failed": {
+    "none": 1020,
+    "rulebook": 376
+   },
+   "crashed": {
+    "none": 1020,
+    "rulebook": 375
+   },
+   "fewer": 0.6313725490196078,
+   "interval": [
+    0.5992102665350445,
+    0.6625129802699896
+   ]
+  },
+  {
+   "level": 2,
+   "starts": {
+    "start beside the line, m": 3.0,
+    "start above or below, m": 1.0,
+    "nearest start, m": 40.0,
+    "farthest start, m": 75.0
+   },
+   "failed": {
+    "none": 1280,
+    "rulebook": 396
+   },
+   "crashed": {
+    "none": 1280,
+    "rulebook": 396
+   },
+   "fewer": 0.690625,
+   "interval": [
+    0.6641975308641975,
+    0.7168724279835391
+   ]
+  },
+  {
+   "level": 3,
+   "starts": {
+    "start beside the line, m": 2.0,
+    "start above or below, m": 0.75,
+    "nearest start, m": 40.0,
+    "farthest start, m": 70.0
+   },
+   "failed": {
+    "none": 1591,
+    "rulebook": 390
+   },
+   "crashed": {
+    "none": 1591,
+    "rulebook": 390
+   },
+   "fewer": 0.7548711502199874,
+   "interval": [
+    0.7359798361688721,
+    0.7726995734308348
+   ]
+  },
+  {
+   "level": 4,
+   "starts": {
+    "start beside the line, m": 1.5,
+    "start above or below, m": 0.5,
+    "nearest start, m": 40.0,
+    "farthest start, m": 65.0
+   },
+   "failed": {
+    "none": 1834,
+    "rulebook": 412
+   },
+   "crashed": {
+    "none": 1834,
+    "rulebook": 412
+   },
+   "fewer": 0.7753544165757906,
+   "interval": [
+    0.7571127502634352,
+    0.7922680412371134
+   ]
+  },
+  {
+   "level": 5,
+   "starts": {
+    "start beside the line, m": 1.0,
+    "start above or below, m": 0.3,
+    "nearest start, m": 40.0,
+    "farthest start, m": 62.0
+   },
+   "failed": {
+    "none": 2078,
+    "rulebook": 452
+   },
+   "crashed": {
+    "none": 2078,
+    "rulebook": 452
+   },
+   "fewer": 0.782483156881617,
+   "interval": [
+    0.7641681901279708,
+    0.7996164908916586
+   ]
+  }
+ ],
+ "different_from_exam": 0
+}

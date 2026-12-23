@@ -1,12 +1,11 @@
-"""The PLAN proof: find a defender blind spot, then close it (docs/p4f-spec.md, P4f).
+"""The PLAN proof: find a defender blind spot, then close it (docs/guide.md).
 
     python examples/defense_blindspot.py [--save]
 
 Reads searches/defense-blindspot.json, searches for a knob setting where the built-in
 defender leaks (lets the intruder reach the zone) though it holds on defense-bench-1,
 then states a fix -- a second, unjammed sensor at the approach -- and shows it closes
-the leak. Three guards against reading too much into one tuned scenario (review 2,
-docs/review-2-response.md C1/C2):
+the leak. Three guards against reading too much into one tuned scenario:
   * the before/after is scored on a HELD-OUT seed set, disjoint from both the screen
     seeds that selected the scenario and the confirm seeds;
   * the paired difference of two leak rates is bounded in [-1, 1], so it is reported

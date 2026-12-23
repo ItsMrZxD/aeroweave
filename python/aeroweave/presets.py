@@ -1,5 +1,5 @@
 """Other settings of the sensor and radio models, to check that a conclusion does
-not hang on the hand-picked ones (docs/review-fix-2-spec.md B1).
+not hang on the hand-picked ones (docs/design.md).
 
     default      the scenario as it is
     mild         the keys below x 0.5

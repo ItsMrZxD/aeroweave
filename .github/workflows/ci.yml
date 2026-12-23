@@ -123,3 +123,62 @@ jobs:
         run: pwsh -NoProfile -File build.ps1
       - name: Python and viewer tests
         run: python -m unittest discover -s tests -v
+
+  # The browser lab as committed (lab/dist/lab.html): its 20 links must give their
+  # fingerprints in this machine's browsers and on its own engine.
+  lab:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Build
+        run: pwsh -NoProfile -File build.ps1
+      - name: The page in Chrome and Firefox
+        run: node lab/test/test_browsers.js chrome firefox
+      - name: The same flights on this machine's engine
+        run: python lab/test/native_check.py
+
+  # The other two claims of the README: the proof's numbers and the shield's own tests,
+  # and part of the rulebook's exam flown again, compared flight by flight.
+  claims:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Build
+        run: pwsh -NoProfile -File build.ps1
+      - name: The proof's numbers, models 2 and 3
+        run: |
+          python v3/phase4/checker.py
+          python v3/phase4/checker3.py
+      - name: Damaged certificates are rejected
+        run: |
+          python v3/phase4/broken.py
+          python v3/phase4/broken3.py
+      - name: The shield's tests
+        run: |
+          python v3/phase4/test_phase4.py
+          python v3/phase4/test_phase4b.py
+      - name: Part of the exam again
+        run: python v3/phase3/again.py
+      - name: The second version of model 4 against the engine
+        run: |
+          python v3/phase1/reference/run_engine.py
+          python v3/phase1/reference/compare.py build/v3/reference/engine.json

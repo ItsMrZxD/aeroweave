@@ -1,4 +1,4 @@
-"""Avoiding walls with a range finder (B12 sensor model).
+"""Avoiding walls with a noisy range finder.
 
 The drone steers straight at its waypoint while that way is open. When it is not,
 it follows the wall in the way, turning to whichever side the waypoint is on and

@@ -1,4 +1,4 @@
-"""Bring your own intruder controller (docs/byo-attacker-spec.md)."""
+"""Bring your own intruder controller (docs/guide.md)."""
 
 import json
 import os

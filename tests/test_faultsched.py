@@ -1,4 +1,4 @@
-"""Fault schedules (docs/p5-spec.md, P5b)."""
+"""Fault schedules (docs/guide.md)."""
 
 import json
 import pathlib

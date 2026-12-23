@@ -188,7 +188,7 @@ void test_rng() {
     for (int i = 0; i < n; ++i) {
         const double u = rng.uniform();
         in_range = in_range && u > 0.0 && u <= 1.0;
-        const aw::Vec2 g = rng.gaussian_pair();
+        const aw::Vec2 g = rng.gaussian_pair(aw::Maths{});
         sum += g.x + g.y;
         squares += g.x * g.x + g.y * g.y;
     }
@@ -580,7 +580,8 @@ void test_fly_to_waypoint() {
 
 }  // namespace
 
-int main() {
+// With an argument, only the tests whose name starts with it (for development).
+int main(int argc, char** argv) {
     using namespace aw_test;
     std::vector<Test> tests = {
         {"json_valid", test_json_valid},
@@ -612,9 +613,11 @@ int main() {
     for (const Test& t : detail_tests()) tests.push_back(t);
     for (const Test& t : model2_tests()) tests.push_back(t);
     for (const Test& t : model3_tests()) tests.push_back(t);
+    for (const Test& t : model4_tests()) tests.push_back(t);
     for (const Test& t : voxel_tests()) tests.push_back(t);
     for (const Test& t : unchanged_tests()) tests.push_back(t);
     for (const Test& t : tests) {
+        if (argc > 1 && std::string(t.name).rfind(argv[1], 0) != 0) continue;
         g_test = t.name;
         try {
             t.run();

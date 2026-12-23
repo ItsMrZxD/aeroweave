@@ -1,0 +1,84 @@
+Model 4 under the stage B shield: TESTED, NOT PROVEN.
+nominal drone against the truth over 2 s (speed m/s, place m; median, worst):
+  model 3   speed 0.000 0.000   place 0.000 0.000
+  straight  speed 1.127 1.585   place 0.949 2.233
+  orca      speed 0.184 0.228   place 0.111 0.219
+  stopper   speed 2.240 4.211   place 2.001 5.577
+  pusher    speed 1.884 3.037   place 1.598 4.774
+flights (claim 1), 400 flights (93 s)
+ watchman:
+  straight                  100 flights     0 touched (0 with no alarm, 0 ground) alarms  100 (median at 0.16 s), height 0, closest 2.222 m
+  orca                      100 flights     0 touched (0 with no alarm, 0 ground) alarms   83 (median at 0.14 s), height 0, closest 0.934 m
+  stopper                   100 flights     0 touched (0 with no alarm, 0 ground) alarms  100 (median at 0.18 s), height 0, closest 2.177 m
+  pusher                    100 flights     0 touched (0 with no alarm, 0 ground) alarms  100 (median at 0.16 s), height 0, closest 2.119 m
+  all                       400 flights     0 touched (0 with no alarm, 0 ground) alarms  383 (median at 0.16 s), height 0, closest 0.934 m
+ no watchman:
+  straight                  100 flights    22 touched (22 with no alarm, 0 ground) alarms    0, height 0, closest -0.000 m
+  orca                      100 flights     0 touched (0 with no alarm, 0 ground) alarms    0, height 0, closest 0.750 m
+  stopper                   100 flights    92 touched (92 with no alarm, 0 ground) alarms    0, height 0, closest -0.000 m
+  pusher                    100 flights    89 touched (89 with no alarm, 0 ground) alarms    0, height 0, closest -0.000 m
+  all                       400 flights   203 touched (203 with no alarm, 0 ground) alarms    0, height 0, closest -0.000 m
+ no shield:
+  straight                  100 flights   100 touched (100 with no alarm, 0 ground) alarms    0, height 0, closest -0.000 m
+  orca                      100 flights   100 touched (100 with no alarm, 0 ground) alarms    0, height 0, closest -0.000 m
+  stopper                   100 flights   100 touched (100 with no alarm, 0 ground) alarms    0, height 0, closest -0.000 m
+  pusher                    100 flights   100 touched (100 with no alarm, 0 ground) alarms    0, height 0, closest -0.000 m
+  all                       400 flights   400 touched (400 with no alarm, 0 ground) alarms    0, height 0, closest -0.000 m
+pairs (claim 2), 200 flights (156 s)
+ watchman:
+  straight                   50 flights     0 touched (0 with no alarm, 0 ground) alarms   50 (median at 0.12 s), height 0, closest 2.204 m
+  orca                       50 flights     0 touched (0 with no alarm, 0 ground) alarms   40 (median at 0.10 s), height 0, closest 1.487 m
+  stopper                    50 flights     0 touched (0 with no alarm, 0 ground) alarms   50 (median at 0.12 s), height 0, closest 2.215 m
+  pusher                     50 flights     0 touched (0 with no alarm, 0 ground) alarms   50 (median at 0.10 s), height 0, closest 2.230 m
+  all                       200 flights     0 touched (0 with no alarm, 0 ground) alarms  190 (median at 0.10 s), height 0, closest 1.487 m
+ no watchman:
+  straight                   50 flights     9 touched (9 with no alarm, 0 ground) alarms    0, height 0, closest -0.000 m
+  orca                       50 flights     0 touched (0 with no alarm, 0 ground) alarms    0, height 0, closest 0.770 m
+  stopper                    50 flights    41 touched (41 with no alarm, 0 ground) alarms    0, height 0, closest -0.004 m
+  pusher                     50 flights    32 touched (32 with no alarm, 0 ground) alarms    0, height 0, closest -0.003 m
+  all                       200 flights    82 touched (82 with no alarm, 0 ground) alarms    0, height 0, closest -0.004 m
+ no shield:
+  straight                   50 flights    49 touched (49 with no alarm, 0 ground) alarms    0, height 0, closest -0.016 m
+  orca                       50 flights    50 touched (50 with no alarm, 0 ground) alarms    0, height 0, closest -0.072 m
+  stopper                    50 flights    49 touched (49 with no alarm, 0 ground) alarms    0, height 0, closest -0.007 m
+  pusher                     50 flights    50 touched (50 with no alarm, 0 ground) alarms    0, height 0, closest -0.040 m
+  all                       200 flights   198 touched (198 with no alarm, 0 ground) alarms    0, height 0, closest -0.072 m
+swarms (claim 3), 60 flights (264 s)
+ watchman:
+  straight                   15 flights     0 touched (0 with no alarm, 0 ground) alarms   15 (median at 0.04 s), height 0, closest 2.232 m
+  orca                       15 flights     0 touched (0 with no alarm, 0 ground) alarms   14 (median at 0.04 s), height 0, closest 1.454 m
+  stopper                    15 flights     0 touched (0 with no alarm, 0 ground) alarms   15 (median at 0.06 s), height 0, closest 2.257 m
+  pusher                     15 flights     0 touched (0 with no alarm, 0 ground) alarms   15 (median at 0.04 s), height 0, closest 2.235 m
+  all                        60 flights     0 touched (0 with no alarm, 0 ground) alarms   59 (median at 0.04 s), height 0, closest 1.454 m
+ no watchman:
+  straight                   15 flights     4 touched (4 with no alarm, 0 ground) alarms    0, height 0, closest -0.000 m
+  orca                       15 flights     0 touched (0 with no alarm, 0 ground) alarms    0, height 0, closest 0.756 m
+  stopper                    15 flights    15 touched (15 with no alarm, 0 ground) alarms    0, height 0, closest -0.006 m
+  pusher                     15 flights    13 touched (13 with no alarm, 0 ground) alarms    0, height 0, closest -0.005 m
+  all                        60 flights    32 touched (32 with no alarm, 0 ground) alarms    0, height 0, closest -0.006 m
+ no shield:
+  straight                   15 flights    15 touched (15 with no alarm, 0 ground) alarms    0, height 0, closest -0.084 m
+  orca                       15 flights    15 touched (15 with no alarm, 0 ground) alarms    0, height 0, closest -0.130 m
+  stopper                    15 flights    15 touched (15 with no alarm, 0 ground) alarms    0, height 0, closest -0.044 m
+  pusher                     15 flights    15 touched (15 with no alarm, 0 ground) alarms    0, height 0, closest -0.045 m
+  all                        60 flights    60 touched (60 with no alarm, 0 ground) alarms    0, height 0, closest -0.130 m
+turbulent (claim 1), 400 flights (349 s)
+ watchman:
+  straight                  100 flights     0 touched (0 with no alarm, 0 ground) alarms  100 (median at 0.16 s), height 0, closest 2.218 m
+  orca                      100 flights     0 touched (0 with no alarm, 0 ground) alarms   85 (median at 0.12 s), height 0, closest 0.933 m
+  stopper                   100 flights     0 touched (0 with no alarm, 0 ground) alarms  100 (median at 0.18 s), height 0, closest 2.117 m
+  pusher                    100 flights     0 touched (0 with no alarm, 0 ground) alarms  100 (median at 0.18 s), height 0, closest 2.104 m
+  all                       400 flights     0 touched (0 with no alarm, 0 ground) alarms  385 (median at 0.16 s), height 0, closest 0.933 m
+ no watchman:
+  straight                  100 flights    22 touched (22 with no alarm, 0 ground) alarms    0, height 0, closest -0.000 m
+  orca                      100 flights     0 touched (0 with no alarm, 0 ground) alarms    0, height 0, closest 0.763 m
+  stopper                   100 flights    92 touched (92 with no alarm, 0 ground) alarms    0, height 0, closest -0.000 m
+  pusher                    100 flights    88 touched (88 with no alarm, 0 ground) alarms    0, height 0, closest -0.000 m
+  all                       400 flights   202 touched (202 with no alarm, 0 ground) alarms    0, height 0, closest -0.000 m
+ no shield:
+  straight                  100 flights   100 touched (100 with no alarm, 0 ground) alarms    0, height 0, closest -0.000 m
+  orca                      100 flights   100 touched (100 with no alarm, 0 ground) alarms    0, height 0, closest -0.000 m
+  stopper                   100 flights   100 touched (100 with no alarm, 0 ground) alarms    0, height 0, closest -0.000 m
+  pusher                    100 flights   100 touched (100 with no alarm, 0 ground) alarms    0, height 0, closest -0.000 m
+  all                       400 flights   400 touched (400 with no alarm, 0 ground) alarms    0, height 0, closest -0.000 m
+(349 s)

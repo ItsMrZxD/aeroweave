@@ -1,0 +1,17 @@
+{
+ "when": "2026-12-22T01:27:59-06:00",
+ "rulebook": "4s-any-lower-descend+always-both-bands+4s-any-faster-climb",
+ "random": "always-both-bands+2s-overtaking-left-turn-right+4s-side-higher-stop+2s-any-right-climb+4s-overtaking-higher-slow",
+ "levels": {
+  "open": 3,
+  "low": 3,
+  "streets": 2,
+  "roundabout": 3,
+  "corridor": 3
+ },
+ "sentences": [
+  "When two drones will be closest within 4 seconds, less than 4 m apart level and 2.5 m in height, the lower one descends at 2 m/s.",
+  "Always fly in the height band of your direction (4 bands: east lowest, then north, west, south).",
+  "When two drones will be closest within 4 seconds, less than 4 m apart level and 2.5 m in height, the faster one climbs at 2 m/s."
+ ]
+}

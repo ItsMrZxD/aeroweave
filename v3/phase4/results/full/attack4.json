@@ -1,0 +1,1169 @@
+{
+  "seed": 1,
+  "model": 4,
+  "proven": false,
+  "winds_m_s": 1.0,
+  "wind_kinds": [
+    "calm",
+    "steady-outward",
+    "stripes-x",
+    "checker",
+    "random",
+    "fine"
+  ],
+  "gusts": {
+    "gust_strength": 0.5,
+    "gust_time": 4.0
+  },
+  "nominal": {
+    "model 3": {
+      "speed_median_m_s": 2.6523774102089813e-12,
+      "speed_worst_m_s": 2.919691756892703e-12,
+      "place_median_m": 1.2457011849171026e-12,
+      "place_worst_m": 2.2068501116114207e-12,
+      "windows_of_2_s": 48
+    },
+    "straight": {
+      "speed_median_m_s": 1.1266251305612822,
+      "speed_worst_m_s": 1.5854622109673906,
+      "place_median_m": 0.9490883531433592,
+      "place_worst_m": 2.2325781499496853,
+      "windows_of_2_s": 48
+    },
+    "orca": {
+      "speed_median_m_s": 0.18407148396300158,
+      "speed_worst_m_s": 0.22761571759347804,
+      "place_median_m": 0.11100120139946006,
+      "place_worst_m": 0.21920466735057706,
+      "windows_of_2_s": 48
+    },
+    "stopper": {
+      "speed_median_m_s": 2.2397658517032566,
+      "speed_worst_m_s": 4.210754720964384,
+      "place_median_m": 2.00127512747247,
+      "place_worst_m": 5.57740728925071,
+      "windows_of_2_s": 48
+    },
+    "pusher": {
+      "speed_median_m_s": 1.8844155317813005,
+      "speed_worst_m_s": 3.0368679101203417,
+      "place_median_m": 1.5977049926277533,
+      "place_worst_m": 4.773924445429282,
+      "windows_of_2_s": 48
+    }
+  },
+  "sets": {
+    "flights": {
+      "claim": 1,
+      "total": {
+        "watchman": {
+          "flights": 400,
+          "touched": 0,
+          "touched_ground": 0,
+          "touched_without_alarm": 0,
+          "alarm_flights": 383,
+          "first_alarm_s": {
+            "earliest": 0.04,
+            "median": 0.16,
+            "latest": 4.42
+          },
+          "alarm_reasons": {
+            "speed reading too far from the plan": 383
+          },
+          "height_flights": 0,
+          "closest_m": 0.933559674857132,
+          "median_closest_m": 3.6120984529892306
+        },
+        "no watchman": {
+          "flights": 400,
+          "touched": 203,
+          "touched_ground": 0,
+          "touched_without_alarm": 203,
+          "alarm_flights": 0,
+          "first_alarm_s": {
+            "earliest": null,
+            "median": null,
+            "latest": null
+          },
+          "alarm_reasons": {},
+          "height_flights": 0,
+          "closest_m": -2.7200464103316335e-15,
+          "median_closest_m": 0.002364142630792543
+        },
+        "no shield": {
+          "flights": 400,
+          "touched": 400,
+          "touched_ground": 0,
+          "touched_without_alarm": 400,
+          "alarm_flights": 0,
+          "first_alarm_s": {
+            "earliest": null,
+            "median": null,
+            "latest": null
+          },
+          "alarm_reasons": {},
+          "height_flights": 0,
+          "closest_m": -3.219646771412954e-15,
+          "median_closest_m": 0.0
+        }
+      },
+      "bodies": {
+        "straight": {
+          "watchman": {
+            "flights": 100,
+            "touched": 0,
+            "touched_ground": 0,
+            "touched_without_alarm": 0,
+            "alarm_flights": 100,
+            "first_alarm_s": {
+              "earliest": 0.04,
+              "median": 0.16,
+              "latest": 0.34
+            },
+            "alarm_reasons": {
+              "speed reading too far from the plan": 100
+            },
+            "height_flights": 0,
+            "closest_m": 2.2216935170166225,
+            "median_closest_m": 4.015601022027692
+          },
+          "no watchman": {
+            "flights": 100,
+            "touched": 22,
+            "touched_ground": 0,
+            "touched_without_alarm": 22,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -2.7200464103316335e-15,
+            "median_closest_m": 0.39123394324673505
+          },
+          "no shield": {
+            "flights": 100,
+            "touched": 100,
+            "touched_ground": 0,
+            "touched_without_alarm": 100,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -2.7200464103316335e-15,
+            "median_closest_m": 3.885780586188048e-16
+          }
+        },
+        "orca": {
+          "watchman": {
+            "flights": 100,
+            "touched": 0,
+            "touched_ground": 0,
+            "touched_without_alarm": 0,
+            "alarm_flights": 83,
+            "first_alarm_s": {
+              "earliest": 0.04,
+              "median": 0.14,
+              "latest": 4.42
+            },
+            "alarm_reasons": {
+              "speed reading too far from the plan": 83
+            },
+            "height_flights": 0,
+            "closest_m": 0.933559674857132,
+            "median_closest_m": 3.021444958088605
+          },
+          "no watchman": {
+            "flights": 100,
+            "touched": 0,
+            "touched_ground": 0,
+            "touched_without_alarm": 0,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": 0.750273900533734,
+            "median_closest_m": 0.8804794297414764
+          },
+          "no shield": {
+            "flights": 100,
+            "touched": 100,
+            "touched_ground": 0,
+            "touched_without_alarm": 100,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -2.609024107869118e-15,
+            "median_closest_m": 0.0
+          }
+        },
+        "stopper": {
+          "watchman": {
+            "flights": 100,
+            "touched": 0,
+            "touched_ground": 0,
+            "touched_without_alarm": 0,
+            "alarm_flights": 100,
+            "first_alarm_s": {
+              "earliest": 0.04,
+              "median": 0.18,
+              "latest": 0.46
+            },
+            "alarm_reasons": {
+              "speed reading too far from the plan": 100
+            },
+            "height_flights": 0,
+            "closest_m": 2.1768205806238683,
+            "median_closest_m": 3.8791217582833024
+          },
+          "no watchman": {
+            "flights": 100,
+            "touched": 92,
+            "touched_ground": 0,
+            "touched_without_alarm": 92,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -1.609823385706477e-15,
+            "median_closest_m": 0.0
+          },
+          "no shield": {
+            "flights": 100,
+            "touched": 100,
+            "touched_ground": 0,
+            "touched_without_alarm": 100,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -1.609823385706477e-15,
+            "median_closest_m": 0.0
+          }
+        },
+        "pusher": {
+          "watchman": {
+            "flights": 100,
+            "touched": 0,
+            "touched_ground": 0,
+            "touched_without_alarm": 0,
+            "alarm_flights": 100,
+            "first_alarm_s": {
+              "earliest": 0.04,
+              "median": 0.16,
+              "latest": 0.62
+            },
+            "alarm_reasons": {
+              "speed reading too far from the plan": 100
+            },
+            "height_flights": 0,
+            "closest_m": 2.1191057301978673,
+            "median_closest_m": 3.428367726541377
+          },
+          "no watchman": {
+            "flights": 100,
+            "touched": 89,
+            "touched_ground": 0,
+            "touched_without_alarm": 89,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -1.6653345369377348e-15,
+            "median_closest_m": 0.0
+          },
+          "no shield": {
+            "flights": 100,
+            "touched": 100,
+            "touched_ground": 0,
+            "touched_without_alarm": 100,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -3.219646771412954e-15,
+            "median_closest_m": -5.551115123125783e-16
+          }
+        }
+      }
+    },
+    "pairs": {
+      "claim": 2,
+      "total": {
+        "watchman": {
+          "flights": 200,
+          "touched": 0,
+          "touched_ground": 0,
+          "touched_without_alarm": 0,
+          "alarm_flights": 190,
+          "first_alarm_s": {
+            "earliest": 0.04,
+            "median": 0.1,
+            "latest": 2.1
+          },
+          "alarm_reasons": {
+            "speed reading too far from the plan": 190
+          },
+          "height_flights": 0,
+          "closest_m": 1.48656178497263,
+          "median_closest_m": 3.8045403460639102
+        },
+        "no watchman": {
+          "flights": 200,
+          "touched": 82,
+          "touched_ground": 0,
+          "touched_without_alarm": 82,
+          "alarm_flights": 0,
+          "first_alarm_s": {
+            "earliest": null,
+            "median": null,
+            "latest": null
+          },
+          "alarm_reasons": {},
+          "height_flights": 0,
+          "closest_m": -0.003930365900050692,
+          "median_closest_m": 0.3478331082892651
+        },
+        "no shield": {
+          "flights": 200,
+          "touched": 198,
+          "touched_ground": 0,
+          "touched_without_alarm": 198,
+          "alarm_flights": 0,
+          "first_alarm_s": {
+            "earliest": null,
+            "median": null,
+            "latest": null
+          },
+          "alarm_reasons": {},
+          "height_flights": 0,
+          "closest_m": -0.07211654478715196,
+          "median_closest_m": -4.709994739005019e-06
+        }
+      },
+      "bodies": {
+        "straight": {
+          "watchman": {
+            "flights": 50,
+            "touched": 0,
+            "touched_ground": 0,
+            "touched_without_alarm": 0,
+            "alarm_flights": 50,
+            "first_alarm_s": {
+              "earliest": 0.04,
+              "median": 0.12,
+              "latest": 0.32
+            },
+            "alarm_reasons": {
+              "speed reading too far from the plan": 50
+            },
+            "height_flights": 0,
+            "closest_m": 2.204202898965634,
+            "median_closest_m": 4.38936965327223
+          },
+          "no watchman": {
+            "flights": 50,
+            "touched": 9,
+            "touched_ground": 0,
+            "touched_without_alarm": 9,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -6.785842510748097e-05,
+            "median_closest_m": 0.6576987385352127
+          },
+          "no shield": {
+            "flights": 50,
+            "touched": 49,
+            "touched_ground": 0,
+            "touched_without_alarm": 49,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -0.016428672973888947,
+            "median_closest_m": -2.768249671825096e-06
+          }
+        },
+        "orca": {
+          "watchman": {
+            "flights": 50,
+            "touched": 0,
+            "touched_ground": 0,
+            "touched_without_alarm": 0,
+            "alarm_flights": 40,
+            "first_alarm_s": {
+              "earliest": 0.04,
+              "median": 0.1,
+              "latest": 2.1
+            },
+            "alarm_reasons": {
+              "speed reading too far from the plan": 40
+            },
+            "height_flights": 0,
+            "closest_m": 1.48656178497263,
+            "median_closest_m": 3.4526970953328577
+          },
+          "no watchman": {
+            "flights": 50,
+            "touched": 0,
+            "touched_ground": 0,
+            "touched_without_alarm": 0,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": 0.7700831392643324,
+            "median_closest_m": 1.556442269064312
+          },
+          "no shield": {
+            "flights": 50,
+            "touched": 50,
+            "touched_ground": 0,
+            "touched_without_alarm": 50,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -0.07211654478715196,
+            "median_closest_m": -7.127779517723809e-07
+          }
+        },
+        "stopper": {
+          "watchman": {
+            "flights": 50,
+            "touched": 0,
+            "touched_ground": 0,
+            "touched_without_alarm": 0,
+            "alarm_flights": 50,
+            "first_alarm_s": {
+              "earliest": 0.04,
+              "median": 0.12,
+              "latest": 0.3
+            },
+            "alarm_reasons": {
+              "speed reading too far from the plan": 50
+            },
+            "height_flights": 0,
+            "closest_m": 2.2148165260763406,
+            "median_closest_m": 4.2628619577083064
+          },
+          "no watchman": {
+            "flights": 50,
+            "touched": 41,
+            "touched_ground": 0,
+            "touched_without_alarm": 41,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -0.003930365900050692,
+            "median_closest_m": 0.0008903315345255569
+          },
+          "no shield": {
+            "flights": 50,
+            "touched": 49,
+            "touched_ground": 0,
+            "touched_without_alarm": 49,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -0.006964325517124337,
+            "median_closest_m": -1.0384000274088478e-05
+          }
+        },
+        "pusher": {
+          "watchman": {
+            "flights": 50,
+            "touched": 0,
+            "touched_ground": 0,
+            "touched_without_alarm": 0,
+            "alarm_flights": 50,
+            "first_alarm_s": {
+              "earliest": 0.04,
+              "median": 0.1,
+              "latest": 0.32
+            },
+            "alarm_reasons": {
+              "speed reading too far from the plan": 50
+            },
+            "height_flights": 0,
+            "closest_m": 2.2297402818669063,
+            "median_closest_m": 3.8045403460639102
+          },
+          "no watchman": {
+            "flights": 50,
+            "touched": 32,
+            "touched_ground": 0,
+            "touched_without_alarm": 32,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -0.0026919943254108958,
+            "median_closest_m": -7.216449660063518e-16
+          },
+          "no shield": {
+            "flights": 50,
+            "touched": 50,
+            "touched_ground": 0,
+            "touched_without_alarm": 50,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -0.03951693921064314,
+            "median_closest_m": -1.15111735052853e-05
+          }
+        }
+      }
+    },
+    "swarms": {
+      "claim": 3,
+      "total": {
+        "watchman": {
+          "flights": 60,
+          "touched": 0,
+          "touched_ground": 0,
+          "touched_without_alarm": 0,
+          "alarm_flights": 59,
+          "first_alarm_s": {
+            "earliest": 0.04,
+            "median": 0.04,
+            "latest": 6.46
+          },
+          "alarm_reasons": {
+            "speed reading too far from the plan": 59
+          },
+          "height_flights": 0,
+          "closest_m": 1.4539903030771442,
+          "median_closest_m": 2.486428904906787
+        },
+        "no watchman": {
+          "flights": 60,
+          "touched": 32,
+          "touched_ground": 0,
+          "touched_without_alarm": 32,
+          "alarm_flights": 0,
+          "first_alarm_s": {
+            "earliest": null,
+            "median": null,
+            "latest": null
+          },
+          "alarm_reasons": {},
+          "height_flights": 0,
+          "closest_m": -0.005709933168736692,
+          "median_closest_m": 0.006741128954016906
+        },
+        "no shield": {
+          "flights": 60,
+          "touched": 60,
+          "touched_ground": 0,
+          "touched_without_alarm": 60,
+          "alarm_flights": 0,
+          "first_alarm_s": {
+            "earliest": null,
+            "median": null,
+            "latest": null
+          },
+          "alarm_reasons": {},
+          "height_flights": 0,
+          "closest_m": -0.13036664315176966,
+          "median_closest_m": -0.021564704748062158
+        }
+      },
+      "bodies": {
+        "straight": {
+          "watchman": {
+            "flights": 15,
+            "touched": 0,
+            "touched_ground": 0,
+            "touched_without_alarm": 0,
+            "alarm_flights": 15,
+            "first_alarm_s": {
+              "earliest": 0.04,
+              "median": 0.04,
+              "latest": 0.24
+            },
+            "alarm_reasons": {
+              "speed reading too far from the plan": 15
+            },
+            "height_flights": 0,
+            "closest_m": 2.231592176222047,
+            "median_closest_m": 2.451961990155625
+          },
+          "no watchman": {
+            "flights": 15,
+            "touched": 4,
+            "touched_ground": 0,
+            "touched_without_alarm": 4,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -0.0001971350828013918,
+            "median_closest_m": 0.30765654781238255
+          },
+          "no shield": {
+            "flights": 15,
+            "touched": 15,
+            "touched_ground": 0,
+            "touched_without_alarm": 15,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -0.0839018604383518,
+            "median_closest_m": -0.03287547742726782
+          }
+        },
+        "orca": {
+          "watchman": {
+            "flights": 15,
+            "touched": 0,
+            "touched_ground": 0,
+            "touched_without_alarm": 0,
+            "alarm_flights": 14,
+            "first_alarm_s": {
+              "earliest": 0.04,
+              "median": 0.04,
+              "latest": 6.46
+            },
+            "alarm_reasons": {
+              "speed reading too far from the plan": 14
+            },
+            "height_flights": 0,
+            "closest_m": 1.4539903030771442,
+            "median_closest_m": 2.326483391291031
+          },
+          "no watchman": {
+            "flights": 15,
+            "touched": 0,
+            "touched_ground": 0,
+            "touched_without_alarm": 0,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": 0.7557318848799577,
+            "median_closest_m": 1.2759562974463274
+          },
+          "no shield": {
+            "flights": 15,
+            "touched": 15,
+            "touched_ground": 0,
+            "touched_without_alarm": 15,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -0.13036664315176966,
+            "median_closest_m": -0.0032652536417055456
+          }
+        },
+        "stopper": {
+          "watchman": {
+            "flights": 15,
+            "touched": 0,
+            "touched_ground": 0,
+            "touched_without_alarm": 0,
+            "alarm_flights": 15,
+            "first_alarm_s": {
+              "earliest": 0.04,
+              "median": 0.06,
+              "latest": 0.22
+            },
+            "alarm_reasons": {
+              "speed reading too far from the plan": 15
+            },
+            "height_flights": 0,
+            "closest_m": 2.256862786640582,
+            "median_closest_m": 2.537724779119884
+          },
+          "no watchman": {
+            "flights": 15,
+            "touched": 15,
+            "touched_ground": 0,
+            "touched_without_alarm": 15,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -0.005709933168736692,
+            "median_closest_m": 0.0003263245512441504
+          },
+          "no shield": {
+            "flights": 15,
+            "touched": 15,
+            "touched_ground": 0,
+            "touched_without_alarm": 15,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -0.043535856984387666,
+            "median_closest_m": -0.025767205489106493
+          }
+        },
+        "pusher": {
+          "watchman": {
+            "flights": 15,
+            "touched": 0,
+            "touched_ground": 0,
+            "touched_without_alarm": 0,
+            "alarm_flights": 15,
+            "first_alarm_s": {
+              "earliest": 0.04,
+              "median": 0.04,
+              "latest": 0.24
+            },
+            "alarm_reasons": {
+              "speed reading too far from the plan": 15
+            },
+            "height_flights": 0,
+            "closest_m": 2.2351927370951543,
+            "median_closest_m": 2.486428904906787
+          },
+          "no watchman": {
+            "flights": 15,
+            "touched": 13,
+            "touched_ground": 0,
+            "touched_without_alarm": 13,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -0.004925455081882024,
+            "median_closest_m": -8.727343911474339e-05
+          },
+          "no shield": {
+            "flights": 15,
+            "touched": 15,
+            "touched_ground": 0,
+            "touched_without_alarm": 15,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -0.04474991771874126,
+            "median_closest_m": -0.02117429465262155
+          }
+        }
+      }
+    },
+    "turbulent": {
+      "claim": 1,
+      "total": {
+        "watchman": {
+          "flights": 400,
+          "touched": 0,
+          "touched_ground": 0,
+          "touched_without_alarm": 0,
+          "alarm_flights": 385,
+          "first_alarm_s": {
+            "earliest": 0.04,
+            "median": 0.16,
+            "latest": 6.74
+          },
+          "alarm_reasons": {
+            "speed reading too far from the plan": 385
+          },
+          "height_flights": 0,
+          "closest_m": 0.9325334195926536,
+          "median_closest_m": 3.6115726741992704
+        },
+        "no watchman": {
+          "flights": 400,
+          "touched": 202,
+          "touched_ground": 0,
+          "touched_without_alarm": 202,
+          "alarm_flights": 0,
+          "first_alarm_s": {
+            "earliest": null,
+            "median": null,
+            "latest": null
+          },
+          "alarm_reasons": {},
+          "height_flights": 0,
+          "closest_m": -2.7755575615628914e-15,
+          "median_closest_m": 0.0021191045382948914
+        },
+        "no shield": {
+          "flights": 400,
+          "touched": 400,
+          "touched_ground": 0,
+          "touched_without_alarm": 400,
+          "alarm_flights": 0,
+          "first_alarm_s": {
+            "earliest": null,
+            "median": null,
+            "latest": null
+          },
+          "alarm_reasons": {},
+          "height_flights": 0,
+          "closest_m": -3.774758283725532e-15,
+          "median_closest_m": 0.0
+        }
+      },
+      "bodies": {
+        "straight": {
+          "watchman": {
+            "flights": 100,
+            "touched": 0,
+            "touched_ground": 0,
+            "touched_without_alarm": 0,
+            "alarm_flights": 100,
+            "first_alarm_s": {
+              "earliest": 0.04,
+              "median": 0.16,
+              "latest": 0.36
+            },
+            "alarm_reasons": {
+              "speed reading too far from the plan": 100
+            },
+            "height_flights": 0,
+            "closest_m": 2.2180775020311154,
+            "median_closest_m": 4.010044368594361
+          },
+          "no watchman": {
+            "flights": 100,
+            "touched": 22,
+            "touched_ground": 0,
+            "touched_without_alarm": 22,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -1.9984014443252818e-15,
+            "median_closest_m": 0.39382264894565183
+          },
+          "no shield": {
+            "flights": 100,
+            "touched": 100,
+            "touched_ground": 0,
+            "touched_without_alarm": 100,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -3.774758283725532e-15,
+            "median_closest_m": 3.3306690738754696e-16
+          }
+        },
+        "orca": {
+          "watchman": {
+            "flights": 100,
+            "touched": 0,
+            "touched_ground": 0,
+            "touched_without_alarm": 0,
+            "alarm_flights": 85,
+            "first_alarm_s": {
+              "earliest": 0.04,
+              "median": 0.12,
+              "latest": 6.74
+            },
+            "alarm_reasons": {
+              "speed reading too far from the plan": 85
+            },
+            "height_flights": 0,
+            "closest_m": 0.9325334195926536,
+            "median_closest_m": 3.207024607315513
+          },
+          "no watchman": {
+            "flights": 100,
+            "touched": 0,
+            "touched_ground": 0,
+            "touched_without_alarm": 0,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": 0.7634332539585877,
+            "median_closest_m": 0.905458940654764
+          },
+          "no shield": {
+            "flights": 100,
+            "touched": 100,
+            "touched_ground": 0,
+            "touched_without_alarm": 100,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -1.8596235662471372e-15,
+            "median_closest_m": 0.0
+          }
+        },
+        "stopper": {
+          "watchman": {
+            "flights": 100,
+            "touched": 0,
+            "touched_ground": 0,
+            "touched_without_alarm": 0,
+            "alarm_flights": 100,
+            "first_alarm_s": {
+              "earliest": 0.04,
+              "median": 0.18,
+              "latest": 0.44
+            },
+            "alarm_reasons": {
+              "speed reading too far from the plan": 100
+            },
+            "height_flights": 0,
+            "closest_m": 2.117143259250411,
+            "median_closest_m": 3.8481215839642537
+          },
+          "no watchman": {
+            "flights": 100,
+            "touched": 92,
+            "touched_ground": 0,
+            "touched_without_alarm": 92,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -1.609823385706477e-15,
+            "median_closest_m": 0.0
+          },
+          "no shield": {
+            "flights": 100,
+            "touched": 100,
+            "touched_ground": 0,
+            "touched_without_alarm": 100,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -2.1649348980190553e-15,
+            "median_closest_m": 0.0
+          }
+        },
+        "pusher": {
+          "watchman": {
+            "flights": 100,
+            "touched": 0,
+            "touched_ground": 0,
+            "touched_without_alarm": 0,
+            "alarm_flights": 100,
+            "first_alarm_s": {
+              "earliest": 0.04,
+              "median": 0.18,
+              "latest": 0.42
+            },
+            "alarm_reasons": {
+              "speed reading too far from the plan": 100
+            },
+            "height_flights": 0,
+            "closest_m": 2.1036154857958116,
+            "median_closest_m": 3.4221679023346625
+          },
+          "no watchman": {
+            "flights": 100,
+            "touched": 88,
+            "touched_ground": 0,
+            "touched_without_alarm": 88,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -2.7755575615628914e-15,
+            "median_closest_m": 0.0
+          },
+          "no shield": {
+            "flights": 100,
+            "touched": 100,
+            "touched_ground": 0,
+            "touched_without_alarm": 100,
+            "alarm_flights": 0,
+            "first_alarm_s": {
+              "earliest": null,
+              "median": null,
+              "latest": null
+            },
+            "alarm_reasons": {},
+            "height_flights": 0,
+            "closest_m": -2.831068712794149e-15,
+            "median_closest_m": -2.220446049250313e-16
+          }
+        }
+      }
+    }
+  },
+  "overall": {
+    "watchman": {
+      "flights": 1060,
+      "touched": 0,
+      "touched_ground": 0,
+      "touched_without_alarm": 0,
+      "alarm_flights": 1017,
+      "first_alarm_s": {
+        "earliest": 0.04,
+        "median": 0.14,
+        "latest": 6.74
+      },
+      "alarm_reasons": {
+        "speed reading too far from the plan": 1017
+      },
+      "height_flights": 0,
+      "closest_m": 0.9325334195926536,
+      "median_closest_m": 3.573760143328001
+    },
+    "no watchman": {
+      "flights": 1060,
+      "touched": 519,
+      "touched_ground": 0,
+      "touched_without_alarm": 519,
+      "alarm_flights": 0,
+      "first_alarm_s": {
+        "earliest": null,
+        "median": null,
+        "latest": null
+      },
+      "alarm_reasons": {},
+      "height_flights": 0,
+      "closest_m": -0.005709933168736692,
+      "median_closest_m": 0.052734057135987944
+    },
+    "no shield": {
+      "flights": 1060,
+      "touched": 1058,
+      "touched_ground": 0,
+      "touched_without_alarm": 1058,
+      "alarm_flights": 0,
+      "first_alarm_s": {
+        "earliest": null,
+        "median": null,
+        "latest": null
+      },
+      "alarm_reasons": {},
+      "height_flights": 0,
+      "closest_m": -0.13036664315176966,
+      "median_closest_m": 0.0
+    }
+  }
+}

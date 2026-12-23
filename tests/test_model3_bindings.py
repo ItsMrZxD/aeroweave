@@ -1,4 +1,4 @@
-"""Engine model 3 seen from Python (docs/p1-3d-spec.md, part A): the scenario
+"""Engine model 3 seen from Python (docs/design.md): the scenario
 keys, the 3D fields of State, Obs, Neighbour and Command, and that models 1 and 2
 look as before. The physics is tested in core/tests/test_model3.cpp."""
 
@@ -65,7 +65,7 @@ class TestKeys(unittest.TestCase):
             self.assertEqual(len(world.ranges()[0]), 4 * 2 + 2)
 
     def test_wrong_values(self):
-        for changes in ({"model": 4}, {"start_altitude": -1},
+        for changes in ({"model": 5}, {"start_altitude": -1},
                         {"wind": {"steady": [1, 2, 3, 4]}},
                         {"drones": [{"id": 0, "type": "quad", "x": 1, "y": 1,
                                      "z": "high"}]}):
@@ -110,8 +110,8 @@ class TestModel3(unittest.TestCase):
         self.addCleanup(self.world.close)
 
     def test_versions(self):
-        self.assertEqual(self.engine.api_version(), 11)
-        self.assertEqual(self.engine.version(), "0.3.0")
+        self.assertEqual(self.engine.api_version(), 12)
+        self.assertEqual(self.engine.version(), "0.4.0")
 
     def test_state_obs_and_neighbours(self):
         for _ in range(100):

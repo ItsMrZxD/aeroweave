@@ -1,4 +1,4 @@
-"""World importer: mesh / drawing -> world file (docs/p2-spec.md, P2c)."""
+"""World importer: mesh / drawing -> world file (docs/guide.md)."""
 
 from .build import (build_world, make_scenario, place, report_text, write_world)
 from .readers import ImportFailure, Model, read_model

@@ -1,4 +1,4 @@
-"""Independent-reference check of the lead-pursuit intercept (review 2, docs/review-2-response.md C7, P7)."""
+"""Independent-reference check of the lead-pursuit intercept."""
 import math, pathlib, sys, unittest
 from types import SimpleNamespace
 

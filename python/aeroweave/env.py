@@ -1,4 +1,5 @@
-"""A training environment for one drone of a model 3 scenario (docs/p3-spec.md, P3a).
+"""A training environment for one drone of a 3D scenario, model 3 or 4
+(docs/guide.md).
 
 The Gymnasium shape (reset / step / observation_space / action_space), in plain
 Python: no gymnasium, numpy or torch needed. A learning agent trains here, then
@@ -17,7 +18,8 @@ The observation is a flat tuple of floats, always the same length and order:
              nearest first, padded with zeros
     imu      ax, ay, az (m/s^2), roll_rate, pitch_rate, yaw_rate (rad/s) in the
              heading frame (x forward, y left, z up; see aeroweave.h)   (6)
-             only when the drone type has "imu": true
+             only when the drone type has "imu": true. On model 4 they are body
+             rates and specific force in the body axes, gravity included.
 
 Own values are the drone's noisy sensor readings. tilt is always 0.0: the engine
 reports no attitude reading (the IMU gives turn rates, not an angle); the slot is
@@ -52,6 +54,7 @@ from . import types as _t
 from .cengine import CEngine
 from .command import Command
 from .controller import DroneController
+from .models import is_3d, model_of
 from .recorder import Recorder, default_run_name
 from .scenario import load_scenario, scenario_hash, validate_scenario
 from .worldfile import resolve_scenario, world_for_viewer
@@ -314,7 +317,7 @@ STEP_COST = 0.01          # per control step
 # --- the environment -------------------------------------------------------------
 
 class AeroEnv:
-    """One drone of a model 3 scenario as a training environment (module text above).
+    """One drone of a 3D scenario as a training environment (module text above).
 
     scenario: a path or a dict. drone: which drone is learning; the others hold.
     reward: reward(info) -> float, default default_reward. info holds: obs (the
@@ -326,7 +329,7 @@ class AeroEnv:
     action: "velocity" or "discrete". observe, k_neighbours: see the module text.
     render_mode: "run" keeps the episode so that render() can write a run folder
     (for the viewer) into runs_dir; None keeps nothing.
-    engine: an Engine (default CEngine); it must model 3.
+    engine: an Engine (default CEngine); it must have the scenario's 3D model.
     """
 
     metadata = {"render_modes": ["run"]}
@@ -340,8 +343,8 @@ class AeroEnv:
             raise ValueError(f"seed must be a whole number, got {seed!r}")
         scenario = resolve_scenario(load_scenario(scenario))
         validate_scenario(scenario)
-        if scenario.get("model") != 3:
-            raise ValueError("AeroEnv needs a model 3 scenario (\"model\": 3)")
+        if not is_3d(scenario):
+            raise ValueError("AeroEnv needs a 3D scenario (\"model\": 3 or 4)")
         spec = next((d for d in scenario.get("drones", []) if d["id"] == drone), None)
         if spec is None:
             raise ValueError(f"the scenario has no drone {drone!r}")
@@ -449,6 +452,7 @@ class AeroEnv:
         battery = any("battery" in k for k in scenario.get("drone_types", {}).values())
         name = default_run_name(scenario.get("name", "scenario"), "aeroenv",
                                 self._episode_seed)
+        model = model_of(scenario)
         with Recorder(self.runs_dir, name, battery=battery, dims=3) as rec:
             rec.write_meta({
                 "scenario": scenario, "scenario_sha256": scenario_hash(scenario),
@@ -458,7 +462,7 @@ class AeroEnv:
                            "api_version": self._engine.api_version(),
                            "build_info": self._engine.build_info()},
                 "start_time": datetime.now().astimezone().isoformat(timespec="seconds"),
-                "record_every": 1, "model": 3, "dims": 3})
+                "record_every": 1, "model": model, "dims": 3})
             rec.write_scenario(scenario)
             world_file = world_for_viewer(scenario)
             if world_file is not None:
@@ -510,7 +514,10 @@ class AeroEnv:
 
     def _note(self, time, truth, commands, events):
         if self._log is not None:
-            self._log["frames"].append((time, truth, dict(commands)))
+            frame = (time, truth, dict(commands))
+            if model_of(self.scenario) == 4:     # obs, ranges, notes: none
+                frame += (None, None, None, self._world.truth4())
+            self._log["frames"].append(frame)
             self._log["events"].extend(events)
 
     def _metrics(self):

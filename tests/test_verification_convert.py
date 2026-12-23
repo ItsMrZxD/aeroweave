@@ -1,4 +1,4 @@
-"""Monte-Carlo check of the converted-measurement covariance (review 2, docs/review-2-response.md C6/P4)."""
+"""Monte-Carlo check of the converted-measurement covariance."""
 import math, pathlib, random, statistics, sys, unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]

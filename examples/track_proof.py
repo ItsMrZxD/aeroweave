@@ -1,4 +1,4 @@
-"""Proof of the tracker (docs/p4c-spec.md, P4c): it follows what the sensors report,
+"""Proof of the tracker (docs/guide.md): it follows what the sensors report,
 so that a protected zone can be watched.
 
     python examples/track_proof.py [--seed N] [--seeds N]

@@ -1,4 +1,4 @@
-"""Why did it fail? (docs/m6-spec.md section 5)
+"""Why did it fail? (docs/design.md)
 
 For one failure, look back over the black box of the failed drone and check
 every factor: was something going on that could explain it? The first flagged

@@ -1,4 +1,4 @@
-"""Experiments: scenarios x variants x controllers x seeds (docs/m5-spec.md 4, 9).
+"""Experiments: scenarios x variants x controllers x seeds (docs/design.md 4, 9).
 
     python -m aeroweave.experiment experiments/x.json [--workers N]
         [--record none|failures|all] [--out DIR]
@@ -13,7 +13,7 @@ A benchmark may set "model" (for every scenario that does not set its own) and
 "tiers" (groups of its scenarios, summed up apart). With "sensitivity" the
 experiment runs once per preset (presets.py), each into a folder of its own, and
 the top folder says whether the conclusion is the same under all of them
-(docs/review-fix-2-spec.md B).
+(docs/design.md B).
 
 Paths in a definition are looked up from the repository root, then from the
 definition's own folder. Files a benchmark lists are relative to the benchmark.
@@ -48,6 +48,7 @@ from .counterfactual import TEST_NAMES
 from .engine import EngineError
 from .explain import CAUSES, FACTORS
 from .metrics import WALL_CLOCK_METRICS
+from .models import is_3d, model_of
 from .presets import PRESETS, apply_preset
 from .recorder import make_run_folder
 from .runner import BUDGET_MODES, _git_commit, run
@@ -1003,10 +1004,13 @@ def thoroughness(jobs, results):
             conditions.add("ground_link")
 
     covered = planned | seen
-    # "baro_drift" needs height, so it is only missing where something flew in 3D.
-    three_d = any(job["content"].get("model") == 3 for job in jobs)
+    # "baro_drift" needs height and the rotor faults need rotors, so they are only
+    # missing where something flew in 3D, or on model 4.
+    three_d = any(is_3d(job["content"]) for job in jobs)
+    four = any(model_of(job["content"]) == 4 for job in jobs)
+    needs = {"baro_drift": three_d, "rotor_failure": four, "rotor_damage": four}
     kinds = [name for name in FAULT_NAMES.values()
-             if name != "baro_drift" or three_d or name in covered]
+             if needs.get(name, True) or name in covered]
     found = {
         "tags": {
             "covered": {key: [v for v in values if v in tags[key]]
@@ -1034,7 +1038,8 @@ def thoroughness(jobs, results):
                   for test in f.get("counterfactual", {}).get("tests", ())}
         found["replay_tests"] = {
             "covered": [t for t in TEST_NAMES if t in tested],
-            "not_covered": [t for t in TEST_NAMES if t not in tested],
+            "not_covered": [t for t in TEST_NAMES if t not in tested
+                            and (t != "no_downwash" or four)],
         }
     return found
 

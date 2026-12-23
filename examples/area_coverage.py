@@ -1,4 +1,4 @@
-"""Area coverage with limited-range Voronoi cells (P20, P21: Cortes et al.).
+"""Area coverage with limited-range Voronoi cells (Cortes et al.).
 
 Lloyd's method: every drone takes the part of the area that is closer to it than
 to any neighbour it sees, but no further than CELL_RADIUS away (limited range),

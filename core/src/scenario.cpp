@@ -6,6 +6,7 @@
 
 #include "aeroweave.h"
 #include "json.h"
+#include "maths.h"
 
 namespace aw {
 namespace {
@@ -23,6 +24,11 @@ const double kMaxPositionPeriod = 1e9;
 const double kStepSnap = 1e-6;
 const double kMaxSteps = 1e15;
 const double kQuarterTurn = 1.5707963267948966;  // rad
+const int    kMaxSubsteps = 20;       // model 4
+const double kMinMotorTau4 = 0.005;   // s; the gains divide by it
+const double kMaxGain = 200.0;        // model 4; above it the loops go unstable
+const double kMinGustLength = 0.1;    // m, model 4
+const size_t kMaxWaves = 1000;        // model 4
 
 [[noreturn]] void fail(const std::string& what) { throw ScenarioError("scenario: " + what); }
 
@@ -128,9 +134,9 @@ Vec2 pair_of(const json::Value& v, const std::string& path) {
             checked_number(v.items[1], element(path, 1))};
 }
 
-// [x, y], or on model 3 also [x, y, z]; `z` is left alone for two.
-Vec2 vector_of(const json::Value& v, const std::string& path, int model, double& z) {
-    if (model != 3) return pair_of(v, path);
+// [x, y], or in 3D also [x, y, z]; `z` is left alone for two.
+Vec2 vector_of(const json::Value& v, const std::string& path, bool three_d, double& z) {
+    if (!three_d) return pair_of(v, path);
     check_type(v, json::Type::Array, path);
     if (v.items.size() != 2 && v.items.size() != 3) {
         fail(path + " must be [x, y] or [x, y, z]");
@@ -234,13 +240,122 @@ RangeFinder read_range(const json::Value& v, const std::string& path) {
     return f;
 }
 
-// Drone type keys that only model 3 has.
-const char* const kTypeKeys3[] = {
-    "mass",         "thrust_ratio", "max_tilt",       "max_climb", "max_descent",
-    "crash_speed",  "motor_tau_up", "motor_tau_down", "tilt_tau",  "baro_noise",
-    "baro_drift",   "range_rows",   "range_down",     "range_up",
-    "imu",          "imu_accel_noise", "imu_gyro_noise"};
+// Drone type keys that models 3 and 4 have, then those of one of them only.
+const char* const kTypeKeys3d[] = {
+    "mass",           "max_tilt",        "max_climb",      "max_descent", "crash_speed",
+    "motor_tau_up",   "motor_tau_down",  "baro_noise",     "baro_drift",  "range_rows",
+    "range_down",     "range_up",        "imu",            "imu_accel_noise",
+    "imu_gyro_noise"};
+const char* const kTypeKeys3[] = {"thrust_ratio", "tilt_tau"};
+const char* const kTypeKeys4[] = {
+    "inertia",          "rotors",          "thrust_coeff",      "torque_coeff",
+    "rotor_inertia",    "max_rotor_speed", "min_rotor_speed",   "zero_thrust_pitch",
+    "rotor_drag",       "translational_lift", "drag_area",      "skid_height",
+    "yaw",              "k_rate",          "k_att",             "kv"};
 const char* const kSensorKeys3[] = {"position_noise_z", "position_drift_z"};
+// Keys of the earlier models that mean nothing on model 4, and what does it there.
+struct Gone {
+    const char* key;
+    const char* why;
+};
+const Gone kGone4[] = {
+    {"drag", "use drag_area and rotor_drag"},
+    {"thrust_ratio", "thrust_coeff and max_rotor_speed give it"},
+    {"tilt_tau", "the motors and the inertia give it"},
+    {"min_speed", "it has no turn-command drones"},
+    {"max_turn_rate", "it has no turn-command drones"},
+    {"max_bank", "it has no turn-command drones"},
+};
+
+// The model 4 keys of a drone type.
+void read_frame(const json::Value& v, const std::string& path, DroneType& t) {
+    Frame4& f = t.frame;
+    const auto positive = [&](const char* key, double& value) {
+        value = number_or(v, path, key, value);
+        check_positive(value, join(path, key));
+    };
+    const auto not_negative = [&](const char* key, double& value) {
+        value = number_or(v, path, key, value);
+        check_not_negative(value, join(path, key));
+    };
+    // Three numbers, all above 0 (or 0 allowed).
+    const auto triple = [&](const char* key, double (&value)[3], const char* shape,
+                            bool zero_ok) {
+        const json::Value* list = optional_member(v, path, key, json::Type::Array);
+        if (!list) return;
+        const std::string lp = join(path, key);
+        if (list->items.size() != 3) fail(lp + " must be " + shape);
+        for (size_t k = 0; k < 3; ++k) {
+            value[k] = checked_number(list->items[k], element(lp, k));
+            if (zero_ok) {
+                check_not_negative(value[k], element(lp, k));
+            } else {
+                check_positive(value[k], element(lp, k));
+            }
+        }
+    };
+
+    if (const json::Value* r = optional_member(v, path, "rotors", json::Type::Object)) {
+        const std::string rp = path + ".rotors";
+        const double count = number_or(*r, rp, "count", f.rotors);
+        if (count != 4.0 && count != 6.0 && count != 8.0) fail(rp + ".count must be 4, 6 or 8");
+        f.rotors = static_cast<int>(count);
+        if (const json::Value* arm = r->find("arm")) {
+            const std::string ap = rp + ".arm";
+            if (arm->type == json::Type::Array) {
+                if (f.rotors != 4) fail(ap + " as [x, y] is for 4 rotors");
+                const Vec2 lever = pair_of(*arm, ap);
+                check_positive(lever.x, ap + "[0]");
+                check_positive(lever.y, ap + "[1]");
+                f.arm_x = lever.x;
+                f.arm_y = lever.y;
+                f.arm = std::sqrt(lever.x * lever.x + lever.y * lever.y);
+            } else {
+                f.arm = checked_number(*arm, ap);
+                check_positive(f.arm, ap);
+            }
+        }
+        f.rotor_radius = number_or(*r, rp, "radius", f.rotor_radius);
+        check_positive(f.rotor_radius, rp + ".radius");
+        if (const json::Value* layout = optional_member(*r, rp, "layout", json::Type::String)) {
+            if (layout->string != "x") fail(rp + ".layout must be \"x\"");
+        }
+    }
+    triple("inertia", f.inertia, "[Jx, Jy, Jz]", false);
+    positive("thrust_coeff", f.thrust_coeff);
+    positive("torque_coeff", f.torque_coeff);
+    not_negative("rotor_inertia", f.rotor_inertia);
+    positive("max_rotor_speed", f.max_rotor_speed);
+    not_negative("min_rotor_speed", f.min_rotor_speed);
+    if (!(f.min_rotor_speed < f.max_rotor_speed)) {
+        fail(path + ".min_rotor_speed must be less than max_rotor_speed");
+    }
+    positive("zero_thrust_pitch", f.zero_thrust_pitch);
+    not_negative("rotor_drag", f.rotor_drag);
+    not_negative("translational_lift", f.translational_lift);
+    triple("drag_area", f.drag_area, "[x, y, z]", true);
+    not_negative("skid_height", f.skid_height);
+    if (const json::Value* yaw = optional_member(v, path, "yaw", json::Type::String)) {
+        if (yaw->string == "hold") {
+            f.hold_yaw = true;
+        } else if (yaw->string != "travel") {
+            fail(path + ".yaw must be \"travel\" or \"hold\"");
+        }
+    }
+    const auto gain = [&](const char* key, double& value) {
+        if (!v.find(key)) return;
+        value = number(v, path, key);
+        check_positive(value, join(path, key));
+        if (value > kMaxGain) fail(join(path, key) + " must be at most 200");
+    };
+    gain("k_rate", f.k_rate);
+    gain("k_att", f.k_att);
+    gain("kv", f.kv);
+    for (const auto& [key, tau] : {std::pair<const char*, double>{"motor_tau_up", t.motor_tau_up},
+                                   {"motor_tau_down", t.motor_tau_down}}) {
+        if (!(tau >= kMinMotorTau4)) fail(join(path, key) + " must be at least 0.005");
+    }
+}
 
 void read_drone_type_3d(const json::Value& v, const std::string& path, double step_time,
                         DroneType& t) {
@@ -253,7 +368,7 @@ void read_drone_type_3d(const json::Value& v, const std::string& path, double st
         check_not_negative(value, join(path, key));
     };
     positive("mass", t.mass);
-    positive("thrust_ratio", t.thrust_ratio);
+    positive("thrust_ratio", t.thrust_ratio);  // model 4 has refused it: the default
     t.max_tilt = number_or(v, path, "max_tilt", t.max_tilt);
     if (!(t.max_tilt >= 0.0 && t.max_tilt < kQuarterTurn)) {
         fail(path + ".max_tilt must be 0 or more and less than 1.5707");
@@ -311,6 +426,23 @@ void read_drone_type_3d(const json::Value& v, const std::string& path, double st
     if (!t.imu && (t.imu_accel_noise > 0.0 || t.imu_gyro_noise > 0.0)) {
         fail(path + ".imu_accel_noise and imu_gyro_noise need \"imu\": true");
     }
+}
+
+// The battery of a model 4 drone.
+void read_pack(const json::Value& v, const std::string& path, Frame4& f) {
+    f.battery = true;
+    f.capacity_wh = number(v, path, "capacity_wh");
+    f.cells = number_or(v, path, "cells", f.cells);
+    f.resistance = number_or(v, path, "resistance", f.resistance);
+    f.idle_power = number_or(v, path, "idle_power", f.idle_power);
+    f.efficiency = number_or(v, path, "efficiency", f.efficiency);
+    check_positive(f.capacity_wh, path + ".capacity_wh");
+    if (!(f.cells >= 1.0 && f.cells <= kMaxNumber && f.cells == std::floor(f.cells))) {
+        fail(path + ".cells must be a whole number, 1 or more");
+    }
+    check_not_negative(f.resistance, path + ".resistance");
+    check_not_negative(f.idle_power, path + ".idle_power");
+    check_positive(f.efficiency, path + ".efficiency");
 }
 
 DroneType read_drone_type(const std::string& name, const json::Value& v, double control_hz,
@@ -411,15 +543,46 @@ DroneType read_drone_type(const std::string& name, const json::Value& v, double 
         check_not_negative(t.radio_delay, rp + ".delay");
     }
 
-    if (model == 3) {
+    if (model != 4) {
+        for (const char* key : kTypeKeys4) {
+            if (v.find(key)) fail(join(path, key) + " needs \"model\": 4");
+        }
+    }
+    if (model >= 3) {
+        if (model == 4) {
+            if (t.turn) {
+                fail(path + ".commands: model 4 has no turn-command drones (only \"velocity\")");
+            }
+            for (const Gone& g : kGone4) {
+                if (v.find(g.key)) {
+                    fail(join(path, g.key) + " does not apply to \"model\": 4: " + g.why);
+                }
+            }
+            if (const json::Value* b = v.find("battery")) {
+                for (const char* key : {"hover_drain", "speed_drain"}) {
+                    if (b->find(key)) {
+                        fail(path + ".battery." + key + " does not apply to \"model\": 4");
+                    }
+                }
+            }
+        }
         read_drone_type_3d(v, path, step_time, t);
+        if (model == 4) {
+            read_frame(v, path, t);
+            if (const json::Value* b = v.find("battery")) read_pack(*b, path + ".battery", t.frame);
+            // As far as its rotors reach: the farthest hub and a rotor radius.
+            if (!v.find("radius")) t.radius = t.frame.arm + t.frame.rotor_radius;
+        }
     } else {
+        for (const char* key : kTypeKeys3d) {
+            if (v.find(key)) fail(join(path, key) + " needs \"model\": 3 or 4");
+        }
         for (const char* key : kTypeKeys3) {
             if (v.find(key)) fail(join(path, key) + " needs \"model\": 3");
         }
         if (const json::Value* s = v.find("sensors")) {
             for (const char* key : kSensorKeys3) {
-                if (s->find(key)) fail(path + ".sensors." + key + " needs \"model\": 3");
+                if (s->find(key)) fail(path + ".sensors." + key + " needs \"model\": 3 or 4");
             }
         }
     }
@@ -462,7 +625,7 @@ void read_drones(const json::Value& root, Scenario& s) {
         d.x = number(v, path, "x");
         d.y = number(v, path, "y");
         d.heading = number_or(v, path, "heading", 0.0);
-        if (s.model == 3) {
+        if (s.three_d()) {
             const bool given = v.find("z") != nullptr;
             d.z = number_or(v, path, "z", s.start_altitude);
             if (!(d.z >= 0.0 && d.z <= s.ceiling)) {
@@ -505,7 +668,7 @@ void read_mission(const json::Value& root, Scenario& s) {
         w.y = number(v, path, "y");
         w.radius = number_or(v, path, "radius", w.radius);
         check_positive(w.radius, path + ".radius");
-        if (s.model == 3 && v.find("z")) {
+        if (s.three_d() && v.find("z")) {
             w.z = number(v, path, "z");
             w.has_z = true;
         }
@@ -520,7 +683,7 @@ void read_obstacles(const json::Value& root, Scenario& s) {
     for (size_t i = 0; i < list->items.size(); ++i) {
         const std::string path = element("obstacles", i);
         Obstacle o = read_shape(list->items[i], path);
-        if (s.model == 3) read_obstacle_heights(list->items[i], path, s.ceiling, o);
+        if (s.three_d()) read_obstacle_heights(list->items[i], path, s.ceiling, o);
         s.obstacles.push_back(std::move(o));
     }
 }
@@ -535,12 +698,44 @@ void read_collisions(const json::Value& root, Scenario& s) {
     }
 }
 
+// Three numbers as a vector.
+Vec3 triple_of(const json::Value& v, const std::string& path) {
+    check_type(v, json::Type::Array, path);
+    if (v.items.size() != 3) fail(path + " must be [x, y, z]");
+    return {checked_number(v.items[0], element(path, 0)),
+            checked_number(v.items[1], element(path, 1)),
+            checked_number(v.items[2], element(path, 2))};
+}
+
+// The wind keys only model 4 has.
+void read_wind4(const json::Value& v, Wind& w) {
+    w.roughness = number_or(v, "wind", "roughness", w.roughness);
+    check_not_negative(w.roughness, "wind.roughness");
+    w.gust_length = number_or(v, "wind", "gust_length", w.gust_length);
+    if (!(w.gust_length >= kMinGustLength)) fail("wind.gust_length must be at least 0.1");
+    const json::Value* list = optional_member(v, "wind", "waves", json::Type::Array);
+    if (!list) return;
+    if (list->items.size() > kMaxWaves) fail("wind.waves must hold at most 1000 waves");
+    for (size_t i = 0; i < list->items.size(); ++i) {
+        const std::string path = element("wind.waves", i);
+        const json::Value& item = list->items[i];
+        check_type(item, json::Type::Object, path);
+        Wave wave;
+        wave.k = triple_of(require(item, path, "k"), path + ".k");
+        wave.e = triple_of(require(item, path, "e"), path + ".e");
+        wave.amp = number(item, path, "amp");
+        wave.phase = number(item, path, "phase");
+        wave.omega = number(item, path, "omega");
+        w.waves.push_back(wave);
+    }
+}
+
 void read_wind(const json::Value& root, Scenario& s) {
     const json::Value* v = optional_member(root, "", "wind", json::Type::Object);
     if (!v) return;
     Wind& w = s.wind;
     if (const json::Value* steady = v->find("steady")) {
-        w.steady = vector_of(*steady, "wind.steady", s.model, w.steady_z);
+        w.steady = vector_of(*steady, "wind.steady", s.three_d(), w.steady_z);
     }
     w.gust_strength = number_or(*v, "wind", "gust_strength", w.gust_strength);
     w.gust_time = number_or(*v, "wind", "gust_time", w.gust_time);
@@ -556,13 +751,20 @@ void read_wind(const json::Value& root, Scenario& s) {
             WindZone zone;
             zone.shape = read_shape(require(z, path, "shape"), path + ".shape");
             zone.wind =
-                vector_of(require(z, path, "wind"), path + ".wind", s.model, zone.wind_z);
-            if (s.model == 3) read_zone_heights(z, path, zone.shape);
+                vector_of(require(z, path, "wind"), path + ".wind", s.three_d(), zone.wind_z);
+            if (s.three_d()) read_zone_heights(z, path, zone.shape);
             w.zones.push_back(std::move(zone));
         }
     }
+    if (s.model == 4) {
+        read_wind4(*v, w);
+    } else {
+        for (const char* key : {"roughness", "gust_length", "waves"}) {
+            if (v->find(key)) fail(join("wind", key) + " needs \"model\": 4");
+        }
+    }
     w.on = w.steady.x != 0.0 || w.steady.y != 0.0 || w.steady_z != 0.0 ||
-           w.gust_strength > 0.0 || !w.zones.empty();
+           w.gust_strength > 0.0 || !w.zones.empty() || !w.waves.empty();
 }
 
 void read_radio_zones(const json::Value& root, Scenario& s) {
@@ -576,7 +778,7 @@ void read_radio_zones(const json::Value& root, Scenario& s) {
         zone.shape = read_shape(require(z, path, "shape"), path + ".shape");
         zone.loss = number(z, path, "loss");
         check_chance(zone.loss, path + ".loss");
-        if (s.model == 3) read_zone_heights(z, path, zone.shape);
+        if (s.three_d()) read_zone_heights(z, path, zone.shape);
         s.radio_zones.push_back(std::move(zone));
     }
 }
@@ -589,7 +791,7 @@ void read_ground(const json::Value& root, Scenario& s) {
     g.x = number(*v, "ground", "x");
     g.y = number(*v, "ground", "y");
     g.range = number(*v, "ground", "range");
-    if (s.model == 3) g.z = number_or(*v, "ground", "z", g.z);
+    if (s.three_d()) g.z = number_or(*v, "ground", "z", g.z);
     g.loss = number_or(*v, "ground", "loss", g.loss);
     g.delay = number_or(*v, "ground", "delay", g.delay);
     check_not_negative(g.range, "ground.range");
@@ -617,12 +819,15 @@ const FaultName kFaultNames[] = {
     {"gps_jump", AW_FAULT_GPS_JUMP, 3.0},
     {"range_burst", AW_FAULT_RANGE_BURST, 0.3},
     {"baro_drift", AW_FAULT_BARO_DRIFT, 0.5},
+    {"rotor_failure", AW_FAULT_ROTOR_FAILURE, 0.0},
+    {"rotor_damage", AW_FAULT_ROTOR_DAMAGE, 0.5},
 };
 
 void read_faults(const json::Value& root, Scenario& s) {
     const json::Value* list = optional_member(root, "", "faults", json::Type::Array);
     if (!list) return;
     const double step_time = s.ticks_per_step * kDt;
+    const Maths maths{s.model == 4};
 
     for (size_t i = 0; i < list->items.size(); ++i) {
         const std::string path = element("faults", i);
@@ -666,7 +871,7 @@ void read_faults(const json::Value& root, Scenario& s) {
         } else {
             const double rate = number(v, path, "chance_per_s");
             check_not_negative(rate, path + ".chance_per_s");
-            f.chance = 1.0 - std::exp(-rate * step_time);
+            f.chance = 1.0 - maths.exp(-rate * step_time);
             // "any" by chance is the same as "all".
             if (f.target == kTargetAny) f.target = kTargetAll;
         }
@@ -685,6 +890,15 @@ void read_faults(const json::Value& root, Scenario& s) {
             fail(path + ".beam must be a whole number from 0 to 999");
         }
         f.beam = static_cast<int32_t>(beam);
+        if (f.kind == AW_FAULT_ROTOR_FAILURE || f.kind == AW_FAULT_ROTOR_DAMAGE) {
+            if (s.model != 4) fail(path + ".fault " + name + " needs \"model\": 4");
+            for (size_t d = 0; d < s.drones.size(); ++d) {
+                if (f.target >= 0 && d != static_cast<size_t>(f.target)) continue;
+                if (f.beam < s.types[s.drones[d].type].frame.rotors) continue;
+                fail(path + ".beam: drone " + std::to_string(s.drones[d].id) +
+                     " has no rotor " + std::to_string(f.beam));
+            }
+        }
         s.faults.push_back(f);
     }
 }
@@ -698,16 +912,21 @@ void check_start_positions(const Scenario& s) {
         const std::string who = "drones: drone " + std::to_string(a.id);
         for (size_t k = 0; k < s.obstacles.size(); ++k) {
             const Obstacle& o = s.obstacles[k];
-            if (disk_touches(o, {a.x, a.y}, ra) &&
-                (s.model != 3 || heights_overlap(o, a.z, ra))) {
+            Vec3 n;
+            double depth = 0.0;
+            if (s.model == 4 ? ball_touches(o, {a.x, a.y, a.z}, ra, n, depth)
+                             : disk_touches(o, {a.x, a.y}, ra) &&
+                                   (!s.three_d() || heights_overlap(o, a.z, ra))) {
                 fail(who + " starts inside " + element("obstacles", k));
             }
         }
         for (size_t j = i + 1; j < s.drones.size(); ++j) {
             const DroneSpec& b = s.drones[j];
             const double rb = s.types[b.type].radius;
-            if (disks_overlap({a.x, a.y}, ra, {b.x, b.y}, rb) &&
-                (s.model != 3 || std::fabs(a.z - b.z) < ra + rb)) {
+            const double dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z;
+            if (s.model == 4 ? std::sqrt(dx * dx + dy * dy + dz * dz) - ra - rb < 0.0
+                             : disks_overlap({a.x, a.y}, ra, {b.x, b.y}, rb) &&
+                                   (!s.three_d() || std::fabs(dz) < ra + rb)) {
                 fail(who + " and drone " + std::to_string(b.id) + " start overlapping");
             }
         }
@@ -731,6 +950,7 @@ bool fault_strength_ok(int32_t kind, double strength) {
         case AW_FAULT_RADIO_LOSS:
         case AW_FAULT_MOTOR_WEAK:
         case AW_FAULT_RANGE_BURST:
+        case AW_FAULT_ROTOR_DAMAGE:
             return strength >= 0.0 && strength <= 1.0;
         default:
             return strength >= 0.0;
@@ -760,8 +980,23 @@ Scenario load_scenario(std::string_view json_text) {
 
     if (root.find("model")) {
         const double model = number(root, "", "model");
-        if (model != 1.0 && model != 2.0 && model != 3.0) fail("model must be 1, 2 or 3");
+        if (model != 1.0 && model != 2.0 && model != 3.0 && model != 4.0) {
+            fail("model must be 1, 2, 3 or 4");
+        }
         s.model = static_cast<int>(model);
+    }
+    if (s.model == 4) {
+        const double substeps = number_or(root, "", "substeps", s.substeps);
+        if (!(substeps >= 1.0 && substeps <= kMaxSubsteps && std::floor(substeps) == substeps)) {
+            fail("substeps must be a whole number from 1 to 20");
+        }
+        s.substeps = static_cast<int>(substeps);
+        s.air_density = number_or(root, "", "air_density", s.air_density);
+        check_not_negative(s.air_density, "air_density");
+    } else {
+        for (const char* key : {"substeps", "air_density"}) {
+            if (root.find(key)) fail(std::string(key) + " needs \"model\": 4");
+        }
     }
 
     const json::Value& world = member(root, "", "world", json::Type::Object);
@@ -769,7 +1004,7 @@ Scenario load_scenario(std::string_view json_text) {
     s.height = number(world, "world", "height");
     check_positive(s.width, "world.width");
     check_positive(s.height, "world.height");
-    if (s.model == 3) {
+    if (s.three_d()) {
         s.ceiling = number_or(world, "world", "ceiling", s.ceiling);
         check_positive(s.ceiling, "world.ceiling");
         s.start_altitude = number_or(root, "", "start_altitude", s.start_altitude);

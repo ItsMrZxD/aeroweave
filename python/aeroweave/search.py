@@ -1,4 +1,4 @@
-"""Failure search (docs/m7-spec.md section 3).
+"""Failure search (docs/design.md).
 
     python run_search.py searches/x.json [--workers N] [--budget N] [--save] [--out DIR]
 
@@ -7,18 +7,18 @@ obstacles ...) to find the situations in which a controller fails. Every
 candidate is a list of genes in [0, 1]. Two methods get the same budget and the
 same screen seeds: a small NSGA-II style genetic search with two goals (make it
 go badly, and be different from the failures already found) and plain random
-search. With "screen": "resample" (docs/m7-spec.md section 6) every generation
+search. With "screen": "resample" (docs/design.md) every generation
 gets new screen seeds, so that the genetic search cannot breed candidates that
 fail only on a few fixed ones. The worst distinct failures of both are then re-run
 with fresh seeds.
 
-"confirm": "equal" and "confirm_mode": "rare" (docs/m7-spec.md section 7) are the
+"confirm": "equal" and "confirm_mode": "rare" (docs/design.md) are the
 fair and the sequential confirmation. With either of them a search also starts
 both methods on one Latin hypercube sample, reports every badness term on its
 own, checks the weights and ends in a verdict scoped to what was searched.
 Without them the output is what it was before section 7.
 
-A search with an "objective" (docs/p5-spec.md, P5c) judges every run by a
+A search with an "objective" (docs/guide.md) judges every run by a
 temporal-logic spec instead of the run's pass rules: falsify.py.
 
 Runs go to worker processes; results are taken in candidate order, so the same
@@ -782,7 +782,7 @@ def check_knob(knob):
 
 
 def uses_section_7(definition):
-    """Whether a search asks for anything of docs/m7-spec.md section 7."""
+    """Whether a search asks for anything of docs/design.md."""
     return any(definition.get(key, SECTION_7[key]) != SECTION_7[key]
                for key in ("confirm", "confirm_mode"))
 
@@ -1183,7 +1183,7 @@ def _worst_table(worst, cases, weights):
 
 def report_text(resolved, totals, cases, worst=(), weights=()):
     """The content of report.md. worst and weights: only used by a search with
-    docs/m7-spec.md section 7."""
+    docs/design.md."""
     section7 = uses_section_7(resolved)
     controller = resolved["controller"]
     resample = resolved.get("screen") == "resample"
@@ -1309,7 +1309,7 @@ def run_search(source, workers=None, budget=None, out=None, progress=None, engin
     (method, evaluations done, budget, distinct failures). engine: run everything
     in this process with this engine (tests). Returns (folder, summary), summary
     being {"totals": {method: ...}, "cases": [lines of confirm.jsonl]}; with
-    docs/m7-spec.md section 7 also "verdict" (text) and "weights" (weight_check).
+    docs/design.md also "verdict" (text) and "weights" (weight_check).
     """
     start = time.perf_counter()
     definition = load_definition(source, budget)

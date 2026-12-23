@@ -1,4 +1,4 @@
-// M7 tests: overrides. Rules under test: docs/m7-spec.md section 1.
+// M7 tests: overrides. Rules under test: docs/design.md.
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -623,7 +623,7 @@ void test_override_api() {
     CHECK(aw_override(w, AW_OVR_NO_WIND, -1, 1) == AW_OK);
     CHECK(aw_override(w, AW_OVR_NO_WIND, 3, 0) == AW_OK);
     CHECK(aw_override(w, 0, 0, 1) == AW_ERR_INVALID_ARG);
-    CHECK(aw_override(w, AW_OVR_PERFECT_ALTITUDE + 1, 0, 1) == AW_ERR_INVALID_ARG);
+    CHECK(aw_override(w, AW_OVR_NO_DOWNWASH + 1, 0, 1) == AW_ERR_INVALID_ARG);
     CHECK(std::string(aw_last_error(w)).find("aw_override") == 0);
     CHECK(aw_override(w, AW_OVR_NO_WIND, 4, 1) == AW_ERR_INVALID_ARG);
     CHECK(aw_override(w, AW_OVR_NO_WIND, -2, 1) == AW_ERR_INVALID_ARG);

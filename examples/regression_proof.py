@@ -1,4 +1,4 @@
-"""Proof of statistical regression gating (docs/p5-spec.md, P5d).
+"""Proof of statistical regression gating (docs/guide.md).
 
     python examples/regression_proof.py [--campaigns N] [--pool N] [--workers N]
 

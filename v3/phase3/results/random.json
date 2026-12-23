@@ -1,0 +1,866 @@
+{
+ "when": "2026-12-22T01:27:39-06:00",
+ "book": "always-both-bands+2s-overtaking-left-turn-right+4s-side-higher-stop+2s-any-right-climb+4s-overtaking-higher-slow",
+ "flights": 8937,
+ "tried": 330,
+ "rounds": [
+  {
+   "seeds": [
+    20001,
+    20001
+   ],
+   "none": {
+    "failed": 14,
+    "drones": 48,
+    "trip": 1.0,
+    "allowed": true
+   },
+   "scores": {
+    "2s-any-lower-descend+4s-side-faster-stop+2s-any-faster-slow+4s-any-right-turn-right+2s-side-higher-shift-right": {
+     "failed": 0,
+     "drones": 48,
+     "trip": 0.9825777777777777,
+     "allowed": true
+    },
+    "2s-any-lower-descend+2s-overtaking-left-shift-right+2s-any-higher-shift-right+4s-side-right-climb": {
+     "failed": 2,
+     "drones": 48,
+     "trip": 0.9919326552086987,
+     "allowed": true
+    },
+    "4s-any-faster-descend+2s-any-lower-turn-right+4s-overtaking-faster-turn-left+2s-overtaking-left-turn-left": {
+     "failed": 2,
+     "drones": 48,
+     "trip": 0.9938716654650325,
+     "allowed": true
+    },
+    "4s-any-faster-climb": {
+     "failed": 2,
+     "drones": 48,
+     "trip": 0.9996395097332372,
+     "allowed": true
+    },
+    "4s-side-slower-descend+4s-any-left-turn-right+2s-overtaking-left-turn-right+2s-head-on-both-shift-right": {
+     "failed": 2,
+     "drones": 48,
+     "trip": 1.0199929849175726,
+     "allowed": true
+    },
+    "always-both-shift-right+2s-any-slower-climb": {
+     "failed": 2,
+     "drones": 48,
+     "trip": 1.0199929849175726,
+     "allowed": true
+    },
+    "4s-overtaking-faster-slow+4s-any-lower-descend": {
+     "failed": 2,
+     "drones": 48,
+     "trip": 1.059911111111111,
+     "allowed": true
+    },
+    "2s-head-on-higher-turn-right+4s-head-on-slower-slow": {
+     "failed": 3,
+     "drones": 48,
+     "trip": 1.1003156787092248,
+     "allowed": true
+    },
+    "2s-any-faster-climb+4s-any-both-slow+2s-head-on-slower-turn-left+2s-side-left-climb": {
+     "failed": 3,
+     "drones": 48,
+     "trip": 1.1253342841861294,
+     "allowed": true
+    },
+    "4s-overtaking-lower-descend+4s-any-lower-shift-right+4s-overtaking-lower-turn-left+2s-head-on-faster-climb": {
+     "failed": 4,
+     "drones": 48,
+     "trip": 0.9687828831988776,
+     "allowed": true
+    },
+    "4s-side-right-climb+2s-any-faster-climb": {
+     "failed": 4,
+     "drones": 48,
+     "trip": 0.9726411785338477,
+     "allowed": true
+    },
+    "4s-overtaking-lower-descend+2s-any-right-descend": {
+     "failed": 4,
+     "drones": 48,
+     "trip": 0.9828095155408925,
+     "allowed": true
+    },
+    "4s-any-right-descend+2s-overtaking-higher-slow+2s-any-slower-climb+4s-head-on-lower-shift-right+2s-any-faster-climb": {
+     "failed": 4,
+     "drones": 48,
+     "trip": 0.9964444444444444,
+     "allowed": true
+    },
+    "2s-any-lower-descend+always-both-shift-right+2s-any-left-slow+4s-side-higher-turn-right": {
+     "failed": 4,
+     "drones": 48,
+     "trip": 1.0036464664004165,
+     "allowed": true
+    },
+    "always-both-bands+2s-overtaking-left-turn-right+4s-side-higher-stop+2s-any-right-climb+4s-overtaking-higher-slow": {
+     "failed": 4,
+     "drones": 48,
+     "trip": 1.0074114244396242,
+     "allowed": true
+    },
+    "4s-side-faster-descend+4s-any-slower-descend+4s-head-on-lower-turn-left+2s-any-faster-climb+2s-side-left-descend": {
+     "failed": 4,
+     "drones": 48,
+     "trip": 1.0078222222222222,
+     "allowed": true
+    },
+    "4s-any-left-descend+2s-any-left-shift-right+2s-overtaking-faster-stop+stack-lower-turn-right+4s-overtaking-lower-turn-left": {
+     "failed": 4,
+     "drones": 48,
+     "trip": 1.0159074475777297,
+     "allowed": true
+    },
+    "4s-side-higher-shift-right+2s-side-lower-slow+4s-any-lower-descend+4s-side-right-descend": {
+     "failed": 4,
+     "drones": 48,
+     "trip": 1.0603297088740793,
+     "allowed": true
+    },
+    "2s-any-faster-descend+2s-side-higher-slow+4s-any-slower-stop": {
+     "failed": 4,
+     "drones": 48,
+     "trip": 1.083911111111111,
+     "allowed": true
+    },
+    "2s-side-left-climb+4s-head-on-faster-turn-right": {
+     "failed": 5,
+     "drones": 48,
+     "trip": 0.9691336373202384,
+     "allowed": true
+    }
+   }
+  },
+  {
+   "seeds": [
+    20002,
+    20002
+   ],
+   "none": {
+    "failed": 14,
+    "drones": 48,
+    "trip": 1.0,
+    "allowed": true
+   },
+   "scores": {
+    "4s-any-right-descend+2s-overtaking-higher-slow+2s-any-slower-climb+4s-head-on-lower-shift-right+2s-any-faster-climb": {
+     "failed": 0,
+     "drones": 48,
+     "trip": 1.0,
+     "allowed": true
+    },
+    "2s-any-lower-descend+2s-overtaking-left-shift-right+2s-any-higher-shift-right+4s-side-right-climb": {
+     "failed": 0,
+     "drones": 48,
+     "trip": 1.0003412386964683,
+     "allowed": true
+    },
+    "2s-any-lower-descend+4s-side-faster-stop+2s-any-faster-slow+4s-any-right-turn-right+2s-side-higher-shift-right": {
+     "failed": 0,
+     "drones": 48,
+     "trip": 1.0104077802422795,
+     "allowed": true
+    },
+    "always-both-bands+2s-overtaking-left-turn-right+4s-side-higher-stop+2s-any-right-climb+4s-overtaking-higher-slow": {
+     "failed": 0,
+     "drones": 48,
+     "trip": 1.0155263606893021,
+     "allowed": true
+    },
+    "4s-overtaking-faster-slow+4s-any-lower-descend": {
+     "failed": 0,
+     "drones": 48,
+     "trip": 1.0182562702610476,
+     "allowed": true
+    },
+    "2s-head-on-slower-shift-right+2s-head-on-faster-climb+4s-side-slower-shift-right+4s-any-lower-turn-left": {
+     "failed": 0,
+     "drones": 48,
+     "trip": 1.0235454700563043,
+     "allowed": true
+    },
+    "2s-any-lower-descend+always-both-shift-right+2s-any-left-slow+4s-side-higher-turn-right": {
+     "failed": 0,
+     "drones": 48,
+     "trip": 1.0406074048797134,
+     "allowed": true
+    },
+    "4s-any-left-descend+2s-any-left-shift-right+2s-overtaking-faster-stop+stack-lower-turn-right+4s-overtaking-lower-turn-left": {
+     "failed": 2,
+     "drones": 48,
+     "trip": 0.9900446275317542,
+     "allowed": true
+    },
+    "4s-any-faster-descend+2s-any-lower-turn-right+4s-overtaking-faster-turn-left+2s-overtaking-left-turn-left": {
+     "failed": 2,
+     "drones": 48,
+     "trip": 0.9981415779692516,
+     "allowed": true
+    },
+    "4s-any-slower-climb+4s-head-on-faster-shift-right+2s-overtaking-higher-stop": {
+     "failed": 2,
+     "drones": 48,
+     "trip": 1.001018675721562,
+     "allowed": true
+    },
+    "always-both-shift-right+2s-any-slower-climb": {
+     "failed": 2,
+     "drones": 48,
+     "trip": 1.0047305288055415,
+     "allowed": true
+    },
+    "2s-overtaking-lower-turn-right+2s-overtaking-both-stop+4s-head-on-faster-shift-right+4s-head-on-higher-climb": {
+     "failed": 2,
+     "drones": 48,
+     "trip": 1.0598873912301656,
+     "allowed": true
+    },
+    "2s-overtaking-lower-turn-right+4s-overtaking-lower-shift-right+2s-any-slower-descend": {
+     "failed": 3,
+     "drones": 48,
+     "trip": 1.0063508410573292,
+     "allowed": true
+    },
+    "4s-head-on-faster-turn-left+2s-any-left-climb+2s-side-faster-turn-left+4s-head-on-both-turn-left+4s-side-left-shift-right": {
+     "failed": 3,
+     "drones": 48,
+     "trip": 1.0271284763692203,
+     "allowed": true
+    },
+    "4s-overtaking-lower-descend+4s-any-lower-shift-right+4s-overtaking-lower-turn-left+2s-head-on-faster-climb": {
+     "failed": 4,
+     "drones": 48,
+     "trip": 0.9810996563573883,
+     "allowed": true
+    },
+    "4s-any-faster-climb": {
+     "failed": 4,
+     "drones": 48,
+     "trip": 0.9934775145897699,
+     "allowed": true
+    },
+    "4s-overtaking-lower-descend+2s-any-right-descend": {
+     "failed": 4,
+     "drones": 48,
+     "trip": 0.9989711934156378,
+     "allowed": true
+    },
+    "4s-any-left-descend": {
+     "failed": 4,
+     "drones": 48,
+     "trip": 0.9991469032588296,
+     "allowed": true
+    },
+    "4s-any-left-descend+4s-overtaking-left-stop": {
+     "failed": 4,
+     "drones": 48,
+     "trip": 0.9991469032588296,
+     "allowed": true
+    },
+    "4s-any-slower-climb+4s-head-on-faster-shift-right+2s-any-left-descend": {
+     "failed": 4,
+     "drones": 48,
+     "trip": 0.9991469032588296,
+     "allowed": true
+    }
+   }
+  },
+  {
+   "seeds": [
+    20003,
+    20006
+   ],
+   "none": {
+    "failed": 58,
+    "drones": 192,
+    "trip": 1.0,
+    "allowed": true
+   },
+   "scores": {
+    "2s-any-lower-descend+4s-side-faster-stop+2s-any-faster-slow+4s-any-right-turn-right+2s-side-higher-shift-right": {
+     "failed": 3,
+     "drones": 192,
+     "trip": 1.0479102956167177,
+     "allowed": true
+    },
+    "2s-any-lower-descend+2s-overtaking-left-shift-right+2s-any-higher-shift-right+4s-side-right-climb": {
+     "failed": 4,
+     "drones": 192,
+     "trip": 1.001360544217687,
+     "allowed": true
+    },
+    "4s-overtaking-faster-slow+4s-any-lower-descend": {
+     "failed": 4,
+     "drones": 192,
+     "trip": 1.0399388171312032,
+     "allowed": true
+    },
+    "always-both-bands+2s-overtaking-left-turn-right+4s-side-higher-stop+2s-any-right-climb+4s-overtaking-higher-slow": {
+     "failed": 5,
+     "drones": 192,
+     "trip": 1.0329595650696568,
+     "allowed": true
+    },
+    "2s-any-lower-descend+always-both-shift-right+2s-any-left-slow+4s-side-higher-turn-right": {
+     "failed": 7,
+     "drones": 192,
+     "trip": 1.0472949982987412,
+     "allowed": true
+    },
+    "4s-any-right-climb+2s-overtaking-lower-descend+2s-side-left-slow+2s-overtaking-right-stop": {
+     "failed": 8,
+     "drones": 192,
+     "trip": 1.0040774719673802,
+     "allowed": true
+    },
+    "4s-any-right-descend+2s-overtaking-higher-slow+2s-any-slower-climb+4s-head-on-lower-shift-right+2s-any-faster-climb": {
+     "failed": 10,
+     "drones": 192,
+     "trip": 0.9996598639455783,
+     "allowed": true
+    },
+    "4s-any-left-descend+2s-any-left-shift-right+2s-overtaking-faster-stop+stack-lower-turn-right+4s-overtaking-lower-turn-left": {
+     "failed": 13,
+     "drones": 192,
+     "trip": 1.010268697586856,
+     "allowed": true
+    },
+    "4s-overtaking-lower-descend+2s-any-right-descend": {
+     "failed": 14,
+     "drones": 192,
+     "trip": 0.9811352821210061,
+     "allowed": true
+    },
+    "2s-head-on-higher-climb": {
+     "failed": 16,
+     "drones": 192,
+     "trip": 0.982987410683906,
+     "allowed": true
+    },
+    "4s-side-lower-turn-right+4s-overtaking-higher-climb+2s-any-lower-descend": {
+     "failed": 16,
+     "drones": 192,
+     "trip": 1.0061245321537937,
+     "allowed": true
+    },
+    "2s-head-on-slower-turn-left+4s-head-on-both-stop": {
+     "failed": 16,
+     "drones": 192,
+     "trip": 1.0758503401360546,
+     "allowed": true
+    },
+    "2s-any-right-descend+4s-side-right-descend": {
+     "failed": 18,
+     "drones": 192,
+     "trip": 0.9853791227473648,
+     "allowed": true
+    },
+    "4s-side-faster-descend+4s-any-slower-descend+4s-head-on-lower-turn-left+2s-any-faster-climb+2s-side-left-descend": {
+     "failed": 18,
+     "drones": 192,
+     "trip": 0.9881376037959668,
+     "allowed": true
+    },
+    "always-both-shift-right+2s-any-slower-climb": {
+     "failed": 18,
+     "drones": 192,
+     "trip": 1.0329289428076256,
+     "allowed": true
+    },
+    "2s-head-on-slower-climb+2s-overtaking-faster-slow+2s-overtaking-higher-slow+2s-side-left-shift-right+4s-head-on-slower-stop": {
+     "failed": 18,
+     "drones": 192,
+     "trip": 1.0618416581719334,
+     "allowed": true
+    },
+    "4s-overtaking-faster-climb+2s-any-right-descend+4s-any-both-slow": {
+     "failed": 19,
+     "drones": 192,
+     "trip": 1.0567834070044202,
+     "allowed": true
+    },
+    "4s-any-left-descend": {
+     "failed": 20,
+     "drones": 192,
+     "trip": 0.9857094249744811,
+     "allowed": true
+    },
+    "4s-any-left-descend+4s-overtaking-left-stop": {
+     "failed": 20,
+     "drones": 192,
+     "trip": 0.9857094249744811,
+     "allowed": true
+    },
+    "4s-any-faster-climb": {
+     "failed": 20,
+     "drones": 192,
+     "trip": 0.9874149659863947,
+     "allowed": true
+    }
+   }
+  },
+  {
+   "seeds": [
+    20007,
+    20014
+   ],
+   "none": {
+    "failed": 113,
+    "drones": 384,
+    "trip": 1.0,
+    "allowed": true
+   },
+   "scores": {
+    "2s-any-lower-descend+2s-overtaking-left-shift-right+2s-any-higher-shift-right+4s-side-right-climb": {
+     "failed": 12,
+     "drones": 384,
+     "trip": 0.9781615033011681,
+     "allowed": true
+    },
+    "2s-any-lower-descend+always-both-shift-right+2s-any-left-slow+4s-side-higher-turn-right": {
+     "failed": 13,
+     "drones": 384,
+     "trip": 1.06374298827129,
+     "allowed": true
+    },
+    "always-both-bands+2s-overtaking-left-turn-right+4s-side-higher-stop+2s-any-right-climb+4s-overtaking-higher-slow": {
+     "failed": 15,
+     "drones": 384,
+     "trip": 1.0243325447786413,
+     "allowed": true
+    },
+    "4s-overtaking-faster-slow+4s-any-lower-descend": {
+     "failed": 19,
+     "drones": 384,
+     "trip": 0.998993288590604,
+     "allowed": true
+    },
+    "2s-any-lower-descend+4s-side-faster-stop+2s-any-faster-slow+4s-any-right-turn-right+2s-side-higher-shift-right": {
+     "failed": 19,
+     "drones": 384,
+     "trip": 1.0124382347929801,
+     "allowed": true
+    },
+    "4s-any-right-descend+2s-overtaking-higher-slow+2s-any-slower-climb+4s-head-on-lower-shift-right+2s-any-faster-climb": {
+     "failed": 21,
+     "drones": 384,
+     "trip": 0.9921981004070556,
+     "allowed": true
+    },
+    "4s-any-faster-descend+2s-any-lower-turn-right+4s-overtaking-faster-turn-left+2s-overtaking-left-turn-left": {
+     "failed": 21,
+     "drones": 384,
+     "trip": 0.9939322433844598,
+     "allowed": true
+    },
+    "4s-side-faster-descend+4s-any-slower-descend+4s-head-on-lower-turn-left+2s-any-faster-climb+2s-side-left-descend": {
+     "failed": 28,
+     "drones": 384,
+     "trip": 0.9989788972089858,
+     "allowed": true
+    },
+    "4s-any-slower-climb+4s-head-on-faster-shift-right+2s-any-left-descend": {
+     "failed": 29,
+     "drones": 384,
+     "trip": 0.9853641933287951,
+     "allowed": true
+    },
+    "2s-overtaking-both-turn-right+2s-any-higher-climb+4s-any-right-descend+4s-head-on-higher-turn-left": {
+     "failed": 30,
+     "drones": 384,
+     "trip": 1.01161995898838,
+     "allowed": true
+    },
+    "always-both-shift-right+2s-any-slower-climb": {
+     "failed": 32,
+     "drones": 384,
+     "trip": 1.0343771272974813,
+     "allowed": true
+    },
+    "2s-side-slower-descend+4s-head-on-slower-descend+2s-side-faster-shift-right+2s-head-on-higher-climb+4s-head-on-faster-shift-right": {
+     "failed": 33,
+     "drones": 384,
+     "trip": 0.9877758913412564,
+     "allowed": true
+    },
+    "4s-overtaking-lower-descend+2s-any-right-descend": {
+     "failed": 39,
+     "drones": 384,
+     "trip": 0.9823219445860956,
+     "allowed": true
+    },
+    "2s-any-faster-climb+4s-side-right-turn-right+4s-overtaking-left-climb+4s-side-right-shift-right+4s-any-right-stop": {
+     "failed": 39,
+     "drones": 384,
+     "trip": 0.9944001357542848,
+     "allowed": true
+    },
+    "4s-any-right-climb+2s-overtaking-lower-descend+2s-side-left-slow+2s-overtaking-right-stop": {
+     "failed": 39,
+     "drones": 384,
+     "trip": 0.9974546071610385,
+     "allowed": true
+    },
+    "2s-head-on-slower-climb+2s-any-lower-shift-right": {
+     "failed": 41,
+     "drones": 384,
+     "trip": 0.998638529611981,
+     "allowed": true
+    },
+    "2s-head-on-slower-climb+2s-overtaking-faster-slow+2s-overtaking-higher-slow+2s-side-left-shift-right+4s-head-on-slower-stop": {
+     "failed": 41,
+     "drones": 384,
+     "trip": 1.0506928016221697,
+     "allowed": true
+    },
+    "4s-any-faster-climb": {
+     "failed": 43,
+     "drones": 384,
+     "trip": 0.9816201497617427,
+     "allowed": true
+    },
+    "4s-side-right-climb+2s-any-faster-climb": {
+     "failed": 43,
+     "drones": 384,
+     "trip": 0.9874063989108238,
+     "allowed": true
+    },
+    "4s-side-lower-turn-right+4s-overtaking-higher-climb+2s-any-lower-descend": {
+     "failed": 43,
+     "drones": 384,
+     "trip": 1.0040844111640572,
+     "allowed": true
+    }
+   }
+  },
+  {
+   "seeds": [
+    20015,
+    20030
+   ],
+   "none": {
+    "failed": 254,
+    "drones": 768,
+    "trip": 1.0,
+    "allowed": true
+   },
+   "scores": {
+    "4s-overtaking-faster-slow+4s-any-lower-descend": {
+     "failed": 28,
+     "drones": 768,
+     "trip": 1.0304182509505704,
+     "allowed": true
+    },
+    "2s-any-lower-descend+4s-side-faster-stop+2s-any-faster-slow+4s-any-right-turn-right+2s-side-higher-shift-right": {
+     "failed": 29,
+     "drones": 768,
+     "trip": 1.027739251040222,
+     "allowed": true
+    },
+    "2s-any-lower-descend+2s-overtaking-left-shift-right+2s-any-higher-shift-right+4s-side-right-climb": {
+     "failed": 32,
+     "drones": 768,
+     "trip": 0.9946199236376257,
+     "allowed": true
+    },
+    "2s-any-lower-descend+always-both-shift-right+2s-any-left-slow+4s-side-higher-turn-right": {
+     "failed": 34,
+     "drones": 768,
+     "trip": 1.050624133148405,
+     "allowed": true
+    },
+    "always-both-bands+2s-overtaking-left-turn-right+4s-side-higher-stop+2s-any-right-climb+4s-overtaking-higher-slow": {
+     "failed": 41,
+     "drones": 768,
+     "trip": 1.0298403886190146,
+     "allowed": true
+    },
+    "4s-side-faster-descend+4s-any-slower-descend+4s-head-on-lower-turn-left+2s-any-faster-climb+2s-side-left-descend": {
+     "failed": 63,
+     "drones": 768,
+     "trip": 0.9972347044590392,
+     "allowed": true
+    },
+    "2s-side-slower-descend+4s-head-on-slower-descend+2s-side-faster-shift-right+2s-head-on-higher-climb+4s-head-on-faster-shift-right": {
+     "failed": 68,
+     "drones": 768,
+     "trip": 1.0,
+     "allowed": true
+    },
+    "2s-any-faster-climb+4s-side-right-turn-right+4s-overtaking-left-climb+4s-side-right-shift-right+4s-any-right-stop": {
+     "failed": 68,
+     "drones": 768,
+     "trip": 1.0181026979982593,
+     "allowed": true
+    },
+    "4s-any-faster-descend+2s-any-lower-turn-right+4s-overtaking-faster-turn-left+2s-overtaking-left-turn-left": {
+     "failed": 69,
+     "drones": 768,
+     "trip": 0.9993049522154648,
+     "allowed": true
+    },
+    "4s-any-faster-climb": {
+     "failed": 71,
+     "drones": 768,
+     "trip": 0.9861207494795281,
+     "allowed": true
+    },
+    "4s-any-right-climb+2s-overtaking-lower-descend+2s-side-left-slow+2s-overtaking-right-stop": {
+     "failed": 71,
+     "drones": 768,
+     "trip": 0.9982623805386621,
+     "allowed": true
+    },
+    "4s-side-right-climb+2s-any-faster-climb": {
+     "failed": 74,
+     "drones": 768,
+     "trip": 0.991991643454039,
+     "allowed": true
+    },
+    "always-both-shift-right+2s-any-slower-climb": {
+     "failed": 76,
+     "drones": 768,
+     "trip": 1.0321851078636046,
+     "allowed": true
+    },
+    "2s-overtaking-both-turn-right+2s-any-higher-climb+4s-any-right-descend+4s-head-on-higher-turn-left": {
+     "failed": 79,
+     "drones": 768,
+     "trip": 1.0329535495179667,
+     "allowed": true
+    },
+    "4s-overtaking-slower-stop+2s-side-slower-climb+2s-any-right-turn-left+2s-overtaking-faster-stop+4s-overtaking-higher-shift-right": {
+     "failed": 79,
+     "drones": 768,
+     "trip": 1.1266968325791855,
+     "allowed": true
+    },
+    "2s-head-on-slower-climb+2s-overtaking-faster-slow+2s-overtaking-higher-slow+2s-side-left-shift-right+4s-head-on-slower-stop": {
+     "failed": 82,
+     "drones": 768,
+     "trip": 1.0591304347826087,
+     "allowed": true
+    },
+    "4s-any-right-descend+2s-overtaking-higher-slow+2s-any-slower-climb+4s-head-on-lower-shift-right+2s-any-faster-climb": {
+     "failed": 85,
+     "drones": 768,
+     "trip": 1.0045264623955432,
+     "allowed": true
+    },
+    "4s-any-slower-climb+4s-head-on-faster-shift-right+2s-any-left-descend": {
+     "failed": 91,
+     "drones": 768,
+     "trip": 0.9951456310679612,
+     "allowed": true
+    },
+    "4s-overtaking-lower-descend+2s-any-right-descend": {
+     "failed": 102,
+     "drones": 768,
+     "trip": 0.9857292029237731,
+     "allowed": true
+    },
+    "4s-side-lower-turn-right+4s-overtaking-higher-climb+2s-any-lower-descend": {
+     "failed": 107,
+     "drones": 768,
+     "trip": 1.0175438596491229,
+     "allowed": true
+    }
+   }
+  },
+  {
+   "seeds": [
+    20031,
+    20060
+   ],
+   "none": {
+    "failed": 426,
+    "drones": 1440,
+    "trip": 1.0,
+    "allowed": true
+   },
+   "scores": {
+    "4s-overtaking-faster-slow+4s-any-lower-descend": {
+     "failed": 38,
+     "drones": 1440,
+     "trip": 1.0464048954614993,
+     "allowed": true
+    },
+    "2s-any-lower-descend+4s-side-faster-stop+2s-any-faster-slow+4s-any-right-turn-right+2s-side-higher-shift-right": {
+     "failed": 45,
+     "drones": 1440,
+     "trip": 1.031324480762683,
+     "allowed": true
+    },
+    "2s-any-lower-descend+always-both-shift-right+2s-any-left-slow+4s-side-higher-turn-right": {
+     "failed": 47,
+     "drones": 1440,
+     "trip": 1.072572402044293,
+     "allowed": true
+    },
+    "always-both-bands+2s-overtaking-left-turn-right+4s-side-higher-stop+2s-any-right-climb+4s-overtaking-higher-slow": {
+     "failed": 53,
+     "drones": 1440,
+     "trip": 1.028960817717206,
+     "allowed": true
+    },
+    "2s-any-lower-descend+2s-overtaking-left-shift-right+2s-any-higher-shift-right+4s-side-right-climb": {
+     "failed": 64,
+     "drones": 1440,
+     "trip": 0.9941880341880341,
+     "allowed": true
+    },
+    "4s-side-faster-descend+4s-any-slower-descend+4s-head-on-lower-turn-left+2s-any-faster-climb+2s-side-left-descend": {
+     "failed": 115,
+     "drones": 1440,
+     "trip": 0.9976117366086659,
+     "allowed": true
+    },
+    "4s-any-faster-climb": {
+     "failed": 116,
+     "drones": 1440,
+     "trip": 0.9835841313269494,
+     "allowed": true
+    },
+    "2s-any-faster-climb+4s-side-right-turn-right+4s-overtaking-left-climb+4s-side-right-shift-right+4s-any-right-stop": {
+     "failed": 127,
+     "drones": 1440,
+     "trip": 1.027369141293192,
+     "allowed": true
+    },
+    "4s-any-faster-descend+2s-any-lower-turn-right+4s-overtaking-faster-turn-left+2s-overtaking-left-turn-left": {
+     "failed": 131,
+     "drones": 1440,
+     "trip": 0.9887102292165583,
+     "allowed": true
+    },
+    "2s-side-slower-descend+4s-head-on-slower-descend+2s-side-faster-shift-right+2s-head-on-higher-climb+4s-head-on-faster-shift-right": {
+     "failed": 172,
+     "drones": 1440,
+     "trip": 0.9905886379192335,
+     "allowed": true
+    },
+    "4s-any-right-climb+2s-overtaking-lower-descend+2s-side-left-slow+2s-overtaking-right-stop": {
+     "failed": 172,
+     "drones": 1440,
+     "trip": 0.9958868894601542,
+     "allowed": true
+    }
+   }
+  },
+  {
+   "seeds": [
+    20061,
+    20111
+   ],
+   "none": {
+    "failed": 708,
+    "drones": 2448,
+    "trip": 1.0,
+    "allowed": true
+   },
+   "scores": {
+    "2s-any-lower-descend+2s-overtaking-left-shift-right+2s-any-higher-shift-right+4s-side-right-climb": {
+     "failed": 75,
+     "drones": 2448,
+     "trip": 0.997415130105118,
+     "allowed": true
+    },
+    "2s-any-lower-descend+always-both-shift-right+2s-any-left-slow+4s-side-higher-turn-right": {
+     "failed": 85,
+     "drones": 2448,
+     "trip": 1.066873491899345,
+     "allowed": true
+    },
+    "always-both-bands+2s-overtaking-left-turn-right+4s-side-higher-stop+2s-any-right-climb+4s-overtaking-higher-slow": {
+     "failed": 109,
+     "drones": 2448,
+     "trip": 1.0315898498187468,
+     "allowed": true
+    },
+    "4s-overtaking-faster-slow+4s-any-lower-descend": {
+     "failed": 128,
+     "drones": 2448,
+     "trip": 1.0294675168016543,
+     "allowed": true
+    },
+    "2s-any-lower-descend+4s-side-faster-stop+2s-any-faster-slow+4s-any-right-turn-right+2s-side-higher-shift-right": {
+     "failed": 129,
+     "drones": 2448,
+     "trip": 1.031800898721051,
+     "allowed": true
+    },
+    "4s-side-faster-descend+4s-any-slower-descend+4s-head-on-lower-turn-left+2s-any-faster-climb+2s-side-left-descend": {
+     "failed": 188,
+     "drones": 2448,
+     "trip": 0.9948168624740842,
+     "allowed": true
+    }
+   }
+  },
+  {
+   "seeds": [
+    20112,
+    20202
+   ],
+   "none": {
+    "failed": 1243,
+    "drones": 4368,
+    "trip": 1.0,
+    "allowed": true
+   },
+   "scores": {
+    "2s-any-lower-descend+always-both-shift-right+2s-any-left-slow+4s-side-higher-turn-right": {
+     "failed": 184,
+     "drones": 4368,
+     "trip": 1.0702592087312415,
+     "allowed": true
+    },
+    "always-both-bands+2s-overtaking-left-turn-right+4s-side-higher-stop+2s-any-right-climb+4s-overtaking-higher-slow": {
+     "failed": 191,
+     "drones": 4368,
+     "trip": 1.02782994707188,
+     "allowed": true
+    },
+    "2s-any-lower-descend+2s-overtaking-left-shift-right+2s-any-higher-shift-right+4s-side-right-climb": {
+     "failed": 197,
+     "drones": 4368,
+     "trip": 0.9941959713212701,
+     "allowed": true
+    }
+   }
+  },
+  {
+   "seeds": [
+    20203,
+    20325
+   ],
+   "none": {
+    "failed": 1634,
+    "drones": 5904,
+    "trip": 1.0,
+    "allowed": true
+   },
+   "scores": {
+    "always-both-bands+2s-overtaking-left-turn-right+4s-side-higher-stop+2s-any-right-climb+4s-overtaking-higher-slow": {
+     "failed": 233,
+     "drones": 5904,
+     "trip": 1.0254208175884576,
+     "allowed": true
+    },
+    "2s-any-lower-descend+always-both-shift-right+2s-any-left-slow+4s-side-higher-turn-right": {
+     "failed": 254,
+     "drones": 5904,
+     "trip": 1.0629731589814178,
+     "allowed": true
+    }
+   }
+  }
+ ]
+}

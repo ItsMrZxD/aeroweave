@@ -59,6 +59,12 @@ lag in every physics tick, and the height sensors' keyed draws. In the last row
 `motor_weak` has strength 0.8 on model 3 (0.5 on models 1 and 2): at 0.5 a 3D
 drone has no thrust to spare, and in this bench some end up on the ground.
 
+### Model 4 (rotors)
+
+Engine 0.4.0, 100 drones in still air, paired with model 3 in the same run: a step costs
+**2.85 times** as much as on model 3 (5 to 95 %: 2.81 to 2.93). With turbulence it is 3.2 times. The
+extra time is four substeps a tick, each with its rotors, attitude control and contact.
+
 ## Whole runs (wall seconds per simulated second)
 
 `run()` with a Python controller, C++ engine, 50 Hz, neighbour sensor on (range

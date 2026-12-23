@@ -1,0 +1,30 @@
+{
+  "format": "aeroweave-fence-certificate-1",
+  "assumptions": [
+    "Engine model 2, a velocity drone, with the tick, response time, drag, max_accel and max_speed below; n ticks per control step.",
+    "The motor is at full strength and there are no faults. Nothing else pushes or stops the drone (no contacts, empty battery or ground link).",
+    "The wind vector is never longer than W. It may change at every tick.",
+    "The position reading is within E and the velocity reading within Ev of the truth, per axis, and both are fresh at every control step.",
+    "The drone starts at rest inside the fence, and the fence is at least min_width wide and high. It bounds the drone's centre.",
+    "Each engine tick is within eps of exact arithmetic on velocity and position, and the shield's floating-point error stays below slack."
+  ],
+  "numbers": {
+    "h": "1/200",
+    "tau": "1/5",
+    "d": "1/10",
+    "A": "5",
+    "V": "10",
+    "n": "4",
+    "W": "2",
+    "E": "1/2",
+    "Ev": "1/10",
+    "eps": "1/1000000000",
+    "sqrt2": "707107/500000",
+    "b": "291/125",
+    "B": "707/125",
+    "alpha": "28403/100000",
+    "beta": "3989/100000",
+    "slack": "1/1000000",
+    "min_width": "397/20"
+  }
+}

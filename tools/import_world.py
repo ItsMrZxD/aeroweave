@@ -1,4 +1,4 @@
-"""Import a 3D model or a floor plan as a world file (docs/p2-spec.md, P2c).
+"""Import a 3D model or a floor plan as a world file (docs/guide.md).
 
     python tools/import_world.py building.obj -o worlds/building.json --cell 0.5
     python tools/import_world.py plan.png -o worlds/plan.json --pixel-size 0.25 \

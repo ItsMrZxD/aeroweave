@@ -1,4 +1,4 @@
-"""Blind-spot search for the defender (docs/p4f-spec.md, P4f)."""
+"""Blind-spot search for the defender (docs/guide.md)."""
 
 import copy
 import pathlib

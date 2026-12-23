@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AEROWEAVE engine in the browser</title>
+<style>
+  body { font-family: sans-serif; max-width: 60em; margin: 2em auto; padding: 0 1em; }
+  table { border-collapse: collapse; font-family: monospace; font-size: 0.85em; }
+  td, th { border: 1px solid #bbb; padding: 0.15em 0.6em; text-align: left; }
+  pre { white-space: pre-wrap; word-break: break-all; }
+</style>
+</head>
+<body>
+<h1>AEROWEAVE engine in the browser</h1>
+<p id="status">Running. The page does not react until it is finished.</p>
+
+<h2>20 drones in 3D</h2>
+<p id="drones"></p>
+
+<h2>A broken scenario</h2>
+<div id="broken"></div>
+
+<h2>Snapshot, restore and no wind</h2>
+<p id="snapshot"></p>
+
+<h2>Flight hashes</h2>
+<p>One hash of the true state per flight. check.py compares all of them with a native build.</p>
+<div id="flights"></div>
+
+<h2>All results</h2>
+<details><summary>JSON</summary><pre id="results"></pre></details>
+<pre id="commands" hidden></pre>
+
+<script type="module">
+import { AW, loadEngine, packCommands } from "./engine.js";
+
+const REPEATS = 7;  // timed flights; the median counts
+const options = new URLSearchParams(location.search);
+
+// check.py reads the page as soon as it has loaded. This image keeps it loading
+// until the run is over: its server answers "hold" only after "release".
+if (options.has("hold")) {
+  const image = new Image();
+  image.src = "hold";
+  image.hidden = true;
+  document.body.append(image);
+}
+
+const results = {};
+const show = (id, text) => {
+  const line = document.createElement("p");
+  line.textContent = text;
+  document.getElementById(id).append(line);
+};
+
+async function fetchText(path) {
+  const response = await fetch(path);
+  if (!response.ok) throw new Error(`cannot load ${path}: ${response.status}`);
+  return response.text();
+}
+
+// One of the C++ programs of Test 1, compiled like any command line program.
+async function runProgram(name, args = []) {
+  const { default: create } = await import(`./${name}.mjs`);
+  const out = [];
+  const errors = [];
+  let status = null;
+  await create({
+    arguments: args,
+    print: (line) => out.push(line),
+    printErr: (line) => errors.push(line),
+    onExit: (code) => { status = code; },
+  });
+  if (status !== 0) throw new Error(`${name} ended with ${status}: ${errors.join("; ")}`);
+  return JSON.parse(out.join("\n"));
+}
+
+function join(parts) {
+  const all = new Uint8Array(parts.reduce((sum, p) => sum + p.length, 0));
+  let at = 0;
+  for (const p of parts) { all.set(p, at); at += p.length; }
+  return all;
+}
+
+const same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+
+function base64(bytes) {
+  let text = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    text += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(text);
+}
+
+const median = (list) => {
+  const s = [...list].sort((a, b) => a - b);
+  return (s[(s.length - 1) >> 1] + s[s.length >> 1]) / 2;
+};
+
+async function flightHashes() {
+  results.flights = {};
+  results.functions = {};
+  for (const build of ["portable", "standard"]) {
+    results.flights[build] = await runProgram(`flights_${build}`, ["/scenarios"]);
+    results.functions[build] = await runProgram(`fingerprint_${build}`);
+  }
+  if (options.has("bench")) {
+    results.speed = await runProgram("fingerprint_portable", ["bench"]);
+  }
+  const table = document.createElement("table");
+  table.innerHTML = "<tr><th>flight</th><th>portable engine</th><th>standard engine</th></tr>";
+  for (const [name, hashes] of Object.entries(results.flights.portable)) {
+    const row = table.insertRow();
+    for (const cell of [name, hashes.truth, results.flights.standard[name].truth]) {
+      row.insertCell().textContent = cell;
+    }
+  }
+  document.getElementById("flights").append(table);
+}
+
+// Simple commands: each drone cruises on a height of its own, so that the two
+// groups pass above and below each other, and goes to its goal height when near.
+function commandsFor(state, goals) {
+  return state.map((s) => {
+    const goal = goals[s.drone_id];
+    const dx = goal.x - s.x;
+    const dy = goal.y - s.y;
+    const far = Math.sqrt(dx * dx + dy * dy);
+    const speed = Math.min(4, far) / (far || 1);
+    const height = far > 4 ? 1 + 0.9 * s.drone_id : goal.z;
+    return {
+      drone_id: s.drone_id,
+      kind: AW.AW_CMD_VELOCITY3,
+      a: speed * dx,
+      b: speed * dy,
+      c: Math.max(-2, Math.min(2, height - s.z)),
+    };
+  });
+}
+
+async function twentyDrones(engine) {
+  const text = await fetchText("scenarios/3d/crossing-3d.json");
+  const goals = {};
+  for (const w of JSON.parse(text).mission.waypoints) goals[w.drone] = w;
+
+  // Fly once to find the commands, then time the same flight without the
+  // JavaScript that made them.
+  const frames = [];
+  let world = engine.create(text, 1);
+  const drones = world.drones;
+  const model = world.model;
+  let reached = 0;
+  let collisions = 0;
+  while (!world.done && frames.length < 4000) {
+    const commands = commandsFor(world.truth3(), goals);
+    frames.push(packCommands(commands));
+    world.step3(commands);
+    for (const e of world.events()) {
+      if (e.type === AW.AW_EV_GOAL_REACHED) reached += 1;
+      if (e.type === AW.AW_EV_COLLISION) collisions += 1;
+    }
+  }
+  const seconds = world.time;
+  const final = world.truth3Bytes();
+  const flying = world.truth3().filter((s) => s.status === AW.AW_DRONE_ACTIVE).length;
+  world.destroy();
+
+  const all = join(frames);
+  const stride = frames[0].length;
+  const commands = engine.upload(all);
+  const milliseconds = [];
+  let identical = true;
+  for (let repeat = 0; repeat < REPEATS; ++repeat) {
+    world = engine.create(text, 1);
+    const start = performance.now();
+    for (let k = 0; k < frames.length; ++k) {
+      world.step3At(commands + k * stride, drones);
+      world.fetch("aw_truth3", "aw_state3");
+      world.fetch("aw_observations3", "aw_obs3");
+    }
+    milliseconds.push(performance.now() - start);
+    identical = identical && same(world.truth3Bytes(), final);
+    world.destroy();
+  }
+  engine.free(commands);
+  const wall = median(milliseconds);
+  results.drones = {
+    scenario: "3d/crossing-3d.json", seed: 1, model, drones, steps: frames.length,
+    simulated_s: seconds, goals_reached: reached, collisions, still_flying: flying,
+    repeats_ms: milliseconds, median_ms: wall, times_real_time: seconds / (wall / 1000),
+    repeats_identical: identical, final_truth: base64(final),
+  };
+  // For check.py: the native engine flies the very same commands.
+  document.getElementById("commands").textContent = base64(all);
+  show("drones", `${drones} drones, ${frames.length} steps, ${seconds.toFixed(2)} s of flight `
+    + `computed in ${wall.toFixed(1)} ms (median of ${REPEATS}): `
+    + `${(seconds / (wall / 1000)).toFixed(0)} times faster than real time. `
+    + `${reached} goals reached, ${collisions} collision events.`);
+}
+
+async function brokenScenarios(engine) {
+  const good = await fetchText("scenarios/3d/crossing-3d.json");
+  const cases = {
+    "a drone of a type that does not exist":
+      good.replace(/"id": 3, "type": "quad"/, '"id": 3, "type": "quod"'),
+    "a file cut off in the middle": good.slice(0, 200),
+  };
+  results.broken = [];
+  for (const [what, text] of Object.entries(cases)) {
+    let message = null;
+    try {
+      engine.create(text, 1).destroy();
+    } catch (error) {
+      if (error.name !== "EngineError") throw error;
+      message = error.message;
+    }
+    results.broken.push({ what, text, message });
+    show("broken", `${what}: ${message ?? "was accepted"}`);
+  }
+  // The page and the engine live on. So does a world after a refused command.
+  const world = engine.create(good, 1);
+  let refused = null;
+  try {
+    world.step3([{ drone_id: 999, kind: AW.AW_CMD_VELOCITY3, a: 1 }]);
+  } catch (error) {
+    if (error.name !== "EngineError") throw error;
+    refused = error.message;
+  }
+  world.step3([]);
+  results.after_broken = { drones: world.drones, time: world.time, refused_command: refused };
+  show("broken", `A command for an unknown drone: ${refused}`);
+  show("broken", `A good world afterwards: ${world.drones} drones, stepped to ${world.time} s.`);
+  world.destroy();
+}
+
+async function snapshots(engine) {
+  const text = await fetchText("scenarios/windy-crossing.json");
+  let world = engine.create(text, 7);
+  const commands = Array.from({ length: world.drones }, (_, id) => (
+    { drone_id: id, kind: AW.AW_CMD_VELOCITY, a: id < 10 ? 3 : -3, b: 0 }));
+  for (let k = 0; k < 100; ++k) world.step(commands);
+  world.events();
+  const snapshot = world.snapshot();
+
+  // Everything the engine says, every step, as bytes.
+  const fly = () => {
+    const parts = [];
+    for (let k = 0; k < 200; ++k) {
+      world.step(commands);
+      parts.push(world.truthBytes(), world.observationsBytes(),
+        new TextEncoder().encode(JSON.stringify(world.events())));
+    }
+    return { bytes: join(parts), end: world.truth() };
+  };
+  const first = fly();
+  world.restore(snapshot);
+  const again = fly();
+  world.destroy();
+  world = engine.create(text, 7);  // a new world takes the snapshot too
+  world.restore(snapshot);
+  const fresh = fly();
+  world.restore(snapshot);
+  world.override(AW.AW_OVR_NO_WIND);
+  const calm = fly();
+  world.destroy();
+
+  const apart = Math.max(...first.end.map((s, i) =>
+    Math.hypot(s.x - calm.end[i].x, s.y - calm.end[i].y)));
+  results.snapshot = {
+    snapshot_bytes: snapshot.length, compared_bytes: first.bytes.length,
+    refly_same: same(first.bytes, again.bytes),
+    new_world_same: same(first.bytes, fresh.bytes),
+    no_wind_differs: !same(first.bytes, calm.bytes),
+    no_wind_largest_offset_m: apart,
+  };
+  show("snapshot", `Restore and refly gave ${results.snapshot.refly_same ? "the same" : "DIFFERENT"} `
+    + `bytes (${first.bytes.length} compared), in a new world `
+    + `${results.snapshot.new_world_same ? "too" : "NOT"}. With the wind overridden the drones `
+    + `ended up to ${apart.toFixed(2)} m elsewhere.`);
+}
+
+try {
+  const engine = await loadEngine();
+  results.engine = { version: engine.version, api: engine.apiVersion, build: engine.buildInfo };
+  results.browser = navigator.userAgent;
+  await twentyDrones(engine);
+  await brokenScenarios(engine);
+  await snapshots(engine);
+  await flightHashes();
+  document.title = "done";
+  document.getElementById("status").textContent = "Done.";
+} catch (error) {
+  results.error = String(error.stack || error);
+  document.title = "failed";
+  document.getElementById("status").textContent = `Failed: ${error.message || error}`;
+}
+document.getElementById("results").textContent = JSON.stringify(results);
+if (options.has("hold")) await fetch("release", { method: "POST" });
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-"""Score a recorded defense run and aggregate seed-paired results (docs/p4e-spec.md,
+"""Score a recorded defense run and aggregate seed-paired results (docs/guide.md,
 P4e).
 
 Pure readers of a run folder: they produce the defense metric bundle for one run and
@@ -214,7 +214,7 @@ def defense_metrics(run_folder) -> dict:
         # Conditional: the mean over intruders that WERE tagged (untagged ones are
         # censored, not counted), so it is only meaningful read next to tagged_rate --
         # a defender that tags 10% of intruders quickly must not look better than one
-        # that tags 90% slowly (review 2, docs/review-2-response.md C4).
+        # that tags 90% slowly.
         "time_to_tag": _mean([tag["t"] for tag in tags if "t" in tag]),
         "misses": misses,
         "ghosts": ghosts,
@@ -229,7 +229,7 @@ def defense_metrics(run_folder) -> dict:
 
 def aggregate(runs_by_seed) -> dict:
     """{seed: metrics_dict} -> {metric: summary}. Booleans get a rate_summary, numeric
-    metrics a mean_summary; every metric stays in the bundle (P47)."""
+    metrics a mean_summary; every metric stays in the bundle."""
     runs = list(runs_by_seed.values())
     out = {m: rate_summary([r.get(m) for r in runs]) for m in _BOOL_METRICS}
     out.update({m: mean_summary([r.get(m) for r in runs]) for m in _NUMERIC_METRICS})
@@ -259,7 +259,7 @@ def reference_check(summaries, bounds) -> dict:
 
     The scenario hashes guard the benchmark against *change* (any engine edit breaks
     them), but not against a behaviour getting *worse* within an unchanged scene; this
-    does (review 2, docs/review-2-response.md C8). summaries: {metric: mean_summary}
+    does. summaries: {metric: mean_summary}
     from aggregate(). bounds: {metric: {"min": lo, "max": hi}} (either key optional).
     Returns {metric: {"mean", "min", "max", "ok"}} for each bounded metric; ok is False
     when the mean is missing or outside [min, max]."""

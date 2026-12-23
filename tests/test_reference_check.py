@@ -1,4 +1,4 @@
-"""Unit test of defense_metrics.reference_check, the C8 regression guard (review 2, docs/review-2-response.md C8)."""
+"""Unit test of defense_metrics.reference_check, the C8 regression guard."""
 import pathlib, sys, unittest
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "python"))

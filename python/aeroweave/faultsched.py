@@ -1,8 +1,8 @@
-"""Fault and disturbance schedules (docs/p5-spec.md, P5b).
+"""Fault and disturbance schedules (docs/guide.md).
 
 A FaultSchedule is a declarative, seeded, hashable form of v1's fault machinery.
 It adds no engine behaviour: apply() writes it into an ordinary scenario as
-"faults" (docs/m4-spec.md), "wind" and "radio_zones", and the engine does the rest.
+"faults" (docs/design.md), "wind" and "radio_zones", and the engine does the rest.
 
     schedule = FaultSchedule(
         faults=[fault("gps_dropout", 0, at=[2.0, 6.0], duration=1.5),

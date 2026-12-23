@@ -1,5 +1,5 @@
 // M3 tests: turn drones, collisions, neighbours, radio, snapshots, grid.
-// Rules under test: docs/m3-spec.md sections 1 and 2.
+// Rules under test: docs/design.md.
 #include <algorithm>
 #include <cmath>
 #include <cstring>

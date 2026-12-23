@@ -1,4 +1,4 @@
-"""The model 3 IMU (docs/p3-spec.md, P3b): acceleration and turn rates measured in
+"""The model 3 IMU (docs/guide.md): acceleration and turn rates measured in
 the engine, opt-in per drone type ("imu": true). Proof: with no noise the readings
 match a finite difference of the true velocity and the heading / tilt change over a
 step; a drone type without an IMU, and models 1 and 2, are untouched."""

@@ -1,4 +1,4 @@
-"""Proof of falsification search and minimal counter-example (docs/p5-spec.md, P5c).
+"""Proof of falsification search and minimal counter-example (docs/guide.md).
 
     python examples/falsify_proof.py [--search-seeds N] [--workers N] [--out DIR]
 

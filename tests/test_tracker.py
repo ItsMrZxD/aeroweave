@@ -1,4 +1,4 @@
-"""The tracker (docs/p4c-spec.md, P4c)."""
+"""The tracker (docs/guide.md)."""
 
 import itertools
 import math

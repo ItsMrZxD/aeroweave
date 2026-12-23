@@ -1,0 +1,3136 @@
+{
+ "when": "2026-12-22T01:04:17-06:00",
+ "book": "4s-any-lower-descend+always-both-bands+4s-any-faster-climb",
+ "flights": 8940,
+ "levels": {
+  "open": 3,
+  "low": 3,
+  "streets": 2,
+  "roundabout": 3,
+  "corridor": 3
+ },
+ "screen": {
+  "none": {
+   "failed": 60,
+   "drones": 192,
+   "trip": 1.0,
+   "allowed": true
+  },
+  "2s-any-right-slow": {
+   "failed": 52,
+   "drones": 192,
+   "trip": 1.208645336963921,
+   "allowed": false
+  },
+  "2s-any-right-stop": {
+   "failed": 43,
+   "drones": 192,
+   "trip": 1.5542148483324956,
+   "allowed": false
+  },
+  "2s-any-right-climb": {
+   "failed": 37,
+   "drones": 192,
+   "trip": 0.9836623553437712,
+   "allowed": true
+  },
+  "2s-any-right-descend": {
+   "failed": 22,
+   "drones": 192,
+   "trip": 0.9892160219103047,
+   "allowed": true
+  },
+  "2s-any-right-turn-right": {
+   "failed": 51,
+   "drones": 192,
+   "trip": 1.049029799029799,
+   "allowed": true
+  },
+  "2s-any-right-turn-left": {
+   "failed": 36,
+   "drones": 192,
+   "trip": 1.035955435516543,
+   "allowed": true
+  },
+  "2s-any-right-shift-right": {
+   "failed": 55,
+   "drones": 192,
+   "trip": 1.0269896193771626,
+   "allowed": true
+  },
+  "2s-any-left-slow": {
+   "failed": 51,
+   "drones": 192,
+   "trip": 1.2307692307692306,
+   "allowed": false
+  },
+  "2s-any-left-stop": {
+   "failed": 45,
+   "drones": 192,
+   "trip": 1.7120473537604457,
+   "allowed": false
+  },
+  "2s-any-left-climb": {
+   "failed": 28,
+   "drones": 192,
+   "trip": 0.970265247508025,
+   "allowed": true
+  },
+  "2s-any-left-descend": {
+   "failed": 28,
+   "drones": 192,
+   "trip": 0.978216473791695,
+   "allowed": true
+  },
+  "2s-any-left-turn-right": {
+   "failed": 39,
+   "drones": 192,
+   "trip": 1.0446189541317152,
+   "allowed": true
+  },
+  "2s-any-left-turn-left": {
+   "failed": 53,
+   "drones": 192,
+   "trip": 1.0778203342618384,
+   "allowed": true
+  },
+  "2s-any-left-shift-right": {
+   "failed": 46,
+   "drones": 192,
+   "trip": 1.0119821978774393,
+   "allowed": true
+  },
+  "2s-any-lower-slow": {
+   "failed": 53,
+   "drones": 192,
+   "trip": 1.1878767582049565,
+   "allowed": false
+  },
+  "2s-any-lower-stop": {
+   "failed": 42,
+   "drones": 192,
+   "trip": 1.4019846796657383,
+   "allowed": false
+  },
+  "2s-any-lower-descend": {
+   "failed": 12,
+   "drones": 192,
+   "trip": 0.9705587152893944,
+   "allowed": true
+  },
+  "2s-any-lower-turn-right": {
+   "failed": 49,
+   "drones": 192,
+   "trip": 1.0272167066073263,
+   "allowed": true
+  },
+  "2s-any-lower-turn-left": {
+   "failed": 36,
+   "drones": 192,
+   "trip": 1.0234413965087281,
+   "allowed": true
+  },
+  "2s-any-lower-shift-right": {
+   "failed": 53,
+   "drones": 192,
+   "trip": 1.0206590404644016,
+   "allowed": true
+  },
+  "2s-any-higher-slow": {
+   "failed": 48,
+   "drones": 192,
+   "trip": 1.1983443149180606,
+   "allowed": false
+  },
+  "2s-any-higher-stop": {
+   "failed": 54,
+   "drones": 192,
+   "trip": 1.4476584022038568,
+   "allowed": false
+  },
+  "2s-any-higher-climb": {
+   "failed": 16,
+   "drones": 192,
+   "trip": 0.9802586793737237,
+   "allowed": true
+  },
+  "2s-any-higher-turn-right": {
+   "failed": 44,
+   "drones": 192,
+   "trip": 1.0810906515580738,
+   "allowed": true
+  },
+  "2s-any-higher-turn-left": {
+   "failed": 37,
+   "drones": 192,
+   "trip": 1.0576124567474048,
+   "allowed": true
+  },
+  "2s-any-higher-shift-right": {
+   "failed": 55,
+   "drones": 192,
+   "trip": 1.0182799442896935,
+   "allowed": true
+  },
+  "2s-any-slower-slow": {
+   "failed": 62,
+   "drones": 192,
+   "trip": 1.1368277739959156,
+   "allowed": true
+  },
+  "2s-any-slower-stop": {
+   "failed": 52,
+   "drones": 192,
+   "trip": 1.3109504132231407,
+   "allowed": false
+  },
+  "2s-any-slower-climb": {
+   "failed": 28,
+   "drones": 192,
+   "trip": 0.9972183588317106,
+   "allowed": true
+  },
+  "2s-any-slower-descend": {
+   "failed": 24,
+   "drones": 192,
+   "trip": 0.9883426254434872,
+   "allowed": true
+  },
+  "2s-any-slower-turn-right": {
+   "failed": 42,
+   "drones": 192,
+   "trip": 1.0312552796080419,
+   "allowed": true
+  },
+  "2s-any-slower-turn-left": {
+   "failed": 39,
+   "drones": 192,
+   "trip": 1.0234159779614325,
+   "allowed": true
+  },
+  "2s-any-slower-shift-right": {
+   "failed": 42,
+   "drones": 192,
+   "trip": 1.012396694214876,
+   "allowed": true
+  },
+  "2s-any-faster-slow": {
+   "failed": 49,
+   "drones": 192,
+   "trip": 1.2738509749303621,
+   "allowed": false
+  },
+  "2s-any-faster-stop": {
+   "failed": 43,
+   "drones": 192,
+   "trip": 1.5672714823690517,
+   "allowed": false
+  },
+  "2s-any-faster-climb": {
+   "failed": 24,
+   "drones": 192,
+   "trip": 0.9692515627639805,
+   "allowed": true
+  },
+  "2s-any-faster-descend": {
+   "failed": 22,
+   "drones": 192,
+   "trip": 0.9715099715099714,
+   "allowed": true
+  },
+  "2s-any-faster-turn-right": {
+   "failed": 34,
+   "drones": 192,
+   "trip": 1.067431597528685,
+   "allowed": true
+  },
+  "2s-any-faster-turn-left": {
+   "failed": 47,
+   "drones": 192,
+   "trip": 1.0730180806675937,
+   "allowed": true
+  },
+  "2s-any-faster-shift-right": {
+   "failed": 56,
+   "drones": 192,
+   "trip": 1.0176991150442478,
+   "allowed": true
+  },
+  "2s-any-both-slow": {
+   "failed": 46,
+   "drones": 192,
+   "trip": 1.4356060606060606,
+   "allowed": false
+  },
+  "2s-any-both-stop": {
+   "failed": 26,
+   "drones": 192,
+   "trip": 2.243741307371349,
+   "allowed": false
+  },
+  "2s-any-both-turn-right": {
+   "failed": 45,
+   "drones": 192,
+   "trip": 1.08199860724234,
+   "allowed": true
+  },
+  "2s-any-both-turn-left": {
+   "failed": 43,
+   "drones": 192,
+   "trip": 1.1108764519535375,
+   "allowed": true
+  },
+  "2s-any-both-shift-right": {
+   "failed": 52,
+   "drones": 192,
+   "trip": 1.0411867364746945,
+   "allowed": true
+  },
+  "2s-head-on-lower-slow": {
+   "failed": 57,
+   "drones": 192,
+   "trip": 1.1544220055710308,
+   "allowed": false
+  },
+  "2s-head-on-lower-stop": {
+   "failed": 54,
+   "drones": 192,
+   "trip": 1.2079767203012666,
+   "allowed": false
+  },
+  "2s-head-on-lower-descend": {
+   "failed": 19,
+   "drones": 192,
+   "trip": 0.9681314994968132,
+   "allowed": true
+  },
+  "2s-head-on-lower-turn-right": {
+   "failed": 47,
+   "drones": 192,
+   "trip": 1.0038474406155906,
+   "allowed": true
+  },
+  "2s-head-on-lower-turn-left": {
+   "failed": 40,
+   "drones": 192,
+   "trip": 1.0253824756606396,
+   "allowed": true
+  },
+  "2s-head-on-lower-shift-right": {
+   "failed": 60,
+   "drones": 192,
+   "trip": 1.0017470300489169,
+   "allowed": true
+  },
+  "2s-head-on-higher-slow": {
+   "failed": 57,
+   "drones": 192,
+   "trip": 1.0932572962093259,
+   "allowed": true
+  },
+  "2s-head-on-higher-stop": {
+   "failed": 52,
+   "drones": 192,
+   "trip": 1.1754444817175445,
+   "allowed": false
+  },
+  "2s-head-on-higher-climb": {
+   "failed": 14,
+   "drones": 192,
+   "trip": 0.9986306059568641,
+   "allowed": true
+  },
+  "2s-head-on-higher-turn-right": {
+   "failed": 28,
+   "drones": 192,
+   "trip": 1.0306834030683403,
+   "allowed": true
+  },
+  "2s-head-on-higher-turn-left": {
+   "failed": 44,
+   "drones": 192,
+   "trip": 1.0180150125104253,
+   "allowed": true
+  },
+  "2s-head-on-higher-shift-right": {
+   "failed": 63,
+   "drones": 192,
+   "trip": 1.0226638772663876,
+   "allowed": true
+  },
+  "2s-head-on-slower-slow": {
+   "failed": 58,
+   "drones": 192,
+   "trip": 1.0761489433076148,
+   "allowed": true
+  },
+  "2s-head-on-slower-stop": {
+   "failed": 52,
+   "drones": 192,
+   "trip": 1.159677960415968,
+   "allowed": false
+  },
+  "2s-head-on-slower-climb": {
+   "failed": 28,
+   "drones": 192,
+   "trip": 0.9989539748953975,
+   "allowed": true
+  },
+  "2s-head-on-slower-descend": {
+   "failed": 24,
+   "drones": 192,
+   "trip": 1.002722940776038,
+   "allowed": true
+  },
+  "2s-head-on-slower-turn-right": {
+   "failed": 36,
+   "drones": 192,
+   "trip": 1.0294220055710306,
+   "allowed": true
+  },
+  "2s-head-on-slower-turn-left": {
+   "failed": 33,
+   "drones": 192,
+   "trip": 1.0206611570247934,
+   "allowed": true
+  },
+  "2s-head-on-slower-shift-right": {
+   "failed": 43,
+   "drones": 192,
+   "trip": 0.9948347107438017,
+   "allowed": true
+  },
+  "2s-head-on-faster-slow": {
+   "failed": 61,
+   "drones": 192,
+   "trip": 1.1646005509641875,
+   "allowed": false
+  },
+  "2s-head-on-faster-stop": {
+   "failed": 58,
+   "drones": 192,
+   "trip": 1.1698081734778982,
+   "allowed": false
+  },
+  "2s-head-on-faster-climb": {
+   "failed": 35,
+   "drones": 192,
+   "trip": 0.994931576279777,
+   "allowed": true
+  },
+  "2s-head-on-faster-descend": {
+   "failed": 34,
+   "drones": 192,
+   "trip": 0.9857045609257999,
+   "allowed": true
+  },
+  "2s-head-on-faster-turn-right": {
+   "failed": 38,
+   "drones": 192,
+   "trip": 1.0344290657439448,
+   "allowed": true
+  },
+  "2s-head-on-faster-turn-left": {
+   "failed": 32,
+   "drones": 192,
+   "trip": 1.0127367186190714,
+   "allowed": true
+  },
+  "2s-head-on-faster-shift-right": {
+   "failed": 58,
+   "drones": 192,
+   "trip": 0.9986484203412739,
+   "allowed": true
+  },
+  "2s-head-on-both-slow": {
+   "failed": 42,
+   "drones": 192,
+   "trip": 1.2271049983227105,
+   "allowed": false
+  },
+  "2s-head-on-both-stop": {
+   "failed": 31,
+   "drones": 192,
+   "trip": 1.6129874651810587,
+   "allowed": false
+  },
+  "2s-head-on-both-turn-right": {
+   "failed": 32,
+   "drones": 192,
+   "trip": 1.039339655778012,
+   "allowed": true
+  },
+  "2s-head-on-both-turn-left": {
+   "failed": 30,
+   "drones": 192,
+   "trip": 1.034435261707989,
+   "allowed": true
+  },
+  "2s-head-on-both-shift-right": {
+   "failed": 55,
+   "drones": 192,
+   "trip": 1.007940530495016,
+   "allowed": true
+  },
+  "2s-side-right-slow": {
+   "failed": 59,
+   "drones": 192,
+   "trip": 1.1075561606535058,
+   "allowed": true
+  },
+  "2s-side-right-stop": {
+   "failed": 57,
+   "drones": 192,
+   "trip": 1.1754536117767889,
+   "allowed": false
+  },
+  "2s-side-right-climb": {
+   "failed": 42,
+   "drones": 192,
+   "trip": 0.9931129476584022,
+   "allowed": true
+  },
+  "2s-side-right-descend": {
+   "failed": 50,
+   "drones": 192,
+   "trip": 0.9864772338240327,
+   "allowed": true
+  },
+  "2s-side-right-turn-right": {
+   "failed": 50,
+   "drones": 192,
+   "trip": 0.9986592927769399,
+   "allowed": true
+  },
+  "2s-side-right-turn-left": {
+   "failed": 43,
+   "drones": 192,
+   "trip": 1.047071129707113,
+   "allowed": true
+  },
+  "2s-side-right-shift-right": {
+   "failed": 47,
+   "drones": 192,
+   "trip": 1.009461057611083,
+   "allowed": true
+  },
+  "2s-side-left-slow": {
+   "failed": 61,
+   "drones": 192,
+   "trip": 1.13283426183844,
+   "allowed": true
+  },
+  "2s-side-left-stop": {
+   "failed": 58,
+   "drones": 192,
+   "trip": 1.193870523415978,
+   "allowed": false
+  },
+  "2s-side-left-climb": {
+   "failed": 38,
+   "drones": 192,
+   "trip": 0.9788972089857046,
+   "allowed": true
+  },
+  "2s-side-left-descend": {
+   "failed": 49,
+   "drones": 192,
+   "trip": 0.9944367176634215,
+   "allowed": true
+  },
+  "2s-side-left-turn-right": {
+   "failed": 43,
+   "drones": 192,
+   "trip": 1.040215877437326,
+   "allowed": true
+  },
+  "2s-side-left-turn-left": {
+   "failed": 51,
+   "drones": 192,
+   "trip": 1.0423553719008265,
+   "allowed": true
+  },
+  "2s-side-left-shift-right": {
+   "failed": 48,
+   "drones": 192,
+   "trip": 1.019283746556474,
+   "allowed": true
+  },
+  "2s-side-lower-slow": {
+   "failed": 58,
+   "drones": 192,
+   "trip": 1.1048332198774677,
+   "allowed": true
+  },
+  "2s-side-lower-stop": {
+   "failed": 60,
+   "drones": 192,
+   "trip": 1.1672461752433936,
+   "allowed": false
+  },
+  "2s-side-lower-descend": {
+   "failed": 52,
+   "drones": 192,
+   "trip": 0.9916955017301039,
+   "allowed": true
+  },
+  "2s-side-lower-turn-right": {
+   "failed": 53,
+   "drones": 192,
+   "trip": 1.0179063360881542,
+   "allowed": true
+  },
+  "2s-side-lower-turn-left": {
+   "failed": 54,
+   "drones": 192,
+   "trip": 1.047071129707113,
+   "allowed": true
+  },
+  "2s-side-lower-shift-right": {
+   "failed": 45,
+   "drones": 192,
+   "trip": 1.0163376446562287,
+   "allowed": true
+  },
+  "2s-side-higher-slow": {
+   "failed": 57,
+   "drones": 192,
+   "trip": 1.049941344058991,
+   "allowed": true
+  },
+  "2s-side-higher-stop": {
+   "failed": 54,
+   "drones": 192,
+   "trip": 1.1230742896268404,
+   "allowed": true
+  },
+  "2s-side-higher-climb": {
+   "failed": 43,
+   "drones": 192,
+   "trip": 0.9917881682587565,
+   "allowed": true
+  },
+  "2s-side-higher-turn-right": {
+   "failed": 45,
+   "drones": 192,
+   "trip": 1.0292707976720301,
+   "allowed": true
+  },
+  "2s-side-higher-turn-left": {
+   "failed": 48,
+   "drones": 192,
+   "trip": 1.0385813148788927,
+   "allowed": true
+  },
+  "2s-side-higher-shift-right": {
+   "failed": 52,
+   "drones": 192,
+   "trip": 1.0191237830319888,
+   "allowed": true
+  },
+  "2s-side-slower-slow": {
+   "failed": 58,
+   "drones": 192,
+   "trip": 1.0806671204901295,
+   "allowed": true
+  },
+  "2s-side-slower-stop": {
+   "failed": 61,
+   "drones": 192,
+   "trip": 1.1186851211072664,
+   "allowed": true
+  },
+  "2s-side-slower-climb": {
+   "failed": 56,
+   "drones": 192,
+   "trip": 0.9951790633608816,
+   "allowed": true
+  },
+  "2s-side-slower-descend": {
+   "failed": 54,
+   "drones": 192,
+   "trip": 0.9868220983274202,
+   "allowed": true
+  },
+  "2s-side-slower-turn-right": {
+   "failed": 45,
+   "drones": 192,
+   "trip": 1.0146860229574612,
+   "allowed": true
+  },
+  "2s-side-slower-turn-left": {
+   "failed": 54,
+   "drones": 192,
+   "trip": 1.0282033426183845,
+   "allowed": true
+  },
+  "2s-side-slower-shift-right": {
+   "failed": 60,
+   "drones": 192,
+   "trip": 1.0097357440890125,
+   "allowed": true
+  },
+  "2s-side-faster-slow": {
+   "failed": 58,
+   "drones": 192,
+   "trip": 1.136332179930796,
+   "allowed": true
+  },
+  "2s-side-faster-stop": {
+   "failed": 48,
+   "drones": 192,
+   "trip": 1.1647237709072478,
+   "allowed": false
+  },
+  "2s-side-faster-climb": {
+   "failed": 48,
+   "drones": 192,
+   "trip": 0.9861348853132489,
+   "allowed": true
+  },
+  "2s-side-faster-descend": {
+   "failed": 59,
+   "drones": 192,
+   "trip": 0.9725385130609511,
+   "allowed": true
+  },
+  "2s-side-faster-turn-right": {
+   "failed": 56,
+   "drones": 192,
+   "trip": 1.047963322165403,
+   "allowed": true
+  },
+  "2s-side-faster-turn-left": {
+   "failed": 60,
+   "drones": 192,
+   "trip": 1.076135751481415,
+   "allowed": true
+  },
+  "2s-side-faster-shift-right": {
+   "failed": 48,
+   "drones": 192,
+   "trip": 1.0236220472440944,
+   "allowed": true
+  },
+  "2s-side-both-slow": {
+   "failed": 51,
+   "drones": 192,
+   "trip": 1.1721574590302415,
+   "allowed": false
+  },
+  "2s-side-both-stop": {
+   "failed": 39,
+   "drones": 192,
+   "trip": 1.5542531815137306,
+   "allowed": false
+  },
+  "2s-side-both-turn-right": {
+   "failed": 43,
+   "drones": 192,
+   "trip": 1.0441585535465925,
+   "allowed": true
+  },
+  "2s-side-both-turn-left": {
+   "failed": 52,
+   "drones": 192,
+   "trip": 1.0579786302329655,
+   "allowed": true
+  },
+  "2s-side-both-shift-right": {
+   "failed": 50,
+   "drones": 192,
+   "trip": 1.008109477952357,
+   "allowed": true
+  },
+  "2s-overtaking-right-slow": {
+   "failed": 68,
+   "drones": 192,
+   "trip": 1.0254532775453278,
+   "allowed": true
+  },
+  "2s-overtaking-right-stop": {
+   "failed": 59,
+   "drones": 192,
+   "trip": 1.0217391304347825,
+   "allowed": true
+  },
+  "2s-overtaking-right-climb": {
+   "failed": 60,
+   "drones": 192,
+   "trip": 0.9855753102985575,
+   "allowed": true
+  },
+  "2s-overtaking-right-descend": {
+   "failed": 66,
+   "drones": 192,
+   "trip": 1.0072314049586777,
+   "allowed": true
+  },
+  "2s-overtaking-right-turn-right": {
+   "failed": 51,
+   "drones": 192,
+   "trip": 1.0365090403337969,
+   "allowed": true
+  },
+  "2s-overtaking-right-turn-left": {
+   "failed": 52,
+   "drones": 192,
+   "trip": 1.007488087134105,
+   "allowed": true
+  },
+  "2s-overtaking-right-shift-right": {
+   "failed": 46,
+   "drones": 192,
+   "trip": 1.0099862258953167,
+   "allowed": true
+  },
+  "2s-overtaking-left-slow": {
+   "failed": 63,
+   "drones": 192,
+   "trip": 1.0098615916955018,
+   "allowed": true
+  },
+  "2s-overtaking-left-stop": {
+   "failed": 60,
+   "drones": 192,
+   "trip": 1.0243944636678202,
+   "allowed": true
+  },
+  "2s-overtaking-left-climb": {
+   "failed": 65,
+   "drones": 192,
+   "trip": 1.014635806671205,
+   "allowed": true
+  },
+  "2s-overtaking-left-descend": {
+   "failed": 55,
+   "drones": 192,
+   "trip": 0.9850238257317904,
+   "allowed": true
+  },
+  "2s-overtaking-left-turn-right": {
+   "failed": 53,
+   "drones": 192,
+   "trip": 1.0036649214659688,
+   "allowed": true
+  },
+  "2s-overtaking-left-turn-left": {
+   "failed": 58,
+   "drones": 192,
+   "trip": 1.038085255066387,
+   "allowed": true
+  },
+  "2s-overtaking-left-shift-right": {
+   "failed": 54,
+   "drones": 192,
+   "trip": 0.9956369982547993,
+   "allowed": true
+  },
+  "2s-overtaking-lower-slow": {
+   "failed": 64,
+   "drones": 192,
+   "trip": 0.998972954467648,
+   "allowed": true
+  },
+  "2s-overtaking-lower-stop": {
+   "failed": 67,
+   "drones": 192,
+   "trip": 1.0037440435670524,
+   "allowed": true
+  },
+  "2s-overtaking-lower-descend": {
+   "failed": 64,
+   "drones": 192,
+   "trip": 0.9906229068988613,
+   "allowed": true
+  },
+  "2s-overtaking-lower-turn-right": {
+   "failed": 54,
+   "drones": 192,
+   "trip": 1.0003460207612456,
+   "allowed": true
+  },
+  "2s-overtaking-lower-turn-left": {
+   "failed": 59,
+   "drones": 192,
+   "trip": 1.0024221453287196,
+   "allowed": true
+  },
+  "2s-overtaking-lower-shift-right": {
+   "failed": 46,
+   "drones": 192,
+   "trip": 0.9880871341048333,
+   "allowed": true
+  },
+  "2s-overtaking-higher-slow": {
+   "failed": 58,
+   "drones": 192,
+   "trip": 1.0108917631041525,
+   "allowed": true
+  },
+  "2s-overtaking-higher-stop": {
+   "failed": 60,
+   "drones": 192,
+   "trip": 1.0230716253443526,
+   "allowed": true
+  },
+  "2s-overtaking-higher-climb": {
+   "failed": 58,
+   "drones": 192,
+   "trip": 0.9821978774392331,
+   "allowed": true
+  },
+  "2s-overtaking-higher-turn-right": {
+   "failed": 46,
+   "drones": 192,
+   "trip": 1.0025951557093427,
+   "allowed": true
+  },
+  "2s-overtaking-higher-turn-left": {
+   "failed": 43,
+   "drones": 192,
+   "trip": 1.0077715830376752,
+   "allowed": true
+  },
+  "2s-overtaking-higher-shift-right": {
+   "failed": 46,
+   "drones": 192,
+   "trip": 1.0115916955017301,
+   "allowed": true
+  },
+  "2s-overtaking-slower-slow": {
+   "failed": 64,
+   "drones": 192,
+   "trip": 0.9839096199931531,
+   "allowed": true
+  },
+  "2s-overtaking-slower-stop": {
+   "failed": 62,
+   "drones": 192,
+   "trip": 0.9972770592239619,
+   "allowed": true
+  },
+  "2s-overtaking-slower-climb": {
+   "failed": 60,
+   "drones": 192,
+   "trip": 0.9919557566616389,
+   "allowed": true
+  },
+  "2s-overtaking-slower-descend": {
+   "failed": 57,
+   "drones": 192,
+   "trip": 0.9893250688705234,
+   "allowed": true
+  },
+  "2s-overtaking-slower-turn-right": {
+   "failed": 46,
+   "drones": 192,
+   "trip": 1.0356020942408377,
+   "allowed": true
+  },
+  "2s-overtaking-slower-turn-left": {
+   "failed": 59,
+   "drones": 192,
+   "trip": 0.9925424904613251,
+   "allowed": true
+  },
+  "2s-overtaking-slower-shift-right": {
+   "failed": 44,
+   "drones": 192,
+   "trip": 0.997907949790795,
+   "allowed": true
+  },
+  "2s-overtaking-faster-slow": {
+   "failed": 59,
+   "drones": 192,
+   "trip": 1.0265151515151516,
+   "allowed": true
+  },
+  "2s-overtaking-faster-stop": {
+   "failed": 62,
+   "drones": 192,
+   "trip": 1.0275482093663912,
+   "allowed": true
+  },
+  "2s-overtaking-faster-climb": {
+   "failed": 58,
+   "drones": 192,
+   "trip": 1.014635806671205,
+   "allowed": true
+  },
+  "2s-overtaking-faster-descend": {
+   "failed": 60,
+   "drones": 192,
+   "trip": 1.0,
+   "allowed": true
+  },
+  "2s-overtaking-faster-turn-right": {
+   "failed": 58,
+   "drones": 192,
+   "trip": 1.0010330578512396,
+   "allowed": true
+  },
+  "2s-overtaking-faster-turn-left": {
+   "failed": 57,
+   "drones": 192,
+   "trip": 1.013693940431359,
+   "allowed": true
+  },
+  "2s-overtaking-faster-shift-right": {
+   "failed": 48,
+   "drones": 192,
+   "trip": 1.0215679561793907,
+   "allowed": true
+  },
+  "2s-overtaking-both-slow": {
+   "failed": 56,
+   "drones": 192,
+   "trip": 1.0437573914512588,
+   "allowed": true
+  },
+  "2s-overtaking-both-stop": {
+   "failed": 56,
+   "drones": 192,
+   "trip": 1.0504964053406367,
+   "allowed": true
+  },
+  "2s-overtaking-both-turn-right": {
+   "failed": 56,
+   "drones": 192,
+   "trip": 1.0037878787878787,
+   "allowed": true
+  },
+  "2s-overtaking-both-turn-left": {
+   "failed": 56,
+   "drones": 192,
+   "trip": 1.0411297440423655,
+   "allowed": true
+  },
+  "2s-overtaking-both-shift-right": {
+   "failed": 45,
+   "drones": 192,
+   "trip": 1.0278551532033426,
+   "allowed": true
+  },
+  "4s-any-right-slow": {
+   "failed": 49,
+   "drones": 192,
+   "trip": 1.2878892733564014,
+   "allowed": false
+  },
+  "4s-any-right-stop": {
+   "failed": 30,
+   "drones": 192,
+   "trip": 1.9137873196913786,
+   "allowed": false
+  },
+  "4s-any-right-climb": {
+   "failed": 26,
+   "drones": 192,
+   "trip": 0.9876754536117768,
+   "allowed": true
+  },
+  "4s-any-right-descend": {
+   "failed": 36,
+   "drones": 192,
+   "trip": 0.9851928374655647,
+   "allowed": true
+  },
+  "4s-any-right-turn-right": {
+   "failed": 56,
+   "drones": 192,
+   "trip": 1.0698198198198199,
+   "allowed": true
+  },
+  "4s-any-right-turn-left": {
+   "failed": 30,
+   "drones": 192,
+   "trip": 1.0424465240641712,
+   "allowed": true
+  },
+  "4s-any-right-shift-right": {
+   "failed": 55,
+   "drones": 192,
+   "trip": 1.0299860529986054,
+   "allowed": true
+  },
+  "4s-any-left-slow": {
+   "failed": 47,
+   "drones": 192,
+   "trip": 1.2632987621278018,
+   "allowed": false
+  },
+  "4s-any-left-stop": {
+   "failed": 32,
+   "drones": 192,
+   "trip": 1.850918992511913,
+   "allowed": false
+  },
+  "4s-any-left-climb": {
+   "failed": 30,
+   "drones": 192,
+   "trip": 0.9785568413886998,
+   "allowed": true
+  },
+  "4s-any-left-descend": {
+   "failed": 33,
+   "drones": 192,
+   "trip": 0.9728279100972829,
+   "allowed": true
+  },
+  "4s-any-left-turn-right": {
+   "failed": 31,
+   "drones": 192,
+   "trip": 1.0340909090909092,
+   "allowed": true
+  },
+  "4s-any-left-turn-left": {
+   "failed": 49,
+   "drones": 192,
+   "trip": 1.0951276102088168,
+   "allowed": true
+  },
+  "4s-any-left-shift-right": {
+   "failed": 45,
+   "drones": 192,
+   "trip": 1.0246870653685674,
+   "allowed": true
+  },
+  "4s-any-lower-slow": {
+   "failed": 48,
+   "drones": 192,
+   "trip": 1.249229715850736,
+   "allowed": false
+  },
+  "4s-any-lower-stop": {
+   "failed": 36,
+   "drones": 192,
+   "trip": 1.6185121107266436,
+   "allowed": false
+  },
+  "4s-any-lower-descend": {
+   "failed": 6,
+   "drones": 192,
+   "trip": 0.967152673035026,
+   "allowed": true
+  },
+  "4s-any-lower-turn-right": {
+   "failed": 44,
+   "drones": 192,
+   "trip": 1.0306473829201102,
+   "allowed": true
+  },
+  "4s-any-lower-turn-left": {
+   "failed": 43,
+   "drones": 192,
+   "trip": 1.0280748663101604,
+   "allowed": true
+  },
+  "4s-any-lower-shift-right": {
+   "failed": 52,
+   "drones": 192,
+   "trip": 1.0275197798417612,
+   "allowed": true
+  },
+  "4s-any-higher-slow": {
+   "failed": 47,
+   "drones": 192,
+   "trip": 1.2470044505306401,
+   "allowed": false
+  },
+  "4s-any-higher-stop": {
+   "failed": 48,
+   "drones": 192,
+   "trip": 1.6621947024423804,
+   "allowed": false
+  },
+  "4s-any-higher-climb": {
+   "failed": 16,
+   "drones": 192,
+   "trip": 0.9788972089857046,
+   "allowed": true
+  },
+  "4s-any-higher-turn-right": {
+   "failed": 44,
+   "drones": 192,
+   "trip": 1.032009585758302,
+   "allowed": true
+  },
+  "4s-any-higher-turn-left": {
+   "failed": 40,
+   "drones": 192,
+   "trip": 1.049266247379455,
+   "allowed": true
+  },
+  "4s-any-higher-shift-right": {
+   "failed": 49,
+   "drones": 192,
+   "trip": 0.9935330156569095,
+   "allowed": true
+  },
+  "4s-any-slower-slow": {
+   "failed": 51,
+   "drones": 192,
+   "trip": 1.1750865051903114,
+   "allowed": false
+  },
+  "4s-any-slower-stop": {
+   "failed": 44,
+   "drones": 192,
+   "trip": 1.6566804407713498,
+   "allowed": false
+  },
+  "4s-any-slower-climb": {
+   "failed": 30,
+   "drones": 192,
+   "trip": 0.9982566248256625,
+   "allowed": true
+  },
+  "4s-any-slower-descend": {
+   "failed": 18,
+   "drones": 192,
+   "trip": 0.9862462260986247,
+   "allowed": true
+  },
+  "4s-any-slower-turn-right": {
+   "failed": 42,
+   "drones": 192,
+   "trip": 1.0121642169285352,
+   "allowed": true
+  },
+  "4s-any-slower-turn-left": {
+   "failed": 44,
+   "drones": 192,
+   "trip": 1.0,
+   "allowed": true
+  },
+  "4s-any-slower-shift-right": {
+   "failed": 36,
+   "drones": 192,
+   "trip": 1.0167820069204152,
+   "allowed": true
+  },
+  "4s-any-faster-slow": {
+   "failed": 37,
+   "drones": 192,
+   "trip": 1.3123847829730182,
+   "allowed": false
+  },
+  "4s-any-faster-stop": {
+   "failed": 21,
+   "drones": 192,
+   "trip": 1.732796987333105,
+   "allowed": false
+  },
+  "4s-any-faster-climb": {
+   "failed": 20,
+   "drones": 192,
+   "trip": 0.9610868835961087,
+   "allowed": true
+  },
+  "4s-any-faster-descend": {
+   "failed": 19,
+   "drones": 192,
+   "trip": 0.980650542118432,
+   "allowed": true
+  },
+  "4s-any-faster-turn-right": {
+   "failed": 33,
+   "drones": 192,
+   "trip": 1.047768479776848,
+   "allowed": true
+  },
+  "4s-any-faster-turn-left": {
+   "failed": 42,
+   "drones": 192,
+   "trip": 1.0647038685381718,
+   "allowed": true
+  },
+  "4s-any-faster-shift-right": {
+   "failed": 58,
+   "drones": 192,
+   "trip": 1.046768260641093,
+   "allowed": true
+  },
+  "4s-any-both-slow": {
+   "failed": 40,
+   "drones": 192,
+   "trip": 1.5482711400205407,
+   "allowed": false
+  },
+  "4s-any-both-stop": {
+   "failed": 30,
+   "drones": 192,
+   "trip": 2.8550275482093666,
+   "allowed": false
+  },
+  "4s-any-both-turn-right": {
+   "failed": 47,
+   "drones": 192,
+   "trip": 1.15184990355953,
+   "allowed": false
+  },
+  "4s-any-both-turn-left": {
+   "failed": 44,
+   "drones": 192,
+   "trip": 1.1045406546990495,
+   "allowed": true
+  },
+  "4s-any-both-shift-right": {
+   "failed": 49,
+   "drones": 192,
+   "trip": 1.0251117991056071,
+   "allowed": true
+  },
+  "4s-head-on-lower-slow": {
+   "failed": 54,
+   "drones": 192,
+   "trip": 1.169742339832869,
+   "allowed": false
+  },
+  "4s-head-on-lower-stop": {
+   "failed": 49,
+   "drones": 192,
+   "trip": 1.236819057628306,
+   "allowed": false
+  },
+  "4s-head-on-lower-descend": {
+   "failed": 19,
+   "drones": 192,
+   "trip": 0.9681314994968132,
+   "allowed": true
+  },
+  "4s-head-on-lower-turn-right": {
+   "failed": 39,
+   "drones": 192,
+   "trip": 1.0041701417848208,
+   "allowed": true
+  },
+  "4s-head-on-lower-turn-left": {
+   "failed": 40,
+   "drones": 192,
+   "trip": 1.026077885952712,
+   "allowed": true
+  },
+  "4s-head-on-lower-shift-right": {
+   "failed": 51,
+   "drones": 192,
+   "trip": 1.0027855153203342,
+   "allowed": true
+  },
+  "4s-head-on-higher-slow": {
+   "failed": 53,
+   "drones": 192,
+   "trip": 1.0931011386470195,
+   "allowed": true
+  },
+  "4s-head-on-higher-stop": {
+   "failed": 46,
+   "drones": 192,
+   "trip": 1.1788223486115756,
+   "allowed": false
+  },
+  "4s-head-on-higher-climb": {
+   "failed": 12,
+   "drones": 192,
+   "trip": 0.9993192648059905,
+   "allowed": true
+  },
+  "4s-head-on-higher-turn-right": {
+   "failed": 26,
+   "drones": 192,
+   "trip": 1.0225225225225225,
+   "allowed": true
+  },
+  "4s-head-on-higher-turn-left": {
+   "failed": 38,
+   "drones": 192,
+   "trip": 1.0184538653366582,
+   "allowed": true
+  },
+  "4s-head-on-higher-shift-right": {
+   "failed": 62,
+   "drones": 192,
+   "trip": 1.0226638772663876,
+   "allowed": true
+  },
+  "4s-head-on-slower-slow": {
+   "failed": 50,
+   "drones": 192,
+   "trip": 1.08271935699933,
+   "allowed": true
+  },
+  "4s-head-on-slower-stop": {
+   "failed": 54,
+   "drones": 192,
+   "trip": 1.1947963026360837,
+   "allowed": false
+  },
+  "4s-head-on-slower-climb": {
+   "failed": 28,
+   "drones": 192,
+   "trip": 0.9992993519005079,
+   "allowed": true
+  },
+  "4s-head-on-slower-descend": {
+   "failed": 16,
+   "drones": 192,
+   "trip": 0.9902717208990272,
+   "allowed": true
+  },
+  "4s-head-on-slower-turn-right": {
+   "failed": 32,
+   "drones": 192,
+   "trip": 1.0285118219749652,
+   "allowed": true
+  },
+  "4s-head-on-slower-turn-left": {
+   "failed": 32,
+   "drones": 192,
+   "trip": 1.0040547389761785,
+   "allowed": true
+  },
+  "4s-head-on-slower-shift-right": {
+   "failed": 43,
+   "drones": 192,
+   "trip": 0.9948347107438017,
+   "allowed": true
+  },
+  "4s-head-on-faster-slow": {
+   "failed": 52,
+   "drones": 192,
+   "trip": 1.153066396350735,
+   "allowed": false
+  },
+  "4s-head-on-faster-stop": {
+   "failed": 59,
+   "drones": 192,
+   "trip": 1.2487813370473537,
+   "allowed": false
+  },
+  "4s-head-on-faster-climb": {
+   "failed": 35,
+   "drones": 192,
+   "trip": 0.994931576279777,
+   "allowed": true
+  },
+  "4s-head-on-faster-descend": {
+   "failed": 32,
+   "drones": 192,
+   "trip": 0.9857045609257999,
+   "allowed": true
+  },
+  "4s-head-on-faster-turn-right": {
+   "failed": 38,
+   "drones": 192,
+   "trip": 1.0400976290097628,
+   "allowed": true
+  },
+  "4s-head-on-faster-turn-left": {
+   "failed": 31,
+   "drones": 192,
+   "trip": 1.013395847287341,
+   "allowed": true
+  },
+  "4s-head-on-faster-shift-right": {
+   "failed": 56,
+   "drones": 192,
+   "trip": 0.9986484203412739,
+   "allowed": true
+  },
+  "4s-head-on-both-slow": {
+   "failed": 38,
+   "drones": 192,
+   "trip": 1.2738638283493835,
+   "allowed": false
+  },
+  "4s-head-on-both-stop": {
+   "failed": 37,
+   "drones": 192,
+   "trip": 1.7903335602450647,
+   "allowed": false
+  },
+  "4s-head-on-both-turn-right": {
+   "failed": 30,
+   "drones": 192,
+   "trip": 1.039339655778012,
+   "allowed": true
+  },
+  "4s-head-on-both-turn-left": {
+   "failed": 33,
+   "drones": 192,
+   "trip": 1.039273356401384,
+   "allowed": true
+  },
+  "4s-head-on-both-shift-right": {
+   "failed": 58,
+   "drones": 192,
+   "trip": 1.0173718610251117,
+   "allowed": true
+  },
+  "4s-side-right-slow": {
+   "failed": 52,
+   "drones": 192,
+   "trip": 1.1364874063989108,
+   "allowed": true
+  },
+  "4s-side-right-stop": {
+   "failed": 51,
+   "drones": 192,
+   "trip": 1.2558823529411767,
+   "allowed": false
+  },
+  "4s-side-right-climb": {
+   "failed": 40,
+   "drones": 192,
+   "trip": 0.9809394145677331,
+   "allowed": true
+  },
+  "4s-side-right-descend": {
+   "failed": 52,
+   "drones": 192,
+   "trip": 0.9893250688705234,
+   "allowed": true
+  },
+  "4s-side-right-turn-right": {
+   "failed": 50,
+   "drones": 192,
+   "trip": 1.0124957206436154,
+   "allowed": true
+  },
+  "4s-side-right-turn-left": {
+   "failed": 46,
+   "drones": 192,
+   "trip": 1.0441585535465925,
+   "allowed": true
+  },
+  "4s-side-right-shift-right": {
+   "failed": 53,
+   "drones": 192,
+   "trip": 1.028236914600551,
+   "allowed": true
+  },
+  "4s-side-left-slow": {
+   "failed": 48,
+   "drones": 192,
+   "trip": 1.1371681415929202,
+   "allowed": true
+  },
+  "4s-side-left-stop": {
+   "failed": 46,
+   "drones": 192,
+   "trip": 1.1917553640817704,
+   "allowed": false
+  },
+  "4s-side-left-climb": {
+   "failed": 42,
+   "drones": 192,
+   "trip": 0.9896694214876033,
+   "allowed": true
+  },
+  "4s-side-left-descend": {
+   "failed": 48,
+   "drones": 192,
+   "trip": 0.9918685121107267,
+   "allowed": true
+  },
+  "4s-side-left-turn-right": {
+   "failed": 39,
+   "drones": 192,
+   "trip": 1.0401633764465623,
+   "allowed": true
+  },
+  "4s-side-left-turn-left": {
+   "failed": 47,
+   "drones": 192,
+   "trip": 1.034779614325069,
+   "allowed": true
+  },
+  "4s-side-left-shift-right": {
+   "failed": 51,
+   "drones": 192,
+   "trip": 1.015063334474495,
+   "allowed": true
+  },
+  "4s-side-lower-slow": {
+   "failed": 62,
+   "drones": 192,
+   "trip": 1.1542699724517909,
+   "allowed": false
+  },
+  "4s-side-lower-stop": {
+   "failed": 61,
+   "drones": 192,
+   "trip": 1.2169142471303176,
+   "allowed": false
+  },
+  "4s-side-lower-descend": {
+   "failed": 54,
+   "drones": 192,
+   "trip": 0.9922145328719723,
+   "allowed": true
+  },
+  "4s-side-lower-turn-right": {
+   "failed": 49,
+   "drones": 192,
+   "trip": 1.006709158000671,
+   "allowed": true
+  },
+  "4s-side-lower-turn-left": {
+   "failed": 48,
+   "drones": 192,
+   "trip": 1.0423875432525953,
+   "allowed": true
+  },
+  "4s-side-lower-shift-right": {
+   "failed": 43,
+   "drones": 192,
+   "trip": 1.0050184008029441,
+   "allowed": true
+  },
+  "4s-side-higher-slow": {
+   "failed": 58,
+   "drones": 192,
+   "trip": 1.093974666210202,
+   "allowed": true
+  },
+  "4s-side-higher-stop": {
+   "failed": 57,
+   "drones": 192,
+   "trip": 1.1666666666666667,
+   "allowed": false
+  },
+  "4s-side-higher-climb": {
+   "failed": 42,
+   "drones": 192,
+   "trip": 0.974169741697417,
+   "allowed": true
+  },
+  "4s-side-higher-turn-right": {
+   "failed": 46,
+   "drones": 192,
+   "trip": 1.014698428788647,
+   "allowed": true
+  },
+  "4s-side-higher-turn-left": {
+   "failed": 56,
+   "drones": 192,
+   "trip": 1.0255275697753574,
+   "allowed": true
+  },
+  "4s-side-higher-shift-right": {
+   "failed": 48,
+   "drones": 192,
+   "trip": 0.9875880576987589,
+   "allowed": true
+  },
+  "4s-side-slower-slow": {
+   "failed": 56,
+   "drones": 192,
+   "trip": 1.0835330366312905,
+   "allowed": true
+  },
+  "4s-side-slower-stop": {
+   "failed": 57,
+   "drones": 192,
+   "trip": 1.171174255391989,
+   "allowed": false
+  },
+  "4s-side-slower-climb": {
+   "failed": 58,
+   "drones": 192,
+   "trip": 0.9980849582172702,
+   "allowed": true
+  },
+  "4s-side-slower-descend": {
+   "failed": 56,
+   "drones": 192,
+   "trip": 0.9861463084980571,
+   "allowed": true
+  },
+  "4s-side-slower-turn-right": {
+   "failed": 51,
+   "drones": 192,
+   "trip": 1.0198562136254707,
+   "allowed": true
+  },
+  "4s-side-slower-turn-left": {
+   "failed": 58,
+   "drones": 192,
+   "trip": 1.0205882352941176,
+   "allowed": true
+  },
+  "4s-side-slower-shift-right": {
+   "failed": 45,
+   "drones": 192,
+   "trip": 0.9966454209996646,
+   "allowed": true
+  },
+  "4s-side-faster-slow": {
+   "failed": 57,
+   "drones": 192,
+   "trip": 1.1670580342167058,
+   "allowed": false
+  },
+  "4s-side-faster-stop": {
+   "failed": 49,
+   "drones": 192,
+   "trip": 1.3128906909951008,
+   "allowed": false
+  },
+  "4s-side-faster-climb": {
+   "failed": 42,
+   "drones": 192,
+   "trip": 0.9875042793563847,
+   "allowed": true
+  },
+  "4s-side-faster-descend": {
+   "failed": 57,
+   "drones": 192,
+   "trip": 0.9793884102044265,
+   "allowed": true
+  },
+  "4s-side-faster-turn-right": {
+   "failed": 43,
+   "drones": 192,
+   "trip": 1.0370755370755371,
+   "allowed": true
+  },
+  "4s-side-faster-turn-left": {
+   "failed": 47,
+   "drones": 192,
+   "trip": 1.048224233983287,
+   "allowed": true
+  },
+  "4s-side-faster-shift-right": {
+   "failed": 54,
+   "drones": 192,
+   "trip": 1.0207389334262809,
+   "allowed": true
+  },
+  "4s-side-both-slow": {
+   "failed": 46,
+   "drones": 192,
+   "trip": 1.2509225092250922,
+   "allowed": false
+  },
+  "4s-side-both-stop": {
+   "failed": 50,
+   "drones": 192,
+   "trip": 1.8419993290841998,
+   "allowed": false
+  },
+  "4s-side-both-turn-right": {
+   "failed": 44,
+   "drones": 192,
+   "trip": 1.0316608996539791,
+   "allowed": true
+  },
+  "4s-side-both-turn-left": {
+   "failed": 47,
+   "drones": 192,
+   "trip": 1.0444636678200694,
+   "allowed": true
+  },
+  "4s-side-both-shift-right": {
+   "failed": 37,
+   "drones": 192,
+   "trip": 1.0215679561793907,
+   "allowed": true
+  },
+  "4s-overtaking-right-slow": {
+   "failed": 59,
+   "drones": 192,
+   "trip": 1.007488087134105,
+   "allowed": true
+  },
+  "4s-overtaking-right-stop": {
+   "failed": 52,
+   "drones": 192,
+   "trip": 1.0388565559739815,
+   "allowed": true
+  },
+  "4s-overtaking-right-climb": {
+   "failed": 51,
+   "drones": 192,
+   "trip": 0.9851120776179324,
+   "allowed": true
+  },
+  "4s-overtaking-right-descend": {
+   "failed": 54,
+   "drones": 192,
+   "trip": 0.984568936598457,
+   "allowed": true
+  },
+  "4s-overtaking-right-turn-right": {
+   "failed": 52,
+   "drones": 192,
+   "trip": 1.0464625131995777,
+   "allowed": true
+  },
+  "4s-overtaking-right-turn-left": {
+   "failed": 42,
+   "drones": 192,
+   "trip": 0.992633517495396,
+   "allowed": true
+  },
+  "4s-overtaking-right-shift-right": {
+   "failed": 43,
+   "drones": 192,
+   "trip": 1.0365090403337969,
+   "allowed": true
+  },
+  "4s-overtaking-left-slow": {
+   "failed": 60,
+   "drones": 192,
+   "trip": 1.0023632680621202,
+   "allowed": true
+  },
+  "4s-overtaking-left-stop": {
+   "failed": 64,
+   "drones": 192,
+   "trip": 1.0225130890052356,
+   "allowed": true
+  },
+  "4s-overtaking-left-climb": {
+   "failed": 60,
+   "drones": 192,
+   "trip": 1.0,
+   "allowed": true
+  },
+  "4s-overtaking-left-descend": {
+   "failed": 51,
+   "drones": 192,
+   "trip": 0.9913494809688581,
+   "allowed": true
+  },
+  "4s-overtaking-left-turn-right": {
+   "failed": 55,
+   "drones": 192,
+   "trip": 1.0008704735376046,
+   "allowed": true
+  },
+  "4s-overtaking-left-turn-left": {
+   "failed": 57,
+   "drones": 192,
+   "trip": 1.021774049616277,
+   "allowed": true
+  },
+  "4s-overtaking-left-shift-right": {
+   "failed": 53,
+   "drones": 192,
+   "trip": 0.9947643979057592,
+   "allowed": true
+  },
+  "4s-overtaking-lower-slow": {
+   "failed": 58,
+   "drones": 192,
+   "trip": 1.018486819582335,
+   "allowed": true
+  },
+  "4s-overtaking-lower-stop": {
+   "failed": 65,
+   "drones": 192,
+   "trip": 1.0187202178352621,
+   "allowed": true
+  },
+  "4s-overtaking-lower-descend": {
+   "failed": 62,
+   "drones": 192,
+   "trip": 0.990657439446367,
+   "allowed": true
+  },
+  "4s-overtaking-lower-turn-right": {
+   "failed": 52,
+   "drones": 192,
+   "trip": 1.0060933147632312,
+   "allowed": true
+  },
+  "4s-overtaking-lower-turn-left": {
+   "failed": 55,
+   "drones": 192,
+   "trip": 1.0205718270571826,
+   "allowed": true
+  },
+  "4s-overtaking-lower-shift-right": {
+   "failed": 56,
+   "drones": 192,
+   "trip": 0.998778359511344,
+   "allowed": true
+  },
+  "4s-overtaking-higher-slow": {
+   "failed": 67,
+   "drones": 192,
+   "trip": 1.0134052924791086,
+   "allowed": true
+  },
+  "4s-overtaking-higher-stop": {
+   "failed": 59,
+   "drones": 192,
+   "trip": 1.0179930795847751,
+   "allowed": true
+  },
+  "4s-overtaking-higher-climb": {
+   "failed": 50,
+   "drones": 192,
+   "trip": 0.9821978774392331,
+   "allowed": true
+  },
+  "4s-overtaking-higher-turn-right": {
+   "failed": 46,
+   "drones": 192,
+   "trip": 1.0148887721142055,
+   "allowed": true
+  },
+  "4s-overtaking-higher-turn-left": {
+   "failed": 40,
+   "drones": 192,
+   "trip": 1.0257301808066759,
+   "allowed": true
+  },
+  "4s-overtaking-higher-shift-right": {
+   "failed": 43,
+   "drones": 192,
+   "trip": 1.0045375218150088,
+   "allowed": true
+  },
+  "4s-overtaking-slower-slow": {
+   "failed": 64,
+   "drones": 192,
+   "trip": 1.0012216404886563,
+   "allowed": true
+  },
+  "4s-overtaking-slower-stop": {
+   "failed": 57,
+   "drones": 192,
+   "trip": 1.020891364902507,
+   "allowed": true
+  },
+  "4s-overtaking-slower-climb": {
+   "failed": 56,
+   "drones": 192,
+   "trip": 0.9804861348853132,
+   "allowed": true
+  },
+  "4s-overtaking-slower-descend": {
+   "failed": 53,
+   "drones": 192,
+   "trip": 0.9899653979238755,
+   "allowed": true
+  },
+  "4s-overtaking-slower-turn-right": {
+   "failed": 44,
+   "drones": 192,
+   "trip": 1.0145537436436962,
+   "allowed": true
+  },
+  "4s-overtaking-slower-turn-left": {
+   "failed": 43,
+   "drones": 192,
+   "trip": 1.002101944298476,
+   "allowed": true
+  },
+  "4s-overtaking-slower-shift-right": {
+   "failed": 38,
+   "drones": 192,
+   "trip": 0.9989528795811519,
+   "allowed": true
+  },
+  "4s-overtaking-faster-slow": {
+   "failed": 61,
+   "drones": 192,
+   "trip": 1.0370242214532872,
+   "allowed": true
+  },
+  "4s-overtaking-faster-stop": {
+   "failed": 61,
+   "drones": 192,
+   "trip": 1.0389273356401385,
+   "allowed": true
+  },
+  "4s-overtaking-faster-climb": {
+   "failed": 60,
+   "drones": 192,
+   "trip": 0.9976174268209667,
+   "allowed": true
+  },
+  "4s-overtaking-faster-descend": {
+   "failed": 58,
+   "drones": 192,
+   "trip": 0.9855371900826447,
+   "allowed": true
+  },
+  "4s-overtaking-faster-turn-right": {
+   "failed": 47,
+   "drones": 192,
+   "trip": 1.0041322314049588,
+   "allowed": true
+  },
+  "4s-overtaking-faster-turn-left": {
+   "failed": 49,
+   "drones": 192,
+   "trip": 1.0196727019498608,
+   "allowed": true
+  },
+  "4s-overtaking-faster-shift-right": {
+   "failed": 49,
+   "drones": 192,
+   "trip": 1.025766016713092,
+   "allowed": true
+  },
+  "4s-overtaking-both-slow": {
+   "failed": 56,
+   "drones": 192,
+   "trip": 1.0451089711099848,
+   "allowed": true
+  },
+  "4s-overtaking-both-stop": {
+   "failed": 60,
+   "drones": 192,
+   "trip": 1.1039792387543252,
+   "allowed": true
+  },
+  "4s-overtaking-both-turn-right": {
+   "failed": 42,
+   "drones": 192,
+   "trip": 1.0327298050139275,
+   "allowed": true
+  },
+  "4s-overtaking-both-turn-left": {
+   "failed": 50,
+   "drones": 192,
+   "trip": 1.047519217330538,
+   "allowed": true
+  },
+  "4s-overtaking-both-shift-right": {
+   "failed": 38,
+   "drones": 192,
+   "trip": 1.0235335440814894,
+   "allowed": true
+  },
+  "stack-lower-slow": {
+   "failed": 60,
+   "drones": 192,
+   "trip": 0.9965765148921601,
+   "allowed": true
+  },
+  "stack-lower-descend": {
+   "failed": 62,
+   "drones": 192,
+   "trip": 0.9996576514892159,
+   "allowed": true
+  },
+  "stack-lower-turn-right": {
+   "failed": 57,
+   "drones": 192,
+   "trip": 1.0017301038062285,
+   "allowed": true
+  },
+  "stack-lower-turn-left": {
+   "failed": 50,
+   "drones": 192,
+   "trip": 1.018595041322314,
+   "allowed": true
+  },
+  "stack-lower-shift-right": {
+   "failed": 61,
+   "drones": 192,
+   "trip": 1.002054091064704,
+   "allowed": true
+  },
+  "stack-higher-slow": {
+   "failed": 61,
+   "drones": 192,
+   "trip": 1.002076124567474,
+   "allowed": true
+  },
+  "stack-higher-climb": {
+   "failed": 60,
+   "drones": 192,
+   "trip": 1.0,
+   "allowed": true
+  },
+  "stack-higher-turn-right": {
+   "failed": 59,
+   "drones": 192,
+   "trip": 1.0,
+   "allowed": true
+  },
+  "stack-higher-turn-left": {
+   "failed": 60,
+   "drones": 192,
+   "trip": 0.999828825744608,
+   "allowed": true
+  },
+  "stack-higher-shift-right": {
+   "failed": 56,
+   "drones": 192,
+   "trip": 1.0027894002789401,
+   "allowed": true
+  },
+  "crowd-both-slow": {
+   "failed": 52,
+   "drones": 192,
+   "trip": 1.2274404562227441,
+   "allowed": false
+  },
+  "crowd-both-shift-right": {
+   "failed": 58,
+   "drones": 192,
+   "trip": 1.002809975412715,
+   "allowed": true
+  },
+  "always-both-bands": {
+   "failed": 8,
+   "drones": 192,
+   "trip": 0.9809996576514892,
+   "allowed": true
+  },
+  "always-both-shift-right": {
+   "failed": 61,
+   "drones": 192,
+   "trip": 1.048014440433213,
+   "allowed": true
+  },
+  "always-both-limit": {
+   "failed": 55,
+   "drones": 192,
+   "trip": 1.3176647708263636,
+   "allowed": false
+  }
+ },
+ "build": [
+  {
+   "before": "none",
+   "scores": {
+    "none": {
+     "failed": 96,
+     "drones": 384,
+     "trip": 1.0,
+     "allowed": true
+    },
+    "4s-any-lower-descend": {
+     "failed": 10,
+     "drones": 384,
+     "trip": 0.9836512261580381,
+     "allowed": true
+    },
+    "always-both-bands": {
+     "failed": 20,
+     "drones": 384,
+     "trip": 0.9798256112155925,
+     "allowed": true
+    },
+    "2s-any-lower-descend": {
+     "failed": 17,
+     "drones": 384,
+     "trip": 0.9830740297486751,
+     "allowed": true
+    },
+    "4s-head-on-higher-climb": {
+     "failed": 36,
+     "drones": 384,
+     "trip": 0.983887555707919,
+     "allowed": true
+    },
+    "2s-head-on-higher-climb": {
+     "failed": 34,
+     "drones": 384,
+     "trip": 0.9830508474576272,
+     "allowed": true
+    },
+    "4s-any-higher-climb": {
+     "failed": 14,
+     "drones": 384,
+     "trip": 0.9785422343324252,
+     "allowed": true
+    },
+    "2s-any-higher-climb": {
+     "failed": 14,
+     "drones": 384,
+     "trip": 0.9880972623703451,
+     "allowed": true
+    },
+    "4s-head-on-slower-descend": {
+     "failed": 50,
+     "drones": 384,
+     "trip": 0.98989898989899,
+     "allowed": true
+    },
+    "4s-any-slower-descend": {
+     "failed": 46,
+     "drones": 384,
+     "trip": 0.9839288767310652,
+     "allowed": true
+    },
+    "2s-head-on-lower-descend": {
+     "failed": 30,
+     "drones": 384,
+     "trip": 0.9846442586589319,
+     "allowed": true
+    },
+    "4s-head-on-lower-descend": {
+     "failed": 24,
+     "drones": 384,
+     "trip": 0.9852065975174289,
+     "allowed": true
+    },
+    "4s-any-faster-descend": {
+     "failed": 34,
+     "drones": 384,
+     "trip": 0.9789473684210526,
+     "allowed": true
+    },
+    "4s-any-faster-climb": {
+     "failed": 26,
+     "drones": 384,
+     "trip": 0.9773847985036559,
+     "allowed": true
+    },
+    "2s-any-faster-descend": {
+     "failed": 30,
+     "drones": 384,
+     "trip": 0.9812318716942501,
+     "allowed": true
+    },
+    "2s-any-right-descend": {
+     "failed": 53,
+     "drones": 384,
+     "trip": 0.9882641443335085,
+     "allowed": true
+    },
+    "2s-any-faster-climb": {
+     "failed": 26,
+     "drones": 384,
+     "trip": 0.98490245971162,
+     "allowed": true
+    },
+    "2s-any-slower-descend": {
+     "failed": 41,
+     "drones": 384,
+     "trip": 0.9857385398981325,
+     "allowed": true
+    },
+    "2s-head-on-slower-descend": {
+     "failed": 50,
+     "drones": 384,
+     "trip": 0.990766073871409,
+     "allowed": true
+    },
+    "4s-any-right-climb": {
+     "failed": 40,
+     "drones": 384,
+     "trip": 0.9854676012993675,
+     "allowed": true
+    },
+    "4s-head-on-higher-turn-right": {
+     "failed": 71,
+     "drones": 384,
+     "trip": 1.0463320463320462,
+     "allowed": true
+    },
+    "2s-any-left-climb": {
+     "failed": 48,
+     "drones": 384,
+     "trip": 0.9849870578084555,
+     "allowed": true
+    },
+    "2s-any-left-descend": {
+     "failed": 60,
+     "drones": 384,
+     "trip": 0.9857292029237731,
+     "allowed": true
+    },
+    "2s-any-slower-climb": {
+     "failed": 42,
+     "drones": 384,
+     "trip": 0.9846730245231607,
+     "allowed": true
+    },
+    "2s-head-on-slower-climb": {
+     "failed": 53,
+     "drones": 384,
+     "trip": 0.9953775038520802,
+     "allowed": true
+    },
+    "4s-head-on-slower-climb": {
+     "failed": 49,
+     "drones": 384,
+     "trip": 0.9952136752136752,
+     "allowed": true
+    },
+    "2s-head-on-higher-turn-right": {
+     "failed": 67,
+     "drones": 384,
+     "trip": 1.0473850473850475,
+     "allowed": true
+    },
+    "4s-any-left-climb": {
+     "failed": 42,
+     "drones": 384,
+     "trip": 0.9850434782608696,
+     "allowed": true
+    },
+    "4s-any-slower-climb": {
+     "failed": 42,
+     "drones": 384,
+     "trip": 0.9812318716942501,
+     "allowed": true
+    },
+    "2s-head-on-both-turn-left": {
+     "failed": 53,
+     "drones": 384,
+     "trip": 1.0297435897435898,
+     "allowed": true
+    },
+    "4s-head-on-both-turn-right": {
+     "failed": 49,
+     "drones": 384,
+     "trip": 1.0388850653819683,
+     "allowed": true
+    },
+    "4s-any-right-turn-left": {
+     "failed": 67,
+     "drones": 384,
+     "trip": 1.0594989561586639,
+     "allowed": true
+    },
+    "4s-head-on-faster-turn-left": {
+     "failed": 76,
+     "drones": 384,
+     "trip": 1.0312283136710616,
+     "allowed": true
+    },
+    "4s-any-left-turn-right": {
+     "failed": 64,
+     "drones": 384,
+     "trip": 1.0714285714285714,
+     "allowed": true
+    },
+    "4s-head-on-faster-descend": {
+     "failed": 46,
+     "drones": 384,
+     "trip": 0.9924760601915185,
+     "allowed": true
+    },
+    "4s-head-on-slower-turn-left": {
+     "failed": 64,
+     "drones": 384,
+     "trip": 1.0295939435650379,
+     "allowed": true
+    },
+    "2s-head-on-faster-turn-left": {
+     "failed": 80,
+     "drones": 384,
+     "trip": 1.0294784580498866,
+     "allowed": true
+    },
+    "4s-head-on-slower-turn-right": {
+     "failed": 38,
+     "drones": 384,
+     "trip": 1.018203675081573,
+     "allowed": true
+    },
+    "2s-head-on-both-turn-right": {
+     "failed": 52,
+     "drones": 384,
+     "trip": 1.0449982692973347,
+     "allowed": true
+    },
+    "4s-any-left-descend": {
+     "failed": 52,
+     "drones": 384,
+     "trip": 0.9827766179540708,
+     "allowed": true
+    },
+    "2s-head-on-slower-turn-left": {
+     "failed": 67,
+     "drones": 384,
+     "trip": 1.0242298373139493,
+     "allowed": true
+    }
+   },
+   "taken": "4s-any-lower-descend",
+   "worst_place": "open"
+  },
+  {
+   "before": "4s-any-lower-descend",
+   "scores": {
+    "none": {
+     "failed": 113,
+     "drones": 384,
+     "trip": 1.0,
+     "allowed": true
+    },
+    "4s-any-lower-descend": {
+     "failed": 10,
+     "drones": 384,
+     "trip": 0.9811320754716982,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands": {
+     "failed": 4,
+     "drones": 384,
+     "trip": 0.9787961696306431,
+     "allowed": true
+    },
+    "4s-any-lower-descend+2s-any-lower-descend": {
+     "failed": 10,
+     "drones": 384,
+     "trip": 0.9811320754716982,
+     "allowed": true
+    },
+    "4s-any-lower-descend+4s-head-on-higher-climb": {
+     "failed": 10,
+     "drones": 384,
+     "trip": 0.9784541723666211,
+     "allowed": true
+    },
+    "4s-any-lower-descend+2s-head-on-higher-climb": {
+     "failed": 10,
+     "drones": 384,
+     "trip": 0.9784541723666211,
+     "allowed": true
+    },
+    "4s-any-lower-descend+4s-any-higher-climb": {
+     "failed": 4,
+     "drones": 384,
+     "trip": 0.9791381668946648,
+     "allowed": true
+    },
+    "4s-any-lower-descend+2s-any-higher-climb": {
+     "failed": 8,
+     "drones": 384,
+     "trip": 0.9859829059829059,
+     "allowed": true
+    },
+    "4s-any-lower-descend+4s-head-on-slower-descend": {
+     "failed": 12,
+     "drones": 384,
+     "trip": 0.9842681258549932,
+     "allowed": true
+    },
+    "4s-any-lower-descend+4s-any-slower-descend": {
+     "failed": 14,
+     "drones": 384,
+     "trip": 0.9903680770553835,
+     "allowed": true
+    },
+    "4s-any-lower-descend+2s-head-on-lower-descend": {
+     "failed": 10,
+     "drones": 384,
+     "trip": 0.9811320754716982,
+     "allowed": true
+    },
+    "4s-any-lower-descend+4s-head-on-lower-descend": {
+     "failed": 10,
+     "drones": 384,
+     "trip": 0.9811320754716982,
+     "allowed": true
+    },
+    "4s-any-lower-descend+4s-any-faster-descend": {
+     "failed": 24,
+     "drones": 384,
+     "trip": 0.9817524530900327,
+     "allowed": true
+    },
+    "4s-any-lower-descend+4s-any-faster-climb": {
+     "failed": 12,
+     "drones": 384,
+     "trip": 0.9781121751025993,
+     "allowed": true
+    },
+    "4s-any-lower-descend+2s-any-faster-descend": {
+     "failed": 14,
+     "drones": 384,
+     "trip": 0.979962322315465,
+     "allowed": true
+    },
+    "4s-any-lower-descend+2s-any-right-descend": {
+     "failed": 26,
+     "drones": 384,
+     "trip": 0.9881300533287459,
+     "allowed": true
+    },
+    "4s-any-lower-descend+2s-any-faster-climb": {
+     "failed": 10,
+     "drones": 384,
+     "trip": 0.9781121751025993,
+     "allowed": true
+    },
+    "4s-any-lower-descend+2s-any-slower-descend": {
+     "failed": 20,
+     "drones": 384,
+     "trip": 0.9846894890762085,
+     "allowed": true
+    },
+    "4s-any-lower-descend+2s-head-on-slower-descend": {
+     "failed": 12,
+     "drones": 384,
+     "trip": 0.9842681258549932,
+     "allowed": true
+    },
+    "4s-any-lower-descend+4s-any-right-climb": {
+     "failed": 12,
+     "drones": 384,
+     "trip": 0.9830450419592396,
+     "allowed": true
+    },
+    "4s-any-lower-descend+4s-head-on-higher-turn-right": {
+     "failed": 6,
+     "drones": 384,
+     "trip": 0.9856361149110807,
+     "allowed": true
+    },
+    "4s-any-lower-descend+2s-any-left-climb": {
+     "failed": 12,
+     "drones": 384,
+     "trip": 0.9819649604946754,
+     "allowed": true
+    },
+    "4s-any-lower-descend+2s-any-left-descend": {
+     "failed": 26,
+     "drones": 384,
+     "trip": 0.9838321293429653,
+     "allowed": true
+    },
+    "4s-any-lower-descend+2s-any-slower-climb": {
+     "failed": 10,
+     "drones": 384,
+     "trip": 0.9830450419592396,
+     "allowed": true
+    },
+    "4s-any-lower-descend+2s-head-on-slower-climb": {
+     "failed": 18,
+     "drones": 384,
+     "trip": 0.9856361149110807,
+     "allowed": true
+    },
+    "4s-any-lower-descend+4s-head-on-slower-climb": {
+     "failed": 18,
+     "drones": 384,
+     "trip": 0.9856361149110807,
+     "allowed": true
+    },
+    "4s-any-lower-descend+2s-head-on-higher-turn-right": {
+     "failed": 4,
+     "drones": 384,
+     "trip": 0.9856361149110807,
+     "allowed": true
+    },
+    "4s-any-lower-descend+4s-any-left-climb": {
+     "failed": 8,
+     "drones": 384,
+     "trip": 0.9825042881646656,
+     "allowed": true
+    },
+    "4s-any-lower-descend+4s-any-slower-climb": {
+     "failed": 10,
+     "drones": 384,
+     "trip": 0.9849056603773586,
+     "allowed": true
+    },
+    "4s-any-lower-descend+2s-head-on-both-turn-left": {
+     "failed": 6,
+     "drones": 384,
+     "trip": 0.9914500683994528,
+     "allowed": true
+    },
+    "4s-any-lower-descend+4s-head-on-both-turn-right": {
+     "failed": 6,
+     "drones": 384,
+     "trip": 0.9856361149110807,
+     "allowed": true
+    },
+    "4s-any-lower-descend+4s-any-left-turn-right": {
+     "failed": 13,
+     "drones": 384,
+     "trip": 0.9969034921727165,
+     "allowed": true
+    },
+    "4s-any-lower-descend+4s-any-both-turn-left": {
+     "failed": 21,
+     "drones": 384,
+     "trip": 1.0074497574497574,
+     "allowed": true
+    },
+    "4s-any-lower-descend+4s-any-right-turn-left": {
+     "failed": 12,
+     "drones": 384,
+     "trip": 0.9975953280659567,
+     "allowed": true
+    },
+    "4s-any-lower-descend+2s-any-lower-turn-left": {
+     "failed": 10,
+     "drones": 384,
+     "trip": 0.9811320754716982,
+     "allowed": true
+    },
+    "4s-any-lower-descend+2s-any-right-turn-left": {
+     "failed": 13,
+     "drones": 384,
+     "trip": 0.9886480908152734,
+     "allowed": true
+    },
+    "4s-any-lower-descend+4s-any-slower-shift-right": {
+     "failed": 8,
+     "drones": 384,
+     "trip": 0.9860872552387495,
+     "allowed": true
+    },
+    "4s-any-lower-descend+4s-any-faster-turn-left": {
+     "failed": 13,
+     "drones": 384,
+     "trip": 0.9972470750172059,
+     "allowed": true
+    },
+    "4s-any-lower-descend+2s-any-both-turn-right": {
+     "failed": 17,
+     "drones": 384,
+     "trip": 0.9972555746140652,
+     "allowed": true
+    },
+    "4s-any-lower-descend+2s-head-on-faster-turn-left": {
+     "failed": 8,
+     "drones": 384,
+     "trip": 0.9926142219168671,
+     "allowed": true
+    },
+    "4s-any-lower-descend+4s-any-faster-turn-right": {
+     "failed": 23,
+     "drones": 384,
+     "trip": 1.002751977984176,
+     "allowed": true
+    }
+   },
+   "taken": "4s-any-lower-descend+always-both-bands",
+   "worst_place": "open"
+  },
+  {
+   "before": "4s-any-lower-descend+always-both-bands",
+   "scores": {
+    "none": {
+     "failed": 105,
+     "drones": 384,
+     "trip": 1.0,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands": {
+     "failed": 6,
+     "drones": 384,
+     "trip": 0.9765112262521589,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+2s-any-lower-descend": {
+     "failed": 6,
+     "drones": 384,
+     "trip": 0.9765112262521589,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-head-on-higher-climb": {
+     "failed": 6,
+     "drones": 384,
+     "trip": 0.9765112262521589,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+2s-head-on-higher-climb": {
+     "failed": 6,
+     "drones": 384,
+     "trip": 0.9765112262521589,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-higher-climb": {
+     "failed": 2,
+     "drones": 384,
+     "trip": 0.9787564766839378,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+2s-any-higher-climb": {
+     "failed": 2,
+     "drones": 384,
+     "trip": 0.9791018998272885,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-head-on-slower-descend": {
+     "failed": 8,
+     "drones": 384,
+     "trip": 0.9771784232365144,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-slower-descend": {
+     "failed": 8,
+     "drones": 384,
+     "trip": 0.9792746113989638,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+2s-head-on-lower-descend": {
+     "failed": 6,
+     "drones": 384,
+     "trip": 0.9765112262521589,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-head-on-lower-descend": {
+     "failed": 6,
+     "drones": 384,
+     "trip": 0.9765112262521589,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-descend": {
+     "failed": 8,
+     "drones": 384,
+     "trip": 0.9801175656984784,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb": {
+     "failed": 2,
+     "drones": 384,
+     "trip": 0.9784110535405872,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+2s-any-faster-descend": {
+     "failed": 8,
+     "drones": 384,
+     "trip": 0.9832295988934994,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+2s-any-right-descend": {
+     "failed": 6,
+     "drones": 384,
+     "trip": 0.9808290155440416,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+2s-any-faster-climb": {
+     "failed": 4,
+     "drones": 384,
+     "trip": 0.9765112262521589,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+2s-any-slower-descend": {
+     "failed": 6,
+     "drones": 384,
+     "trip": 0.9792746113989638,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+2s-head-on-slower-descend": {
+     "failed": 6,
+     "drones": 384,
+     "trip": 0.9765112262521589,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-right-climb": {
+     "failed": 2,
+     "drones": 384,
+     "trip": 0.9804835924006909,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-head-on-higher-turn-right": {
+     "failed": 6,
+     "drones": 384,
+     "trip": 0.9765112262521589,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+2s-any-left-climb": {
+     "failed": 6,
+     "drones": 384,
+     "trip": 0.976313969571231,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+2s-any-left-descend": {
+     "failed": 20,
+     "drones": 384,
+     "trip": 0.9771071800208118,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+2s-any-slower-climb": {
+     "failed": 8,
+     "drones": 384,
+     "trip": 0.9765112262521589,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+2s-head-on-slower-climb": {
+     "failed": 6,
+     "drones": 384,
+     "trip": 0.9765112262521589,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-head-on-slower-climb": {
+     "failed": 6,
+     "drones": 384,
+     "trip": 0.9765112262521589,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+2s-head-on-higher-turn-right": {
+     "failed": 6,
+     "drones": 384,
+     "trip": 0.9765112262521589,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-left-climb": {
+     "failed": 4,
+     "drones": 384,
+     "trip": 0.9765112262521589,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-slower-climb": {
+     "failed": 6,
+     "drones": 384,
+     "trip": 0.9765112262521589,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+2s-head-on-both-turn-left": {
+     "failed": 8,
+     "drones": 384,
+     "trip": 0.9771784232365144,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-head-on-both-turn-right": {
+     "failed": 6,
+     "drones": 384,
+     "trip": 0.9765112262521589,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-left-turn-right": {
+     "failed": 4,
+     "drones": 384,
+     "trip": 0.983419689119171,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-both-turn-left": {
+     "failed": 14,
+     "drones": 384,
+     "trip": 0.9944674965421852,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-right-turn-left": {
+     "failed": 4,
+     "drones": 384,
+     "trip": 0.981692573402418,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+2s-any-lower-turn-left": {
+     "failed": 6,
+     "drones": 384,
+     "trip": 0.9765112262521589,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+2s-any-right-turn-left": {
+     "failed": 6,
+     "drones": 384,
+     "trip": 0.9789291882556131,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-slower-shift-right": {
+     "failed": 12,
+     "drones": 384,
+     "trip": 0.9781477627471384,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-turn-left": {
+     "failed": 10,
+     "drones": 384,
+     "trip": 0.985258411377038,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+2s-any-both-turn-right": {
+     "failed": 5,
+     "drones": 384,
+     "trip": 0.9865284974093266,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+2s-head-on-faster-turn-left": {
+     "failed": 6,
+     "drones": 384,
+     "trip": 0.9765112262521589,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-turn-right": {
+     "failed": 4,
+     "drones": 384,
+     "trip": 0.9820379965457686,
+     "allowed": true
+    }
+   },
+   "taken": "4s-any-lower-descend+always-both-bands+4s-any-faster-climb",
+   "worst_place": "open"
+  },
+  {
+   "before": "4s-any-lower-descend+always-both-bands+4s-any-faster-climb",
+   "scores": {
+    "none": {
+     "failed": 114,
+     "drones": 384,
+     "trip": 1.0,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9909470752089137,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+2s-any-lower-descend": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9909470752089137,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+4s-head-on-higher-climb": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9909470752089137,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+2s-head-on-higher-climb": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9909470752089137,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+4s-any-higher-climb": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9919916434540391,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+2s-any-higher-climb": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9905988857938719,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+4s-head-on-slower-descend": {
+     "failed": 2,
+     "drones": 384,
+     "trip": 0.9909470752089137,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+4s-any-slower-descend": {
+     "failed": 6,
+     "drones": 384,
+     "trip": 0.9909502262443438,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+2s-head-on-lower-descend": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9909470752089137,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+4s-head-on-lower-descend": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9909470752089137,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+4s-any-faster-descend": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9909470752089137,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+2s-any-faster-descend": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9909470752089137,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+2s-any-right-descend": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9914693593314764,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+2s-any-faster-climb": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9909470752089137,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+2s-any-slower-descend": {
+     "failed": 2,
+     "drones": 384,
+     "trip": 0.9914693593314764,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+2s-head-on-slower-descend": {
+     "failed": 2,
+     "drones": 384,
+     "trip": 0.9909470752089137,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+4s-any-right-climb": {
+     "failed": 4,
+     "drones": 384,
+     "trip": 0.9916434540389971,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+4s-head-on-higher-turn-right": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9909470752089137,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+2s-any-left-climb": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9909470752089137,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+2s-any-left-descend": {
+     "failed": 2,
+     "drones": 384,
+     "trip": 0.9909470752089137,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+2s-any-slower-climb": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9905988857938719,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+2s-head-on-slower-climb": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9909470752089137,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+4s-head-on-slower-climb": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9909470752089137,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+2s-head-on-higher-turn-right": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9909470752089137,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+4s-any-left-climb": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9909470752089137,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+4s-any-slower-climb": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9919916434540391,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+2s-head-on-both-turn-left": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9909470752089137,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+4s-head-on-both-turn-right": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9909470752089137,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+4s-any-left-turn-right": {
+     "failed": 1,
+     "drones": 384,
+     "trip": 0.9909439219784046,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+4s-any-both-turn-left": {
+     "failed": 5,
+     "drones": 384,
+     "trip": 0.9916405433646812,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+4s-any-right-turn-left": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9912952646239555,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+2s-any-lower-turn-left": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9909470752089137,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+2s-any-right-turn-left": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9911211699164346,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+4s-any-slower-shift-right": {
+     "failed": 1,
+     "drones": 384,
+     "trip": 0.9923371647509578,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+4s-any-faster-turn-left": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9909470752089137,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+2s-any-both-turn-right": {
+     "failed": 3,
+     "drones": 384,
+     "trip": 0.9916405433646812,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+2s-head-on-faster-turn-left": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9909470752089137,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb+4s-any-faster-turn-right": {
+     "failed": 0,
+     "drones": 384,
+     "trip": 0.9909470752089137,
+     "allowed": true
+    }
+   },
+   "taken": null,
+   "worst_place": "open"
+  }
+ ],
+ "delete": [
+  {
+   "book": "4s-any-lower-descend+always-both-bands+4s-any-faster-climb",
+   "scores": {
+    "none": {
+     "failed": 778,
+     "drones": 2880,
+     "trip": 1.0,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands+4s-any-faster-climb": {
+     "failed": 28,
+     "drones": 2880,
+     "trip": 0.981991165477404,
+     "allowed": true
+    },
+    "always-both-bands+4s-any-faster-climb": {
+     "failed": 99,
+     "drones": 2880,
+     "trip": 0.9858795508676421,
+     "allowed": true
+    },
+    "4s-any-lower-descend+4s-any-faster-climb": {
+     "failed": 69,
+     "drones": 2880,
+     "trip": 0.9850391023461407,
+     "allowed": true
+    },
+    "4s-any-lower-descend+always-both-bands": {
+     "failed": 52,
+     "drones": 2880,
+     "trip": 0.9830018697943226,
+     "allowed": true
+    }
+   },
+   "taken_out": null
+  }
+ ]
+}

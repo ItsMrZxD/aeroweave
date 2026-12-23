@@ -34,8 +34,8 @@ class Flight:
     the step it crashed in counts), and for the mean speed if it is still active
     after it.
 
-    three_d (model 3): the path length is the length in 3D. The speed stays the
-    horizontal speed.
+    three_d (models 3 and 4): the path length is the length in 3D. The speed stays
+    the horizontal speed.
     """
 
     def __init__(self, three_d=False):
@@ -85,7 +85,7 @@ class Flight:
 
 
 class Altitude:
-    """Height of the active drones (model 3), counted once per control step, the
+    """Height of the active drones (models 3 and 4), counted once per control step, the
     starting state included. Both values are None until a drone has been counted.
     """
 
@@ -149,17 +149,27 @@ class AgeOfInformation:
 class Separation:
     """Smallest gap between two drones (centre distance minus both radii) so far.
 
-    Fed once per control step. A drone counts if it was active at the previous
-    call or is now, so the two drones of a collision (crashed during the step)
-    are measured too, while older wrecks are not.
+    Fed the true state once per control step, and, where the engine measures it,
+    the closest approach over every physics tick of the step (add_ticks). The
+    smaller of the two counts, so a pass between two samples is not missed.
 
-    three_d (model 3): the centre distance is the one in 3D.
+    In add(), a drone counts if it was active at the previous call or is now, so
+    the two drones of a collision (crashed during the step) are measured too,
+    while older wrecks are not.
+
+    three_d (models 3 and 4): the centre distance is the one in 3D.
     """
 
     def __init__(self, three_d=False):
         self.three_d = three_d
         self.smallest = math.inf
         self._active = set()
+
+    def add_ticks(self, gaps):
+        """World.min_separation() of the last step: per drone, None = no other."""
+        for gap in gaps:
+            if gap is not None and gap < self.smallest:
+                self.smallest = gap
 
     def add(self, truth):
         before = self._active

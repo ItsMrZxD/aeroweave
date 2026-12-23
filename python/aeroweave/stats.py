@@ -1,4 +1,4 @@
-"""95% intervals and tests for experiments (docs/m5-spec.md sections 4 and 9).
+"""95% intervals and tests for experiments (docs/design.md).
 
 Means use Student's t (skewed ones a percentile bootstrap too), rates the Wilson
 score interval, and two controllers are compared run by run on the seeds they

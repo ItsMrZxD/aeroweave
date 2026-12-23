@@ -1,4 +1,4 @@
-"""Freeze acceptance bounds for defense-bench-1 (review 2, docs/review-2-response.md C8).
+"""Freeze acceptance bounds for defense-bench-1.
 
     python examples/freeze_defense_reference.py [--seeds N]
 
@@ -49,7 +49,7 @@ def main(argv=None):
             scenes[entry["file"]] = bounds
 
     with open(REFERENCE, "w", encoding="utf-8", newline="\n") as f:
-        json.dump({"note": "acceptance bounds for defense-bench-1 (review 2 C8); "
+        json.dump({"note": "acceptance bounds for defense-bench-1; "
                            "re-run examples/freeze_defense_reference.py to refreeze",
                    "margin": MARGIN, "seeds": nseeds, "scenes": scenes}, f, indent=2)
         f.write("\n")

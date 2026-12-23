@@ -1,4 +1,4 @@
-"""The built-in defender (docs/p4d-spec.md, P4d)."""
+"""The built-in defender (docs/guide.md)."""
 
 import pathlib
 import sys

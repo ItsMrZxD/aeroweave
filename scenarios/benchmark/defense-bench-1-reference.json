@@ -1,5 +1,5 @@
 {
-  "note": "acceptance bounds for defense-bench-1 (review 2 C8); re-run examples/freeze_defense_reference.py to refreeze",
+  "note": "acceptance bounds for defense-bench-1; re-run examples/freeze_defense_reference.py to refreeze",
   "margin": 0.25,
   "seeds": 5,
   "scenes": {

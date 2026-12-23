@@ -1,0 +1,41 @@
+{
+  "format": "aeroweave-shield-certificate-2",
+  "assumptions": [
+    "Engine model 2, a velocity drone, with the tick, response time, drag, max_accel and max_speed below; n ticks per control step.",
+    "The motor is at full strength and there are no faults.",
+    "The wind vector is never longer than W. It may change at every tick.",
+    "The position reading is within E of the truth (Euclidean; E_axis per axis is covered) and fresh at every control step.",
+    "Anything else that pushes the drone is at most D, and each engine tick is within eps of exact arithmetic on velocity and on position.",
+    "The drone starts at rest, with room for its first hold.",
+    "All drones are shielded and share one book, which answers one request at a time.",
+    "The shield's own floating-point error stays below slack.",
+    "Ev is only used to raise an alarm; no claim rests on the speed reading."
+  ],
+  "numbers": {
+    "h": "1/200",
+    "tau": "1/5",
+    "d": "1/10",
+    "A": "5",
+    "V": "10",
+    "n": "4",
+    "W": "2",
+    "E": "442/625",
+    "E_axis": "1/2",
+    "Ev": "1415/10000",
+    "Ev_axis": "1/10",
+    "D": "1/10",
+    "eps": "1/1000000000",
+    "slack": "1/1000000",
+    "Z": "20001/1000000",
+    "lag": "3901/1000000",
+    "grow": "50001/500000000",
+    "S": "7979/1000",
+    "b": "4797/1000",
+    "q": "1/5",
+    "u": "33021/100000",
+    "R": "1751/2000",
+    "disc": "4719/5000",
+    "X0": "417749/500000",
+    "N": "400"
+  }
+}

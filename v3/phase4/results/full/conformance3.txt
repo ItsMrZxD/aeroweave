@@ -1,0 +1,17 @@
+drone ticks 9425975 (tube 3989711, holding 5436264), worlds 100, wind jumps 40451, pulls 919914, pilot stuck 2
+top speed 8.125 m/s, largest Z 0.720; used of the bound: speed 0.610, path 0.901, |X| 1.000, disc 0.477, u 0.874; residual 2.1e-12
+  engine rule                     ok
+  truth inside the level          ok
+  speed within iv Z               ok
+  size within iy Z                ok
+  direction within iy Z / g       ok
+  path to the truth at most Z     ok
+  |X| within its bound            ok
+  place within |X| + spread Z     ok
+  hold: inside the disc           ok
+  hold: |X| within BX             ok
+  hold: command at most u         ok
+  hold: inside level 0            ok
+  hold: speed within iv Z         ok
+  hold: no alarm                  ok
+all ticks agree (136 s)

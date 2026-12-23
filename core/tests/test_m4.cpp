@@ -1,5 +1,5 @@
 // M4 tests: wind, battery, sensors, range finder, faults, jamming, ground link.
-// Rules under test: docs/m4-spec.md sections 1 and 2.
+// Rules under test: docs/design.md.
 #include <algorithm>
 #include <cmath>
 #include <cstring>

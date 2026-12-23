@@ -1,4 +1,4 @@
-"""Scripted test drones for defense scenarios (docs/p4-spec.md, P4a).
+"""Scripted test drones for defense scenarios (docs/guide.md).
 
 Fixed paths only: nothing here learns, reacts to a defender or evades. Each is an
 ordinary DroneController, so any other script plugs into TeamRunner the same way.
@@ -18,6 +18,7 @@ import math
 
 from .command import Command
 from .controller import DroneController
+from .models import is_3d
 from .teams import zones_of
 from .types import OBS_POSITION
 
@@ -38,7 +39,7 @@ class ScriptedPath(DroneController):
     def reset(self, drone_id, info):
         scenario = info["scenario"]
         me = next(d for d in scenario["drones"] if d["id"] == drone_id)
-        self.tall = scenario.get("model") == 3
+        self.tall = is_3d(scenario)
         self.home = (me["x"], me["y"], me.get("z", scenario.get("start_altitude", 0.0)))
         self.dt = info["control_dt"]
         self.wait = (self.start.get(drone_id, 0.0) if isinstance(self.start, dict)

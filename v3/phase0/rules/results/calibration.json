@@ -1,0 +1,130 @@
+{
+ "stage": "calibrate",
+ "practice": false,
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40
+ ],
+ "tightness": [
+  6.0,
+  2.0,
+  40.0,
+  90.0
+ ],
+ "when": "2026-12-21T17:52:43-06:00",
+ "level": 0,
+ "lost_share": 0.23333333333333334,
+ "in_target": true,
+ "tried": [
+  {
+   "level": 0,
+   "tightness": [
+    6.0,
+    2.0,
+    40.0,
+    90.0
+   ],
+   "lost_share": 0.23333333333333334,
+   "lost": 112,
+   "drones": 480,
+   "arrived_share": 0.7666666666666667,
+   "lost_by_kind": {
+    "straight": 0.38125,
+    "orca": 0.0,
+    "stopper": 0.31875
+   }
+  },
+  {
+   "level": 1,
+   "tightness": [
+    4.0,
+    1.5,
+    40.0,
+    85.0
+   ],
+   "lost_share": 0.2833333333333333,
+   "lost": 136,
+   "drones": 480,
+   "arrived_share": 0.7166666666666667,
+   "lost_by_kind": {
+    "straight": 0.45625,
+    "orca": 0.0,
+    "stopper": 0.39375
+   }
+  },
+  {
+   "level": 2,
+   "tightness": [
+    3.0,
+    1.0,
+    40.0,
+    80.0
+   ],
+   "lost_share": 0.375,
+   "lost": 180,
+   "drones": 480,
+   "arrived_share": 0.625,
+   "lost_by_kind": {
+    "straight": 0.58125,
+    "orca": 0.0,
+    "stopper": 0.54375
+   }
+  },
+  {
+   "level": 3,
+   "tightness": [
+    2.0,
+    0.75,
+    40.0,
+    78.0
+   ],
+   "lost_share": 0.44583333333333336,
+   "lost": 214,
+   "drones": 480,
+   "arrived_share": 0.5541666666666667,
+   "lost_by_kind": {
+    "straight": 0.73125,
+    "orca": 0.0,
+    "stopper": 0.60625
+   }
+  }
+ ]
+}

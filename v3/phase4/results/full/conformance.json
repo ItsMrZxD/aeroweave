@@ -1,0 +1,35 @@
+{
+  "seed": 1,
+  "stats": {
+    "drone_ticks": 5120000,
+    "holding": 3555896,
+    "braking": 418420,
+    "pushed": 5118637,
+    "jumps": 23895,
+    "stops": 10639,
+    "worlds": 800,
+    "speed_error": 0.019941938919755122,
+    "radius_used": 0,
+    "hold_used": 0.8304121960186501,
+    "top_speed": 7.980915748044496,
+    "motor_used": 4.993487761880636,
+    "residual": 1.7763568394002505e-15
+  },
+  "failures": {
+    "command is clean": 0,
+    "airspeed limit": 0,
+    "velocity rule": 0,
+    "position rule": 0,
+    "Lemma 1: speed error": 0,
+    "Lemma 3: X grows": 0,
+    "Lemma 3: radius": 0,
+    "Lemma 4: |Y - xs|": 0,
+    "Lemma 4: |x - xs|": 0,
+    "Lemma 4: speed": 0,
+    "Lemma 4: command": 0,
+    "braking: reaches the hold in time": 0,
+    "braking: ticks and place as the formula says": 0
+  },
+  "first": {},
+  "passed": true
+}

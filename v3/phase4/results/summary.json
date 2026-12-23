@@ -1,0 +1,87 @@
+{
+ "model2": {
+  "proven": true,
+  "marks": {
+   "a": true,
+   "b": true,
+   "c": true,
+   "d": true,
+   "e": true,
+   "f": true,
+   "g": true,
+   "h": true,
+   "i": true,
+   "j": true,
+   "k": true
+  },
+  "limits": {
+   "wind_m_s": 2.0,
+   "position_m": 0.7072,
+   "push_m_s2": 0.1
+  },
+  "engine_ticks": 5120000,
+  "hostile": {
+   "flights": 3300,
+   "touched": 0,
+   "bare_touched": 3294,
+   "alarms": 0
+  },
+  "first_braking_m": 5.5571006835606696
+ },
+ "model3": {
+  "proven": true,
+  "marks": {
+   "a": true,
+   "b": true,
+   "braking": true,
+   "c": true,
+   "d": true,
+   "e": true,
+   "k": true
+  },
+  "limits": {
+   "wind_m_s": 1.0,
+   "position_m": 0.7072
+  },
+  "engine_ticks": 9425975,
+  "hostile": {
+   "flights": 3300,
+   "touched": 0,
+   "bare_touched": 3297,
+   "alarms": 0
+  },
+  "first_braking_m": 8.593647660985262
+ },
+ "blocked": {
+  "straight": [
+   69,
+   80
+  ],
+  "keeping right": [
+   0,
+   80
+  ]
+ },
+ "model4": {
+  "ways": {
+   "watchman": {
+    "flights": 1060,
+    "touched": 0,
+    "alarm_flights": 1017,
+    "median_first_alarm_s": 0.14
+   },
+   "no watchman": {
+    "flights": 1060,
+    "touched": 519,
+    "alarm_flights": 0
+   },
+   "no shield": {
+    "flights": 1060,
+    "touched": 1058,
+    "alarm_flights": 0
+   }
+  },
+  "bodies": 4,
+  "nominal_place_worst_m": 5.57740728925071
+ }
+}

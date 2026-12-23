@@ -81,7 +81,7 @@ class TestTypes(unittest.TestCase):
                          {"position", "velocity", "heading", "battery"})
 
     def test_fault_names(self):
-        self.assertEqual(sorted(FAULT_NAMES), list(range(1, 14)))
+        self.assertEqual(sorted(FAULT_NAMES), list(range(1, 16)))
         self.assertEqual(FAULT_CODES["battery_drain"], 10)
         self.assertEqual((FAULT_CODES["gps_jump"], FAULT_CODES["range_burst"]), (11, 12))
 
@@ -90,7 +90,7 @@ class TestTypes(unittest.TestCase):
 
     def test_struct_sizes(self):
         # As in aeroweave.h on a 64-bit build.
-        self.assertEqual(cengine.API_VERSION, 11)
+        self.assertEqual(cengine.API_VERSION, 12)
         sizes = {cengine._Range: 24, cengine._Fault: 32, cengine._GroundObs: 64}
         for struct_type, size in sizes.items():
             self.assertEqual(ctypes.sizeof(struct_type), size, struct_type.__name__)

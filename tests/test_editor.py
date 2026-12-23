@@ -1,4 +1,4 @@
-"""The world editor (editor/index.html, docs/p2-spec.md P2a) in a headless Chrome.
+"""The world editor (editor/index.html, docs/guide.md) in a headless Chrome.
 
 Like test_viewer.py: the page is opened with ?test=1 and writes what it did into
 <pre id="aw-test">. With no ?open= it draws a world with synthetic mouse events and

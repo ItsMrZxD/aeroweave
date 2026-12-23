@@ -1,4 +1,4 @@
-"""Score the built-in defender on defense-bench-1 (docs/p4e-spec.md, P4e).
+"""Score the built-in defender on defense-bench-1 (docs/guide.md).
 
     python examples/defense_bench.py [--seeds N]
 
@@ -6,7 +6,7 @@ Runs the built-in TeamDefender over the frozen defense-bench-1 set, prints the
 aggregated metric bundle (95% CIs) for each scene, then a paired comparison of
 sparse vs dense sensor coverage on the same two-sided approach (d05 vs d06) with a
 significance verdict. A bundle, not one number: leakage and timing sit beside
-tracking quality and cost (P47).
+tracking quality and cost.
 """
 
 import argparse

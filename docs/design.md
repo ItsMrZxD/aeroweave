@@ -1,6 +1,6 @@
 # AEROWEAVE design
 
-Detailed design behind `PLAN.md`. Decisions live in PLAN.md; this file says how they work.
+Detailed design: how the parts work.
 
 ## 1. Words we use
 
@@ -70,7 +70,7 @@ Each drone is a disk: position, velocity, heading, radius, mass, battery.
 
 - **Two command types.** Velocity (multicopter style): followed with **limited acceleration** and **limited top speed**, like a real flight controller would. Speed + turn rate (fixed-wing style, needed by formation laws like Justh-Krishnaprasad): drone keeps its speed within limits and turns at the asked rate, capped by a max turn rate. The drone type in the scenario says which commands it accepts.
 - Forces: drag, wind (steady + gusts).
-- **Model versions.** The scenario key `model` (1, 2 or 3, default 2; model 3 is §4a) picks the physics and draw rules. Model 1 is the first engine and must stay byte-identical (pinned hashes, proved by tests that force `"model": 1`). Found scenarios and bench-1 stay on model 1. The model is part of the snapshot.
+- **Model versions.** The scenario key `model` (1 to 4, default 2; model 3 is §4a, model 4 is §4b) picks the physics and draw rules. Model 1 is the first engine and must stay byte-identical (pinned hashes, proved by tests that force `"model": 1`). Found scenarios and bench-1 stay on model 1. The model is part of the snapshot.
 - **Wind and battery, model 2.** The command is still a ground-velocity setpoint. The inner loop is `t = clamp(cmd, max_speed*motor)`, `air = v - wind`, `a = clamp((t - v)/response_time + air*drag, max_accel*motor)`, `v += (a - air*drag)*dt`, then the airspeed `v - wind` is capped at `max_speed`. Light wind is rejected, wind beyond the thrust authority or beyond `max_speed` pushes the drone off course. Battery drains from `|v - wind|^2` (velocity drones) or the speed through the air (turn drones), so a hover in wind costs battery. Model 1 only felt wind through drag.
 - **Turn drones** may have `max_bank`: the turn rate is also capped at `9.81 * tan(max_bank) / max(speed, 0.1)`, a coordinated turn.
 - **Collisions:** drone-drone (disks), drone-obstacle (rectangles and polygons), world edges. A collision creates an event. By default the drone is marked crashed and stops.
@@ -84,9 +84,9 @@ Upgrade path, one step at a time: 2.5D (altitude added, done as model 3, §4a) �
 
 ## 4a. Physics, model 3 (3D)
 
-Spec: `docs/p1-3d-spec.md`. Opt-in with `"model": 3`; models 1 and 2 are untouched. Code: `core/src/world3.cpp`, the rest in `world.cpp`.
+Opt-in with `"model": 3`; models 1 and 2 are untouched. Code: `core/src/world3.cpp`, the rest in `world.cpp`.
 
-**Drone model.** A point mass with a thrust vector, a tilt limit and first-order lags. No rotors, no body attitude: this is the cheap end of the trade-off Flightmare and Aerial Gym describe (research P30-P31). It is enough for swarm and defence algorithms, not for flight-controller tuning. `z` is up, the ground is `z = 0`, gravity 9.81.
+**Drone model.** A point mass with a thrust vector, a tilt limit and first-order lags. No rotors, no body attitude: this is the cheap end of the trade-off Flightmare and Aerial Gym describe ([Flightmare](https://arxiv.org/abs/2009.00563), 2020, and [Aerial Gym Simulator](https://arxiv.org/abs/2503.01471), 2025). It is enough for swarm and defence algorithms, not for flight-controller tuning. `z` is up, the ground is `z = 0`, gravity 9.81.
 
 Each physics tick, for a multicopter (`fly_multicopter`):
 
@@ -112,11 +112,24 @@ A turn drone keeps its 2D flight (`fly_turn3`) and gets a climb rate through the
 - *GPS* gets a z reading with its own noise and drift (`position_noise_z`, `position_drift_z`, default 1.5× the horizontal ones). Rate and dropout are shared.
 - *Velocity* gets vz, with the same noise and bias rule.
 - *Barometer* (`altitude`, flag `AW_OBS_ALTITUDE`): the truth plus noise (`baro_noise`) and a random-walk drift (`baro_drift`), fresh every control step. The fault `baro_drift` grows the error; the override `perfect_altitude` removes noise, drift and the GPS z error.
-- *Range finder* is a multi-row lidar (research P33): the horizontal fan is row 0, extra rows (`range_rows`) are the same beams tilted by an elevation, and `range_down` / `range_up` add one beam straight down or up. Beams hit the ground, the ceiling, and obstacle sides, tops and undersides (an exact ray against the pulled-up shape). Beam order: row by row, then down, then up.
+- *Range finder* is a multi-row lidar (as Gazebo's lidar): the horizontal fan is row 0, extra rows (`range_rows`) are the same beams tilted by an elevation, and `range_down` / `range_up` add one beam straight down or up. Beams hit the ground, the ceiling, and obstacle sides, tops and undersides (an exact ray against the pulled-up shape). Beam order: row by row, then down, then up.
 - *Neighbours, radio and the ground link* use 3D distance. The neighbour reading adds `dz`, `dvz`; the ground station has an optional `z`.
 - *Random draws* are keyed as on model 2 (§5). The new draws have their own stream keys, so they never shift an existing one.
 
-**Pinned.** Model 3 flights have their own pinned hashes (`kModel3` in `core/tests/test_unchanged.cpp`, over the `*3` structs), Windows only, next to the model 1 and model 2 ones. The goal for flat flights is that a scenario at one altitude behaves as on model 2 (the P1 proofs in `TODO.md` say whether it does).
+**Pinned.** Model 3 flights have their own pinned hashes (`kModel3` in `core/tests/test_unchanged.cpp`, over the `*3` structs), Windows only, next to the model 1 and model 2 ones. The goal for flat flights is that a scenario at one altitude behaves as on model 2.
+
+## 4b. Physics, model 4 (rotors)
+
+Spec: `docs/model4.md`. Opt-in with `"model": 4`; models 1 to 3 are untouched. Code: `core/src/world4.cpp`
+(body, rotors, controller, air, battery) and `core/src/contact4.cpp`.
+
+- A rigid body on 4, 6 or 8 rotors. Each physics tick is split into substeps (default 4). The built-in flight
+  controller runs in every substep and sees the true state; sensors feed the user's controller only.
+- World angular momentum is what is integrated, so a body that spins without outside torque keeps it exactly.
+- Every function that is not `+ - * /` or a square root comes from `core/src/pmath.h`. That is what makes runs the same on
+  other systems. Shared code (random numbers, sensors, radio) takes its functions from a small `Maths` object that picks the
+  system's library for models 1 to 3 and `pmath.h` for model 4.
+- Bodies touch the ground and tops at points (feet and rotor tips), and walls and each other as balls.
 
 ## 5. Sensors and radio
 
@@ -207,7 +220,7 @@ Per run: pass/fail, mission success, time to finish, collisions, closest approac
 
 An experiment runs scenarios × controllers × seeds, in parallel processes, then writes a table per controller with averages and **95% confidence intervals**. "Algorithm A beats B" needs many seeds, not one lucky run.
 
-**Standard benchmark set:** AEROWEAVE ships a fixed set of benchmark scenarios (with fixed seed lists), so results from different algorithms, or different people, can be compared directly. The research surveys (P16, P17) say the field lacks exactly this.
+**Standard benchmark set:** AEROWEAVE ships a fixed set of benchmark scenarios (with fixed seed lists), so results from different algorithms, or different people, can be compared directly. Two surveys (Rahman, Sarkar and Lutui, *A Survey on Multi-UAV Path Planning*, and Li, Li, Zhang and Meng, *A Comprehensive Review of Path-Planning Algorithms for Multi-UAV Swarms*, both Drones 2025) say the field lacks exactly this.
 
 **Test thoroughness report:** each experiment lists which conditions, fault types and mission tags it actually covered, and which it didn't.
 
@@ -230,13 +243,14 @@ One file, `viewer/index.html`, no build step, no server needed. Open a run folde
 - MCAP export (`python/aeroweave/mcap.py`): a run folder becomes an MCAP file for Foxglove. Standard library only (`zlib.crc32`), chunked without compression, with message indexes and a summary section. Channels `/scene`, `/drones`, `/events` use Foxglove's JSON schemas; `/aeroweave/frame` holds the raw frame line. Rerun cannot read it: its MCAP import takes Foxglove messages only as Protobuf.
 
 **3D view (P1, `viewer/view3d.js`).** A run with `"dims": 3` gets a Top / 3D switch on each map. Top is the 2D canvas above. 3D is plain WebGL2 with no library, in its own classic script (`<script src>`, not a module), so the page still opens from disk. Design:
-- `index.html` decides what to draw (colours, states, which layers are on, the scene of obstacles and zones); `view3d.js` only draws it and moves the camera. Each map owns two stacked canvases: a WebGL one for the world and a 2D one on top for what has a fixed size on screen (labels, state rings, crosses), so those stay sharp and cheap.
+- The page is `index.html`, `viewer.css` and the plain scripts in `viewer/js/`, loaded in order (split 2026-12-22, only moved: `base`, then one file per part of the page, `start` last).
+- The scripts in `js/` decide what to draw (colours, states, which layers are on, the scene of obstacles and zones); `view3d.js` only draws it and moves the camera. Each map owns two stacked canvases: a WebGL one for the world and a 2D one on top for what has a fixed size on screen (labels, state rings, crosses), so those stay sharp and cheap.
 - One orbit camera is shared by all views, so two compared runs turn and zoom together. Drag turns, wheel zooms, right-drag or Shift-drag pans; double-click or Reset view returns to a start view fitted to the world box (footprint, content height).
 - Drones are spheres drawn **instanced in one draw call** (position, radius, colour, and a flag for the half-open look of the second run in an overlay compare, per instance), with a minimum on-screen size, plus a thin line down to the ground. 1000 drones stay at a smooth frame rate.
 - Obstacles are prisms (footprint from `z0` to `z1`) with directional shading; the see-through switch draws them as faint faces. Zones are faint volumes. Trails are line vertices with a cap (`TRAIL_LIMIT`), longer runs get coarser trails. Picking projects the drones to the screen: the front-most drone under the click, else the nearest within a few pixels.
 - It fits into the shared parts: timeline, charts, panels, selection, themes and compare mode all stay on the 2D side of the page. Without WebGL2 the 3D button is disabled with a note, and a run without `dims` never shows the switch.
 
-Replay screen layout (`docs/viewer-1-spec.md`): left = fleet list (only visible rows exist, so 1000 drones stay fast) and layer switches; centre = map with zoom, pan, fit and follow, charts below; right = inspector with Run, Drone and Failure tabs; bottom = fault lanes, timeline, controls and the filterable events list. Panel and layer choices are kept in `localStorage`. The map draws background and drones every frame; paths and trails are cached on canvases that are only shifted while the camera moves, then redrawn. When served over http, `?open=<folder>[&compare=<run>]` loads folders through the server's directory listing (`python -m http.server`).
+Replay screen layout: left = fleet list (only visible rows exist, so 1000 drones stay fast) and layer switches; centre = map with zoom, pan, fit and follow, charts below; right = inspector with Run, Drone and Failure tabs; bottom = fault lanes, timeline, controls and the filterable events list. Panel and layer choices are kept in `localStorage`. The map draws background and drones every frame; paths and trails are cached on canvases that are only shifted while the camera moves, then redrawn. When served over http, `?open=<folder>[&compare=<run>]` loads folders through the server's directory listing (`python -m http.server`).
 
 ## 12. Testing
 
@@ -260,9 +274,10 @@ So the same seed always gives the same run:
 - The world step is single-threaded. Speed comes from running many worlds in parallel processes.
 - Random numbers only from our own seeded generator (one stream per drone and per sensor), never `rand()` or the clock.
 - Never loop over unordered containers where order changes results. Drones are always processed in id order.
-- **Tie-break rule:** events that fall on the same tick are always handled in the same order: time, then event-type priority, then drone id. The goal is strong determinism: every step identical, not only the end result (research P28).
+- **Tie-break rule:** events that fall on the same tick are always handled in the same order: time, then event-type priority, then drone id. The goal is strong determinism: every step identical, not only the end result (Wiśniewski, Grobelna and Karatkevich, *Determinism in Cyber-Physical Systems Specified by Interpreted Petri Nets*).
 - No `-ffast-math` or other flags that let the compiler reorder float math (`-ffp-contract=off` too, also on Linux).
-- Byte-identical runs hold for one binary on one platform. Windows is the reference; Linux parity is reported by CI, not promised.
+- Models 1 to 3: byte-identical runs hold for one binary on one platform. Windows is the reference; Linux parity is reported by CI, not promised, because they use the system's maths library.
+- Model 4 uses its own maths functions (`core/src/pmath.h`). Its runs are checked to be the same on Windows, on Linux and in browsers.
 - Every run records engine version, API version, git commit and compiler, so a result can be traced back.
 
 ## 15. Risks
@@ -276,7 +291,7 @@ So the same seed always gives the same run:
 
 ## 16. Find failures (M7)
 
-Idea from AmbieGen (research P8): let AEROWEAVE hunt for the situations that break an algorithm.
+Idea from AmbieGen (Humeniuk, Khomh and Antoniol, 2023): let AEROWEAVE hunt for the situations that break an algorithm.
 
 - **What gets searched:** a list of numbers that changes a base scenario: wind strength and direction, fault types and times, obstacle positions and sizes, radio loss. Each setting has a min and max set by the user.
 - **Two goals at once:** the run should go **badly** (fail the pass/fail rules, or score low) and be **new** (different from failures already found). Without the second goal the search finds the same failure over and over.

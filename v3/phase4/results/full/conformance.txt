@@ -1,0 +1,18 @@
+drone ticks 5120000, worlds 800, braking 418420, holding 3555896, stops 10639
+pushed 5118637, wind jumps under a drone 23895
+largest speed 7.9809 m/s; speed error 0.019942 of Z 0.020001
+motor used 4.9935 of 5; hold 0.8304 of disc 0.9438 m; residual 1.8e-15
+  command is clean                              ok
+  airspeed limit                                ok
+  velocity rule                                 ok
+  position rule                                 ok
+  Lemma 1: speed error                          ok
+  Lemma 3: X grows                              ok
+  Lemma 3: radius                               ok
+  Lemma 4: |Y - xs|                             ok
+  Lemma 4: |x - xs|                             ok
+  Lemma 4: speed                                ok
+  Lemma 4: command                              ok
+  braking: reaches the hold in time             ok
+  braking: ticks and place as the formula says  ok
+all ticks agree (22 s)

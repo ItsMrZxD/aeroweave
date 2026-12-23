@@ -1,4 +1,4 @@
-"""Flocking from local rules (P12: Olfati-Saber 2006, after Reynolds).
+"""Flocking from local rules (Olfati-Saber 2006, after Reynolds).
 
 Every drone sees only its neighbours and its own waypoint, and adds up:
 

@@ -1,0 +1,37 @@
+{
+  "seed": 1,
+  "stats": {
+    "tube_ticks": 3989711,
+    "hold_ticks": 5436264,
+    "worlds": 100,
+    "wind_jumps": 40451,
+    "pulls": 919914,
+    "stuck": 2,
+    "top_speed": 8.125211067018217,
+    "Z_top": 0.7200211708860691,
+    "speed_used": 0.6096467189077491,
+    "path_used": 0.9007208359489416,
+    "X_used": 0.9999062371610276,
+    "disc_used": 0.47727394650995447,
+    "u_used": 0.874323583057537,
+    "residual": 2.1192214649801144e-12
+  },
+  "failures": {
+    "engine rule": 0,
+    "truth inside the level": 0,
+    "speed within iv Z": 0,
+    "size within iy Z": 0,
+    "direction within iy Z / g": 0,
+    "path to the truth at most Z": 0,
+    "|X| within its bound": 0,
+    "place within |X| + spread Z": 0,
+    "hold: inside the disc": 0,
+    "hold: |X| within BX": 0,
+    "hold: command at most u": 0,
+    "hold: inside level 0": 0,
+    "hold: speed within iv Z": 0,
+    "hold: no alarm": 0
+  },
+  "first": {},
+  "passed": true
+}

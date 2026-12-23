@@ -1,4 +1,4 @@
-"""The built-in defender in action (docs/p4d-spec.md, P4d).
+"""The built-in defender in action (docs/guide.md).
 
     python examples/defend.py [--seed N]
 

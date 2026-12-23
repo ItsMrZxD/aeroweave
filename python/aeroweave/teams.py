@@ -1,4 +1,4 @@
-"""Teams, protected zones and the team-aware runner (docs/p4-spec.md, P4a).
+"""Teams, protected zones and the team-aware runner (docs/guide.md).
 
 Everything here is abstract and sits above the engine: an intruder "gets through"
 when its true position is inside a protected zone, and is "tagged" when a defender
@@ -26,6 +26,7 @@ from dataclasses import dataclass
 
 from .byo import attacker_factories
 from .controller import DroneController
+from .models import is_3d, model_of
 from .runner import RunResult, _ControllerFailure, _PerDrone, _rng, run
 from .scenario import TEAM_ROLES, ScenarioError, load_scenario
 from .sensors_defense import SensorField, write_detections
@@ -101,7 +102,7 @@ class _Referee:
 
     def __init__(self, scenario):
         self.zones = zones_of(scenario)
-        self.tall = scenario.get("model") == 3
+        self.tall = is_3d(scenario)
         roles = roles_of(scenario)
         self.intruders = [i for i, role in roles.items() if role == "intruder"]
         self.defenders = {i: capture_radius_of(scenario, i)
@@ -300,12 +301,14 @@ class TeamRunner:
                              f"got {attackers!r}")
         resolved = resolve_scenario(load_scenario(scenario))
         roles = roles_of(resolved)
+        # The key that makes a battery drain: model 4 has its own kind of battery.
+        drains = "capacity_wh" if model_of(resolved) == 4 else "hover_drain"
         for d in resolved.get("drones", []):
             battery = resolved["drone_types"].get(d.get("type"), {}).get("battery", {})
-            if d.get("team") == "intruder" and not battery.get("hover_drain", 0) > 0:
+            if d.get("team") == "intruder" and not battery.get(drains, 0) > 0:
                 raise ScenarioError(
                     f'drone type "{d.get("type")}" flies an intruder and needs a '
-                    '"battery" with "hover_drain" above 0, so that a tag can set it down')
+                    f'"battery" with "{drains}" above 0, so that a tag can set it down')
         referee = _Referee(resolved)
         controllers = self._with_attackers(resolved, attackers)
         driver = _TeamDriver(self._factories(roles, controllers), roles)

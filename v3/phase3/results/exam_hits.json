@@ -1,0 +1,184 @@
+{
+ "none": {
+  "roundabout": {
+   "drone": 181,
+   "obstacle": 32,
+   "other": 0,
+   "pusher into a wall": 32
+  },
+  "corridor": {
+   "drone": 976,
+   "obstacle": 402,
+   "other": 0,
+   "pusher into a wall": 385
+  }
+ },
+ "rulebook": {
+  "roundabout": {
+   "drone": 4,
+   "obstacle": 21,
+   "other": 0,
+   "pusher into a wall": 21
+  },
+  "corridor": {
+   "drone": 20,
+   "obstacle": 345,
+   "other": 0,
+   "pusher into a wall": 343
+  }
+ },
+ "random": {
+  "roundabout": {
+   "drone": 18,
+   "obstacle": 21,
+   "other": 0,
+   "pusher into a wall": 21
+  },
+  "corridor": {
+   "drone": 70,
+   "obstacle": 433,
+   "other": 0,
+   "pusher into a wall": 339
+  }
+ },
+ "keep right": {
+  "roundabout": {
+   "drone": 128,
+   "obstacle": 4,
+   "other": 0,
+   "pusher into a wall": 4
+  },
+  "corridor": {
+   "drone": 267,
+   "obstacle": 1512,
+   "other": 0,
+   "pusher into a wall": 408
+  }
+ },
+ "phase 0 rule": {
+  "roundabout": {
+   "drone": 29,
+   "obstacle": 34,
+   "other": 0,
+   "pusher into a wall": 34
+  },
+  "corridor": {
+   "drone": 154,
+   "obstacle": 419,
+   "other": 0,
+   "pusher into a wall": 413
+  }
+ },
+ "orca for all": {
+  "roundabout": {
+   "drone": 2,
+   "obstacle": 5,
+   "other": 0,
+   "pusher into a wall": 5
+  },
+  "corridor": {
+   "drone": 261,
+   "obstacle": 111,
+   "other": 0,
+   "pusher into a wall": 40
+  }
+ },
+ "without 4s-any-lower-descend": {
+  "roundabout": {
+   "drone": 14,
+   "obstacle": 24,
+   "other": 0,
+   "pusher into a wall": 24
+  },
+  "corridor": {
+   "drone": 63,
+   "obstacle": 348,
+   "other": 0,
+   "pusher into a wall": 344
+  }
+ },
+ "without always-both-bands": {
+  "roundabout": {
+   "drone": 12,
+   "obstacle": 32,
+   "other": 0,
+   "pusher into a wall": 32
+  },
+  "corridor": {
+   "drone": 77,
+   "obstacle": 399,
+   "other": 0,
+   "pusher into a wall": 393
+  }
+ },
+ "without 4s-any-faster-climb": {
+  "roundabout": {
+   "drone": 6,
+   "obstacle": 19,
+   "other": 0,
+   "pusher into a wall": 19
+  },
+  "corridor": {
+   "drone": 41,
+   "obstacle": 349,
+   "other": 0,
+   "pusher into a wall": 347
+  }
+ },
+ "none, 4 of 16 ignoring": {
+  "roundabout": {
+   "drone": 181,
+   "obstacle": 32,
+   "other": 0,
+   "pusher into a wall": 32
+  },
+  "corridor": {
+   "drone": 976,
+   "obstacle": 402,
+   "other": 0,
+   "pusher into a wall": 385
+  }
+ },
+ "rulebook, 4 of 16 ignoring": {
+  "roundabout": {
+   "drone": 16,
+   "obstacle": 18,
+   "other": 0,
+   "pusher into a wall": 18
+  },
+  "corridor": {
+   "drone": 94,
+   "obstacle": 325,
+   "other": 0,
+   "pusher into a wall": 324
+  }
+ },
+ "none, 8 of 16 ignoring": {
+  "roundabout": {
+   "drone": 181,
+   "obstacle": 32,
+   "other": 0,
+   "pusher into a wall": 32
+  },
+  "corridor": {
+   "drone": 976,
+   "obstacle": 402,
+   "other": 0,
+   "pusher into a wall": 385
+  }
+ },
+ "rulebook, 8 of 16 ignoring": {
+  "roundabout": {
+   "drone": 57,
+   "obstacle": 18,
+   "other": 0,
+   "pusher into a wall": 18
+  },
+  "corridor": {
+   "drone": 325,
+   "obstacle": 306,
+   "other": 0,
+   "pusher into a wall": 303
+  }
+ }
+}

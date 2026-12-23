@@ -1,4 +1,4 @@
-"""Heading consensus over radio (P24: Jadbabaie, Lin, Morse 2003; P23).
+"""Heading consensus over radio (Jadbabaie, Lin, Morse 2003).
 
 Turn drones fly at a constant speed and start off in different directions. Every
 step each one broadcasts its heading. Each takes the average direction of its own

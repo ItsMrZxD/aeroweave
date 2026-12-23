@@ -1,4 +1,4 @@
-"""Detection sensors (docs/p4b-spec.md, P4b)."""
+"""Detection sensors (docs/guide.md)."""
 
 import json
 import math

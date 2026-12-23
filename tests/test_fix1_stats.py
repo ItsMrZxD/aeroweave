@@ -1,4 +1,4 @@
-"""Review fix round 1, part C (docs/m5-spec.md section 9): corrections, bootstrap
+"""Statistics fixes (docs/design.md): corrections, bootstrap
 and signed-rank intervals, rules on bounds, the seed planner, the pairing check
 and the new experiment keys. No DLL."""
 

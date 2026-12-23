@@ -1,4 +1,4 @@
-// Voxel occupancy collision (model 3): docs/p2-spec.md, section P2b.
+// Voxel occupancy collision (model 3): docs/guide.md.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>

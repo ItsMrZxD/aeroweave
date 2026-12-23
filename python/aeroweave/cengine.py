@@ -8,6 +8,7 @@ and run tools/gen_capi.py.
 
 import ctypes
 import json
+import math
 import struct
 import sys
 from collections import Counter
@@ -22,7 +23,7 @@ from .engine import Engine, EngineError, World
 from .types import (CMD_TURN, CMD_TURN3, CMD_VELOCITY, CMD_VELOCITY3, FAULT_CODES,
                     FAULT_NAMES, FAULT_STRENGTHS, OVERRIDE_CODES, OVERRIDE_NAMES,
                     Envelope, Event, GroundObs, Neighbour, Obs, Range, RadioOutcome,
-                    State)
+                    State, State4)
 
 API_VERSION = _capi.API_VERSION
 
@@ -44,7 +45,7 @@ _Range = _capi.aw_range
 _Fault = _capi.aw_fault
 _GroundObs = _capi.aw_ground_obs
 _RadioOutcome = _capi.aw_radio_outcome
-# The 3D ones, used for model 3 worlds.
+# The 3D ones, used for model 3 and 4 worlds.
 _Command3 = _capi.aw_command3
 _Obs3 = _capi.aw_obs3
 _State3 = _capi.aw_state3
@@ -52,6 +53,7 @@ _Neighbour3 = _capi.aw_neighbour3
 _Range3 = _capi.aw_range3
 _GroundObs3 = _capi.aw_ground_obs3
 _Imu3 = _capi.aw_imu_reading3
+_State4 = _capi.aw_state4
 
 # CWorld.set_outcome_detail
 OUTCOME_DETAIL = {
@@ -84,7 +86,8 @@ def _codes(struct_type, skip=0):
 # faster than reading ctypes fields one by one.
 _LAYOUTS = {kind: struct.Struct("<" + _codes(kind)) for kind in
             (_Obs, _State, _Event, _Neighbour, _RadioMsg, _Range, _GroundObs,
-             _RadioOutcome, _Obs3, _State3, _Neighbour3, _Range3, _GroundObs3, _Imu3)}
+             _RadioOutcome, _Obs3, _State3, _Neighbour3, _Range3, _GroundObs3, _Imu3,
+             _State4)}
 
 # One _Neighbour in two parts: the observer id, and the fields of a Neighbour.
 _OBSERVER = struct.Struct(f"<i{ctypes.sizeof(_Neighbour) - 4}x")
@@ -106,7 +109,8 @@ def _obs3(row, neighbours=(), ranges=(), age=0.0, imu=None):
         return Obs(drone_id, flags, x, y, vx, vy, heading, battery, neighbours, (), ranges,
                    age, z, vz, altitude)
     return Obs(drone_id, flags, x, y, vx, vy, heading, battery, neighbours, (), ranges,
-               age, z, vz, altitude, *imu[1:], has_imu=True)
+               age, z, vz, altitude, *imu[1:], has_imu=True,
+               specific_force=bool(imu[0] & _capi.AW_IMU_SPECIFIC_FORCE))
 
 
 def _state3(row):
@@ -202,9 +206,9 @@ class CWorld(World):
         self._lib = lib
         self._h = handle
         self.cheat = cheat
-        self._imu = imu      # some drone type has "imu": true (model 3)
+        self._imu = imu      # some drone type has "imu": true (3D)
         self._buffers = {}
-        self._three_d = lib.aw_model_version(handle) == 3
+        self._three_d = lib.aw_model_version(handle) in (3, 4)
 
     def _handle(self):
         if not self._h:
@@ -231,7 +235,7 @@ class CWorld(World):
             arr = (_Command3 * max(len(commands), 1))()
             for i, (drone_id, c) in enumerate(commands.items()):
                 arr[i] = _Command3(drone_id, _KINDS3.get(c.kind, c.kind), c.a, c.b,
-                                   getattr(c, "c", 0.0), 0.0)
+                                   getattr(c, "c", 0.0), getattr(c, "d", 0.0))
         else:
             arr = (_Command * max(len(commands), 1))()
             for i, (drone_id, c) in enumerate(commands.items()):
@@ -381,6 +385,28 @@ class CWorld(World):
         return [State(*row) for row in
                 self._read(self._lib.aw_truth, _State, self.MAX_DRONES)]
 
+    def truth4(self):
+        return [State4(row[0], row[1], row[2:6], row[6:9], row[9:17], *row[17:])
+                for row in self._read(self._lib.aw_truth4, _State4, self.MAX_DRONES)]
+
+    def rotor_model(self, drone_id, airspeed, rates, rotor_speeds):
+        h = self._handle()
+        three = ctypes.c_double * 3
+        speeds = (ctypes.c_double * 8)(*rotor_speeds)
+        force, torque = three(), three()
+        self._check(self._lib.aw_rotor_model(h, drone_id, three(*airspeed), three(*rates),
+                                             speeds, force, torque))
+        return tuple(force), tuple(torque)
+
+    def track_separation(self, on=True):
+        self._check(self._lib.aw_track_separation(self._handle(), 1 if on else 0))
+
+    def min_separation(self):
+        h = self._handle()
+        buf = self._buffer(ctypes.c_double, self.MAX_DRONES)
+        n = self._check(self._lib.aw_min_separation(h, buf, len(buf)))
+        return [None if math.isinf(gap) else gap for gap in buf[:n]]
+
     def events(self):
         return [Event(time, kind, drone, other, value)
                 for time, kind, drone, other, _pad, value in
@@ -432,7 +458,7 @@ class CWorld(World):
         return buf[:self._check(self._lib.aw_out_of_range_counts(h, buf, len(buf)))]
 
     def set_voxels(self, origin, cell, shape, bits):
-        """Model 3 only (see World.set_voxels): the grid has to be attached before
+        """Models 3 and 4 (see World.set_voxels): the grid has to be attached before
         the first step, and is not part of the snapshot."""
         h = self._handle()
         ox, oy, oz = origin
@@ -452,7 +478,7 @@ class CWorld(World):
         self._check(self._lib.aw_restore(self._handle(), data, len(data)))
 
     def model_version(self):
-        """The engine model this world flies by (scenario key "model"): 1, 2 or 3."""
+        """The engine model this world flies by (scenario key "model"): 1 to 4."""
         return self._check(self._lib.aw_model_version(self._handle()))
 
     def time(self):

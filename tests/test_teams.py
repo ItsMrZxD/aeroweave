@@ -1,4 +1,4 @@
-"""Teams, protected zones and the team-aware runner (docs/p4-spec.md, P4a)."""
+"""Teams, protected zones and the team-aware runner (docs/guide.md)."""
 
 import json
 import math

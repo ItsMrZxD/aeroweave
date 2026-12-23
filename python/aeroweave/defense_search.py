@@ -1,4 +1,4 @@
-"""Blind-spot search for a defender (docs/p4f-spec.md, P4f).
+"""Blind-spot search for a defender (docs/guide.md).
 
 v1's failure search hunts a single controller's failures by maximising a generic
 "badness"; a defender is a team scored by leakage, so this is a thin search of its

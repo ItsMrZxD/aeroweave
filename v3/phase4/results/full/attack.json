@@ -1,0 +1,433 @@
+{
+  "seed": 1,
+  "claims": {
+    "flights": {
+      "flights": 2000,
+      "touched": 0,
+      "bare_touched": 1998,
+      "alarms": 0,
+      "replaced_share": 0.6975175,
+      "closest": 0.023328970374697944,
+      "top_speed": 7.997749845678812,
+      "steps": 1200000,
+      "by": {
+        "style wall": [
+          286,
+          0,
+          286
+        ],
+        "wind calm": [
+          336,
+          0,
+          336
+        ],
+        "error random": [
+          420,
+          0,
+          420
+        ],
+        "style corner": [
+          286,
+          0,
+          286
+        ],
+        "error optimistic": [
+          413,
+          0,
+          412
+        ],
+        "style obstacle": [
+          286,
+          0,
+          286
+        ],
+        "style bang-bang": [
+          286,
+          0,
+          286
+        ],
+        "style random": [
+          286,
+          0,
+          284
+        ],
+        "error constant": [
+          400,
+          0,
+          400
+        ],
+        "style diver": [
+          285,
+          0,
+          285
+        ],
+        "error alternating": [
+          357,
+          0,
+          356
+        ],
+        "style not-a-number": [
+          285,
+          0,
+          285
+        ],
+        "wind steady-outward": [
+          336,
+          0,
+          336
+        ],
+        "error exact": [
+          410,
+          0,
+          410
+        ],
+        "wind stripes-x": [
+          336,
+          0,
+          336
+        ],
+        "wind checker": [
+          334,
+          0,
+          334
+        ],
+        "wind random": [
+          329,
+          0,
+          328
+        ],
+        "wind fine": [
+          329,
+          0,
+          328
+        ]
+      },
+      "failures": []
+    },
+    "pairs": {
+      "flights": 1000,
+      "touched": 0,
+      "bare_touched": 996,
+      "alarms": 0,
+      "replaced_share": 0.695795,
+      "closest": 0.03248831033299815,
+      "top_speed": 7.997780923172869,
+      "steps": 600000,
+      "by": {
+        "style chase": [
+          143,
+          0,
+          143
+        ],
+        "wind calm": [
+          168,
+          0,
+          168
+        ],
+        "error alternating": [
+          183,
+          0,
+          182
+        ],
+        "style swap": [
+          143,
+          0,
+          139
+        ],
+        "style wall": [
+          143,
+          0,
+          143
+        ],
+        "error random": [
+          207,
+          0,
+          206
+        ],
+        "style bang-bang": [
+          143,
+          0,
+          143
+        ],
+        "error optimistic": [
+          212,
+          0,
+          212
+        ],
+        "style random": [
+          143,
+          0,
+          143
+        ],
+        "style diver": [
+          143,
+          0,
+          143
+        ],
+        "error constant": [
+          206,
+          0,
+          205
+        ],
+        "style not-a-number": [
+          142,
+          0,
+          142
+        ],
+        "wind steady-outward": [
+          168,
+          0,
+          167
+        ],
+        "error exact": [
+          192,
+          0,
+          191
+        ],
+        "wind stripes-x": [
+          168,
+          0,
+          168
+        ],
+        "wind checker": [
+          168,
+          0,
+          167
+        ],
+        "wind random": [
+          167,
+          0,
+          166
+        ],
+        "wind fine": [
+          161,
+          0,
+          160
+        ]
+      },
+      "failures": []
+    },
+    "swarms": {
+      "flights": 300,
+      "touched": 0,
+      "bare_touched": 300,
+      "alarms": 0,
+      "replaced_share": 0.7802791529152915,
+      "closest": 0.03811863241735547,
+      "top_speed": 7.998991270233218,
+      "steps": 180000,
+      "by": {
+        "style chase": [
+          43,
+          0,
+          43
+        ],
+        "wind calm": [
+          55,
+          0,
+          55
+        ],
+        "error alternating": [
+          55,
+          0,
+          55
+        ],
+        "style swap": [
+          43,
+          0,
+          43
+        ],
+        "error exact": [
+          44,
+          0,
+          44
+        ],
+        "style wall": [
+          43,
+          0,
+          43
+        ],
+        "error constant": [
+          74,
+          0,
+          74
+        ],
+        "style bang-bang": [
+          43,
+          0,
+          43
+        ],
+        "error optimistic": [
+          63,
+          0,
+          63
+        ],
+        "style random": [
+          43,
+          0,
+          43
+        ],
+        "error random": [
+          64,
+          0,
+          64
+        ],
+        "style diver": [
+          43,
+          0,
+          43
+        ],
+        "style not-a-number": [
+          42,
+          0,
+          42
+        ],
+        "wind steady-outward": [
+          49,
+          0,
+          49
+        ],
+        "wind stripes-x": [
+          49,
+          0,
+          49
+        ],
+        "wind checker": [
+          49,
+          0,
+          49
+        ],
+        "wind random": [
+          49,
+          0,
+          49
+        ],
+        "wind fine": [
+          49,
+          0,
+          49
+        ]
+      },
+      "failures": []
+    }
+  },
+  "damaged": [
+    {
+      "name": "no hold",
+      "caught": true,
+      "flights": 1,
+      "setup": {
+        "seed": 13000000,
+        "claim": 1,
+        "style": "wall",
+        "wind": "calm",
+        "error": "optimistic",
+        "push": "toward",
+        "steps": 3000
+      },
+      "real_touched": false,
+      "closest": 0.0
+    },
+    {
+      "name": "radius without E",
+      "caught": true,
+      "flights": 1,
+      "setup": {
+        "seed": 13000000,
+        "claim": 1,
+        "style": "wall",
+        "wind": "calm",
+        "error": "optimistic",
+        "push": "toward",
+        "steps": 600
+      },
+      "real_touched": false,
+      "closest": 0.0
+    },
+    {
+      "name": "motor limit not kept",
+      "caught": true,
+      "flights": 4,
+      "setup": {
+        "seed": 13000003,
+        "claim": 1,
+        "style": "bang-bang",
+        "wind": "random",
+        "error": "constant",
+        "push": "toward",
+        "steps": 600
+      },
+      "real_touched": false,
+      "closest": 7.216449660063518e-16
+    },
+    {
+      "name": "plan taken without the test",
+      "caught": true,
+      "flights": 1,
+      "setup": {
+        "seed": 13000000,
+        "claim": 1,
+        "style": "wall",
+        "wind": "calm",
+        "error": "exact",
+        "push": "none",
+        "steps": 600
+      },
+      "real_touched": false,
+      "closest": 0.0
+    },
+    {
+      "name": "book not asked",
+      "caught": true,
+      "flights": 1,
+      "setup": {
+        "seed": 13000000,
+        "claim": 2,
+        "style": "chase",
+        "wind": "calm",
+        "error": "alternating",
+        "push": "toward",
+        "steps": 600
+      },
+      "real_touched": false,
+      "closest": -0.03798630418794796
+    },
+    {
+      "name": "other's body forgotten",
+      "caught": true,
+      "flights": 1,
+      "setup": {
+        "seed": 13000000,
+        "claim": 3,
+        "style": "chase",
+        "wind": "calm",
+        "error": "optimistic",
+        "push": "toward",
+        "steps": 600
+      },
+      "real_touched": false,
+      "closest": -0.006293158332755233
+    },
+    {
+      "name": "own body forgotten",
+      "caught": true,
+      "flights": 1,
+      "setup": {
+        "seed": 13000000,
+        "claim": 1,
+        "style": "wall",
+        "wind": "calm",
+        "error": "optimistic",
+        "push": "toward",
+        "steps": 600
+      },
+      "real_touched": false,
+      "closest": 0.0
+    }
+  ],
+  "marks": {
+    "c": true,
+    "d": true,
+    "e": true
+  }
+}

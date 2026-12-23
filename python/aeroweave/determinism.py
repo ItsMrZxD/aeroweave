@@ -1,4 +1,4 @@
-"""Determinism qualification (docs/p5-spec.md, P5b).
+"""Determinism qualification (docs/guide.md).
 
 qualify() runs one (scenario, controller, fault schedule, seed) several times and
 classifies the system under test:

@@ -1,4 +1,4 @@
-"""Readers for the world importer (docs/p2-spec.md, P2c). Python standard library only.
+"""Readers for the world importer (docs/guide.md). Python standard library only.
 
 Each reader returns a `Model`: `triangles` (the surface of a mesh, each a tuple of
 three (x, y, z) points) and/or `prisms` (convex footprints pulled up, each

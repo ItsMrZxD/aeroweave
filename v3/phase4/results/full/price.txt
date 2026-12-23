@@ -1,0 +1,29 @@
+first braking at 5.65 m/s, straight at a wall (centre to wall):
+  exact       phase0 10.19 m (came to 0.82 m)   new 4.88 m (came to 1.24 m)
+  optimistic  phase0 9.51 m (came to 0.30 m)   new 4.09 m (came to 0.54 m)
+  pessimistic phase0 10.86 m (came to 1.52 m)   new 5.56 m (came to 1.96 m)
+top speed: slowest direction 7.979, axis 7.979, diagonal 7.979 m/s (Phase 0: 5.65 per axis)
+corridor of 50 m, flown with each kind of reading error:
+   6.0 m  exact 8.0 s  constant 8.0 s  random 8.0 s  optimistic 8.0 s
+   5.0 m  exact 8.0 s  constant 8.0 s  random 8.0 s  optimistic 8.0 s
+   4.5 m  exact 8.0 s  constant 8.0 s  random 8.0 s  optimistic 8.0 s
+   4.0 m  exact 8.0 s  constant 8.0 s  random 8.0 s  optimistic 8.0 s
+   3.5 m  exact 8.0 s  constant 8.0 s  random 8.1 s  optimistic NO (no room to start)
+   3.0 m  exact 8.0 s  constant 8.0 s  random NO (no room to start)  optimistic NO (no room to start)
+   2.6 m  exact 8.0 s  constant NO (no room to start)  random NO (no room to start)  optimistic NO (no room to start)
+trips: 100 fields, unshielded touched in 1, shielded touched in 0, shielded did not arrive in 0
+  median 12.82 s against 12.64 s: 1.014 times (over the 99 fields the unshielded one finished)
+crossing circles, blocked for good:
+  4 drones, straight        7 of 14 runs, 50 % arrived, 0 with a touch
+  8 drones, straight        9 of 13 runs, 34 % arrived, 0 with a touch
+  12 drones, straight       13 of 13 runs, 0 % arrived, 0 with a touch
+  4 drones, keeping right   0 of 14 runs, 100 % arrived, 0 with a touch
+  8 drones, keeping right   0 of 13 runs, 100 % arrived, 0 with a touch
+  12 drones, keeping right  0 of 13 runs, 100 % arrived, 0 with a touch
+time per shield step, one drone, obstacles (ms): median 0.082, 95th 0.177, max 3.08
+time per shield step, crossing circles (ms): median 0.188, 95th 0.455, max 36.32
+mark f braking within 6 m: met
+mark g 7.5 m/s every way: met
+mark h 5 m corridor: met
+mark i trips within 1.3: met
+(325 s)

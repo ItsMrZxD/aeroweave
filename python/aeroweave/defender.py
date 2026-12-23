@@ -1,4 +1,4 @@
-"""The built-in reference defender (docs/p4d-spec.md, P4d).
+"""The built-in reference defender (docs/guide.md).
 
 A team of defender drones protects a zone: the scenario's sensors detect incoming
 drones, a tracker turns the detections into tracks, the defender decides which
@@ -28,7 +28,7 @@ drone that skims the edge of the engage range can be misread as a threat for a f
 steps, because a far track's velocity is too noisy to extrapolate -- the engage
 range and the persistence count keep that rare, not impossible.
 
-Modeling boundary (review 2, docs/review-2-response.md P3): the brain is a single
+Modeling boundary: the brain is a single
 shared coordinator. It fuses the ground sensors' detections and each responder's own
 reported observation with no inter-node link model -- no message loss, latency or
 jamming between a sensor or a responder and the brain. Sensing delay (one step) and
@@ -44,6 +44,7 @@ from dataclasses import dataclass
 
 from .command import Command
 from .controller import DroneController
+from .models import is_3d
 from .scenario import load_scenario
 from .sensors_defense import SensorField
 from .teams import zones_of
@@ -57,7 +58,7 @@ _FRIENDLY_RADIUS = 3.0  # m: a track this near a responder's own reported positi
 #                         is never a threat. Above the capture radius, so a real
 #                         intruder is only mistaken for a friend once it is as good as
 #                         tagged, which the referee settles by geometry anyway.
-# Limit (review 2 P2): this is proximity only, not identity. An intruder that shadows a
+# Limit (a known limit): this is proximity only, not identity. An intruder that shadows a
 # responder within _FRIENDLY_RADIUS is suppressed; the gap is the band between the
 # capture radius and _FRIENDLY_RADIUS, where it is dropped but not yet tagged. A robust
 # IFF would match identity + kinematics over several steps and never suppress a track
@@ -104,7 +105,7 @@ class _Body:
 def _configs(scenario):
     """(DefenderConfig, TrackerConfig) from the scenario's "defense" block."""
     block = scenario.get("defense", {})
-    dim = 3 if scenario.get("model") == 3 else 2
+    dim = 3 if is_3d(scenario) else 2
     cfg = DefenderConfig()
     for key in ("classify", "assign"):
         for name, value in block.get(key, {}).items():
@@ -163,7 +164,7 @@ class TeamDefender:
     def reset(self, info):
         scenario = resolve_scenario(load_scenario(info["scenario"]))
         seed = info.get("seed", 0)
-        self.tall = scenario.get("model") == 3
+        self.tall = is_3d(scenario)
         self.zones = zones_of(scenario)
         self.config, trackcfg = _configs(scenario)
         if self._given is not None:

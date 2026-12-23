@@ -1,4 +1,4 @@
-"""Defense metrics + benchmark (docs/p4e-spec.md, P4e)."""
+"""Defense metrics + benchmark (docs/guide.md)."""
 
 import json
 import pathlib

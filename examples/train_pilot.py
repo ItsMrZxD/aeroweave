@@ -1,4 +1,4 @@
-"""Train a pilot from scratch, in pure stdlib (docs/p3-spec.md, P3c).
+"""Train a pilot from scratch, in pure stdlib (docs/guide.md).
 
     python examples/train_pilot.py                       # a few minutes
     python examples/train_pilot.py --generations 10 --pop 24 --out /tmp/p.json

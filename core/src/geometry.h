@@ -128,6 +128,76 @@ inline double ray_disk(Vec2 centre, double r, Vec2 p, Vec2 d, double limit) {
     return std::min(limit, along - std::sqrt(half2));
 }
 
+/* ---- A ball against a shape (model 4, amendment 25) ----------------------- */
+
+// The nearest point q of the shape's outline to p, and the outward normal of
+// the edge it is on. Returns the distance.
+inline double outline_point(const Obstacle& o, Vec2 p, Vec2& q, Vec2& out) {
+    const Vec2 box[4] = {{o.min_x, o.min_y}, {o.max_x, o.min_y},
+                         {o.max_x, o.max_y}, {o.min_x, o.max_y}};
+    const Vec2* at = o.rect ? box : o.points.data();
+    const size_t n = o.rect ? 4 : o.points.size();
+    double turn = 0.0;  // above 0: the corners go counter-clockwise
+    for (size_t i = 0, j = n - 1; i < n; j = i++) turn += at[j].x * at[i].y - at[i].x * at[j].y;
+    double best = std::numeric_limits<double>::infinity();
+    for (size_t i = 0, j = n - 1; i < n; j = i++) {
+        const Vec2 ab = at[i] - at[j];
+        const Vec2 ap = p - at[j];
+        const double len2 = ab.x * ab.x + ab.y * ab.y;
+        if (!(len2 > 0.0)) continue;
+        const double t = std::clamp((ap.x * ab.x + ap.y * ab.y) / len2, 0.0, 1.0);
+        const Vec2 d = ap - ab * t;
+        const double far = d.x * d.x + d.y * d.y;
+        if (far < best) {
+            best = far;
+            q = at[j] + ab * t;
+            const double scale = (turn > 0.0 ? 1.0 : -1.0) / std::sqrt(len2);
+            out = {ab.y * scale, -ab.x * scale};
+        }
+    }
+    return std::sqrt(best);
+}
+
+// True if the ball (centre c, radius r) is in the shape and the shape's top is
+// more than 1 cm above the centre (a lower one is met by the contact points).
+// n points out of the shape, depth is how far the ball must move along it.
+inline bool ball_touches(const Obstacle& o, Vec3 c, double r, Vec3& n, double& depth) {
+    if (!(o.z1 > c.z + 0.01)) return false;
+    if (c.x + r < o.min_x || c.x - r > o.max_x || c.y + r < o.min_y || c.y - r > o.max_y ||
+        c.z + r < o.z0) {
+        return false;
+    }
+    Vec2 q, out;
+    const double side = outline_point(o, {c.x, c.y}, q, out);
+    const bool within = inside_shape(o, {c.x, c.y});
+    if (within && c.z >= o.z0) {  // the centre is inside: the nearest free face
+        depth = side;
+        n = {out.x, out.y, 0.0};
+        if (o.z1 - c.z < depth) {
+            depth = o.z1 - c.z;
+            n = {0.0, 0.0, 1.0};
+        }
+        if (o.z0 > 0.0 && c.z - o.z0 < depth) {
+            depth = c.z - o.z0;
+            n = {0.0, 0.0, -1.0};
+        }
+        depth += r;
+        return true;
+    }
+    const double dx = within ? 0.0 : c.x - q.x;
+    const double dy = within ? 0.0 : c.y - q.y;
+    const double dz = std::min(c.z - o.z0, 0.0);
+    const double far = std::sqrt(dx * dx + dy * dy + dz * dz);
+    if (!(far < r)) return false;
+    if (far > 1e-12) {
+        n = {dx / far, dy / far, dz / far};
+    } else {
+        n = {out.x, out.y, 0.0};
+    }
+    depth = r - far;
+    return true;
+}
+
 // True if two drone disks overlap (just touching does not count).
 inline bool disks_overlap(Vec2 a, double ra, Vec2 b, double rb) {
     const double dx = b.x - a.x;

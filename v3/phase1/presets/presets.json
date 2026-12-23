@@ -1,0 +1,1125 @@
+{
+ "note": "Parameters for engine model 4 presets. SI units. kind says how each value was obtained; guess means guess.",
+ "rho": 1.225,
+ "g": 9.81,
+ "sources": {
+  "forster2015": {
+   "title": "System Identification of the Crazyflie 2.0 Nano Quadrocopter",
+   "authors": "J. Foerster",
+   "year": 2015,
+   "url": "https://www.research-collection.ethz.ch/handle/20.500.11850/214143"
+  },
+  "bc_pwm": {
+   "title": "PWM to Thrust (Bitcraze measurement table, Crazyflie 2.x)",
+   "authors": "Bitcraze",
+   "year": null,
+   "url": "https://www.bitcraze.io/documentation/repository/crazyflie-firmware/master/functional-areas/pwm-to-thrust/"
+  },
+  "bc_rpm3": {
+   "title": "Measuring propeller RPM: Part 3",
+   "authors": "T. (Bitcraze)",
+   "year": 2015,
+   "url": "https://www.bitcraze.io/2015/02/measuring-propeller-rpm-part-3/"
+  },
+  "bc_21p": {
+   "title": "Datasheet Crazyflie 2.1+ Rev 1",
+   "authors": "Bitcraze",
+   "year": 2024,
+   "url": "https://www.bitcraze.io/documentation/hardware/crazyflie_2_1_plus/crazyflie_2_1_plus-datasheet.pdf"
+  },
+  "bc_bl": {
+   "title": "Datasheet Crazyflie 2.1 brushless Rev 3",
+   "authors": "Bitcraze",
+   "year": 2025,
+   "url": "https://www.bitcraze.io/documentation/hardware/crazyflie_2_1_brushless/crazyflie_2_1_brushless-datasheet.pdf"
+  },
+  "gym": {
+   "title": "gym-pybullet-drones, assets/cf2x.urdf",
+   "authors": "UTIAS DSL",
+   "year": null,
+   "url": "https://github.com/utiasDSL/gym-pybullet-drones"
+  },
+  "eschmann2024": {
+   "title": "Data-Driven System Identification of Quadrotors Subject to Motor Delays",
+   "authors": "J. Eschmann, D. Albani, G. Loianno",
+   "year": 2024,
+   "url": "https://arxiv.org/abs/2404.07837"
+  },
+  "shi2020": {
+   "title": "Neural-Swarm: Decentralized Close-Proximity Multirotor Control Using Learned Interactions",
+   "authors": "G. Shi, W. Hoenig, Y. Yue, S.-J. Chung",
+   "year": 2020,
+   "url": "https://arxiv.org/abs/2003.02992"
+  },
+  "kiran2025": {
+   "title": "Crazyflie downwash force/moment and PIV study",
+   "authors": "Kiran et al.",
+   "year": 2025,
+   "url": "https://arxiv.org/abs/2507.09463"
+  },
+  "busetto2025": {
+   "title": "Nonlinear System Identification Nano-drone Benchmark",
+   "authors": "R. Busetto, E. Cereda, M. Forgione, G. Maroni, D. Piga, D. Palossi",
+   "year": 2025,
+   "url": "https://arxiv.org/abs/2512.14450"
+  },
+  "bench_code": {
+   "title": "nanodrone-sysid-benchmark repository (models/models.py, train/thurst_drag_coeff_identification.ipynb)",
+   "authors": "IDSIA",
+   "year": 2026,
+   "url": "https://github.com/idsia-robotics/nanodrone-sysid-benchmark"
+  },
+  "graefe2026": {
+   "title": "How to Model Your Crazyflie Brushless",
+   "authors": "A. Graefe, C. Scherer, W. Hoenig, S. Trimpe",
+   "year": 2026,
+   "url": "https://arxiv.org/abs/2603.05944"
+  },
+  "bauersfeld2021": {
+   "title": "NeuroBEM: Hybrid Aerodynamic Quadrotor Model",
+   "authors": "L. Bauersfeld, E. Kaufmann, P. Foehn, S. Sun, D. Scaramuzza",
+   "year": 2021,
+   "url": "https://arxiv.org/abs/2106.08015"
+  },
+  "nb_readme": {
+   "title": "NeuroBEM dataset Readme",
+   "authors": "UZH RPG",
+   "year": 2022,
+   "url": "https://download.ifi.uzh.ch/rpg/NeuroBEM/Readme.md"
+  },
+  "kaufmann2022": {
+   "title": "A Benchmark Comparison of Learned Control Policies for Agile Quadrotor Flight (Table II)",
+   "authors": "E. Kaufmann, L. Bauersfeld, D. Scaramuzza",
+   "year": 2022,
+   "url": "https://arxiv.org/abs/2202.10796"
+  },
+  "sun2022": {
+   "title": "A Comparative Study of Nonlinear MPC and Differential-Flatness-Based Control for Quadrotor Agile Flight (Table II)",
+   "authors": "S. Sun, A. Romero, P. Foehn, E. Kaufmann, D. Scaramuzza",
+   "year": 2022,
+   "url": "https://arxiv.org/abs/2109.01365"
+  },
+  "foehn2022": {
+   "title": "Agilicious: Open-source and open-hardware agile quadrotor for vision-based flight",
+   "authors": "P. Foehn et al.",
+   "year": 2022,
+   "url": "https://arxiv.org/abs/2307.06100"
+  },
+  "faessler2018": {
+   "title": "Differential Flatness of Quadrotor Dynamics Subject to Rotor Drag",
+   "authors": "M. Faessler, A. Franchi, D. Scaramuzza",
+   "year": 2018,
+   "url": "https://arxiv.org/abs/1712.02402"
+  },
+  "russell2016": {
+   "title": "Wind Tunnel and Hover Performance Test Results for Multicopter UAS Vehicles (AHS 72nd Forum)",
+   "authors": "C. Russell, J. Jung, G. Willink, B. Glasner",
+   "year": 2016,
+   "url": "https://rotorcraft.arc.nasa.gov/Publications/files/72-2016-374.pdf"
+  },
+  "dji": {
+   "title": "Phantom 3 Advanced specifications",
+   "authors": "DJI",
+   "year": null,
+   "url": "https://www.dji.com/global/support/product/phantom-3-adv"
+  }
+ },
+ "presets": {
+  "palm_crazyflie2": {
+   "label": "Bitcraze Crazyflie 2.x, brushed",
+   "params": {
+    "mass": {
+     "value": 0.027,
+     "unit": "kg",
+     "kind": "measured",
+     "source": "forster2015; gym; shi2020",
+     "where": "Foerster App. A (28.0 g); gym urdf 0.027; datasheet 2.1+ takeoff 29 g",
+     "note": "Published: 27, 28, 29 g and 34 g (Shi, with upgraded motors). 27 g taken to match pass mark 8."
+    },
+    "inertia": {
+     "value": [1.657e-05, 1.666e-05, 2.926e-05],
+     "unit": "kg m^2",
+     "kind": "measured",
+     "source": "forster2015",
+     "where": "eq. 2.18 p. 19, pendulum, at 28 g",
+     "conversion": "diagonal of the matrix in 1e-6 kg m^2",
+     "note": "Others for CF2: 1.4/1.4/2.17e-5 (gym), 2.4/2.4/3.23e-5 (Crazyflow, used by busetto2025). List in eschmann2024 Table II."
+    },
+    "rotor_count": {
+     "value": 4,
+     "unit": "-",
+     "kind": "measured",
+     "source": "bc_21p"
+    },
+    "arm": {
+     "value": 0.046,
+     "unit": "m",
+     "kind": "computed from motor-to-motor size",
+     "source": "bc_21p; kiran2025",
+     "where": "92 mm motor to motor; Kiran 32.5 mm per axis",
+     "conversion": "32.5 mm * sqrt(2) = 45.96 mm"
+    },
+    "radius": {
+     "value": 0.0231,
+     "unit": "m",
+     "kind": "measured",
+     "source": "gym",
+     "where": "prop_radius"
+    },
+    "thrust_coeff": {
+     "value": 2.17e-08,
+     "unit": "N/(rad/s)^2",
+     "kind": "computed from measured thrust and rpm",
+     "source": "bc_pwm",
+     "where": "table rows 24.4 g/15924 rpm and 28.6 g/17174 rpm, interpolated to 27 g",
+     "conversion": "27 g: 16698 rpm = 1748.6 rad/s; 0.0662 N / 1748.6^2 = 2.166e-8",
+     "note": "Sources disagree: 2.88e-8 (gym, 3.16e-10 N/rpm^2); about 1.9e-8 from Foerster's separate thrust and speed fits (eq. 3.3, 3.4); 1.64e-8 from Kiran's 320 Hz hover. Bitcraze taken: thrust and rpm logged in one run."
+    },
+    "torque_coeff": {
+     "value": 1.29e-10,
+     "unit": "N m/(rad/s)^2",
+     "kind": "computed from measured torque/thrust ratio",
+     "source": "forster2015",
+     "where": "eq. 3.5 p. 29: torque = 0.005964552 f + 1.56e-5",
+     "conversion": "0.005964552 m * 2.17e-8 = 1.29e-10",
+     "note": "gym uses 7.24e-10 (7.94e-12 N m/rpm^2), which would need more shaft power than the measured electrical power. Rejected."
+    },
+    "rotor_inertia": {
+     "value": 5e-08,
+     "unit": "kg m^2",
+     "kind": "guess",
+     "note": "graefe2026 uses 0.5e-7 for the brushless rotor (hand fitted)"
+    },
+    "max_rotor_speed": {
+     "value": 2880,
+     "unit": "rad/s",
+     "kind": "computed from measured",
+     "source": "bc_pwm",
+     "where": "23882 rpm at 93.75 % PWM and 3.30 V",
+     "conversion": "23882 rpm = 2501 rad/s; * 3.8/3.30 = 2880 (value at 3.8 V per cell, as the model wants it)",
+     "note": "Foerster's linear fit gives 3052 rad/s at full PWM; Bitcraze step test about 25000 rpm (2618) on a full battery."
+    },
+    "min_rotor_speed": {
+     "value": 0,
+     "unit": "rad/s",
+     "kind": "guess",
+     "note": "brushed motors, no idle speed assumed"
+    },
+    "motor_tau_up": {
+     "value": 0.065,
+     "unit": "s",
+     "kind": "computed from measured",
+     "source": "forster2015; eschmann2024",
+     "where": "Foerster eq. 3.16: H2(z) = 7.23e-8/(1 - 0.96954 z^-1) at 500 Hz",
+     "conversion": "tau = -0.002 / ln(0.9695404) = 0.0647 s",
+     "note": "H1 gives 0.078 s; eschmann2024 finds 0.072 s. Latency was not removed by Foerster."
+    },
+    "motor_tau_down": {
+     "value": 0.065,
+     "unit": "s",
+     "kind": "guess",
+     "source": "bc_rpm3",
+     "where": "Bitcraze: falling slope similar to rising between 15000 and 20000 rpm"
+    },
+    "zero_thrust_pitch": {
+     "value": 0.021,
+     "unit": "m/rad",
+     "kind": "computed from measured",
+     "source": "forster2015",
+     "where": "eq. 4.8 p. 48: Kaero z = -10.311e-7 kg/rad",
+     "conversion": "p = kT / |Kz| = 2.17e-8 / 10.311e-7 = 0.0210",
+     "note": "Weak: one linear fit over oblique wind angles; his richer fit gives -3.16e-7 (p = 0.069). Geometric pitch would give about 0.005. This value sets how strong downwash is."
+    },
+    "rotor_drag": {
+     "value": 7e-07,
+     "unit": "N/(rad/s)/(m/s)",
+     "kind": "computed from measured, airframe share removed with a guessed CdA",
+     "source": "forster2015",
+     "where": "eq. 4.8 p. 48: Kaero x,y = -9.1785e-7 kg/rad",
+     "conversion": "F = K v sum(w), so kd per rotor = K (includes airframe). Body share at 2.5 m/s with CdA 0.001: 0.00383 N / (4*1735*2.5) = 2.2e-7; 9.18e-7 - 2.2e-7 = 7.0e-7",
+     "note": "Use 9.18e-7 if drag_area x,y are set to 0."
+    },
+    "translational_lift": {
+     "value": 0.0004,
+     "unit": "N/(m/s)^2",
+     "kind": "guess",
+     "source": "russell2016",
+     "where": "scaled from the Phantom fit by rotor disc area",
+     "conversion": "0.0128 * (0.0231/0.1194)^2 = 4.8e-4, rounded down"
+    },
+    "drag_area": {
+     "value": [0.001, 0.001, 0.0035],
+     "unit": "m^2",
+     "kind": "guess",
+     "note": "x,y about the side view of board, battery, motors; z from the plan view"
+    },
+    "skid_height": {
+     "value": 0.012,
+     "unit": "m",
+     "kind": "guess"
+    },
+    "battery.capacity_wh": {
+     "value": 0.925,
+     "unit": "Wh",
+     "kind": "computed from",
+     "source": "bc_21p",
+     "where": "250 mAh, 1 cell",
+     "conversion": "0.25 Ah * 3.7 V = 0.925 Wh"
+    },
+    "battery.cells": {
+     "value": 1,
+     "unit": "-",
+     "kind": "measured",
+     "source": "bc_21p"
+    },
+    "battery.resistance": {
+     "value": 0.17,
+     "unit": "ohm",
+     "kind": "computed from measured (bench supply and leads, stands in for the cell)",
+     "source": "bc_pwm",
+     "where": "4.01 V at 0.24 A, 3.30 V at 4.44 A",
+     "conversion": "(4.01-3.30)/(4.44-0.24) = 0.17"
+    },
+    "battery.idle_power": {
+     "value": 0.96,
+     "unit": "W",
+     "kind": "computed from measured",
+     "source": "bc_pwm",
+     "where": "0 % row: 0.24 A at 4.01 V",
+     "conversion": "0.24*4.01 = 0.96"
+    },
+    "battery.efficiency": {
+     "value": 0.43,
+     "unit": "-",
+     "kind": "computed from measured",
+     "source": "bc_pwm",
+     "where": "27 g thrust: about 2.0 A at 3.69 V = 7.4 W",
+     "conversion": "4 kM w^3 = 2.75 W; 2.75/(7.4-0.96) = 0.43"
+    },
+    "max_speed": {
+     "value": 3.0,
+     "unit": "m/s",
+     "kind": "guess"
+    },
+    "max_accel": {
+     "value": 5.0,
+     "unit": "m/s^2",
+     "kind": "guess"
+    },
+    "max_tilt": {
+     "value": 0.5,
+     "unit": "rad",
+     "kind": "guess"
+    },
+    "max_climb": {
+     "value": 1.5,
+     "unit": "m/s",
+     "kind": "guess"
+    },
+    "max_descent": {
+     "value": 1.0,
+     "unit": "m/s",
+     "kind": "guess"
+    },
+    "response_time": {
+     "value": 0.3,
+     "unit": "s",
+     "kind": "guess"
+    },
+    "crash_speed": {
+     "value": 3.0,
+     "unit": "m/s",
+     "kind": "guess",
+     "note": "no published damage speed"
+    }
+   },
+   "published": {
+    "hover_speed": [
+     {
+      "value": 1749,
+      "unit": "rad/s",
+      "source": "bc_pwm",
+      "where": "27 g thrust"
+     },
+     {
+      "value": 2011,
+      "unit": "rad/s",
+      "source": "kiran2025",
+      "where": "320 Hz"
+     },
+     {
+      "value": 1515,
+      "unit": "rad/s",
+      "source": "gym",
+      "where": "sqrt(m g/4/2.88e-8)"
+     }
+    ],
+    "thrust_to_weight": [
+     {
+      "value": 2.2,
+      "unit": "-",
+      "source": "forster2015",
+      "where": "4 x 0.15 N at 28 g"
+     },
+     {
+      "value": 1.78,
+      "unit": "-",
+      "source": "shi2020",
+      "where": "48 g total on a full battery, at 27 g"
+     },
+     {
+      "value": 2.25,
+      "unit": "-",
+      "source": "gym",
+      "where": "thrust2weight"
+     }
+    ],
+    "hover_power": [
+     {
+      "value": 7.4,
+      "unit": "W",
+      "source": "bc_pwm",
+      "where": "2.0 A x 3.69 V at 27 g"
+     }
+    ],
+    "flight_time": [
+     {
+      "value": 7,
+      "unit": "min",
+      "source": "bc_21p",
+      "where": "stock battery, 29 g"
+     }
+    ]
+   }
+  },
+  "palm_crazyflie21_brushless": {
+   "label": "Crazyflie 2.1 Brushless as flown in the nano-drone benchmark",
+   "params": {
+    "mass": {
+     "value": 0.045,
+     "unit": "kg",
+     "kind": "measured",
+     "source": "busetto2025",
+     "where": "sec. 4.1, with Flow deck and AI deck",
+     "note": "Datasheet takeoff weight 34 g (no decks); graefe2026 40 g, 44 g with guards. 45 g taken because this preset is for the recordings."
+    },
+    "inertia": {
+     "value": [2.3951e-05, 2.3951e-05, 3.2347e-05],
+     "unit": "kg m^2",
+     "kind": "guess (simulator values, not measured on this airframe)",
+     "source": "busetto2025",
+     "where": "sec. 4.1, taken from the Crazyflow simulator",
+     "note": "Repository code uses Jz = 3.2347e-6. graefe2026 hand fit: 1.8/2.4/3.0e-5 (40 g), 3.3/3.6/5.9e-5 (44 g with guards)."
+    },
+    "rotor_count": {
+     "value": 4,
+     "unit": "-",
+     "kind": "measured",
+     "source": "bc_bl"
+    },
+    "arm": {
+     "value": 0.05,
+     "unit": "m",
+     "kind": "measured",
+     "source": "bc_bl; busetto2025",
+     "where": "100 mm diagonal; L = 35.35 mm",
+     "conversion": "35.35*sqrt(2) = 50 mm"
+    },
+    "radius": {
+     "value": 0.0275,
+     "unit": "m",
+     "kind": "measured",
+     "source": "bc_bl",
+     "where": "55 mm propellers"
+    },
+    "thrust_coeff": {
+     "value": 3.72e-08,
+     "unit": "N/(rad/s)^2",
+     "kind": "measured (fit to flight data)",
+     "source": "bench_code",
+     "where": "notebook cell 9: m a_z against sum of squared speeds",
+     "note": "graefe2026 bench polynomial gives 3.44e-8 at full speed and about 4.3e-8 at hover."
+    },
+    "torque_coeff": {
+     "value": 1.38e-10,
+     "unit": "N m/(rad/s)^2",
+     "kind": "computed from measured bench polynomial",
+     "source": "graefe2026",
+     "where": "eq. 10 at 1722 rad/s",
+     "conversion": "x = w/2900; torque = 1e-4(-3.4x^3+8.7x^2+2.9x) N m = 4.08e-4; /1722^2 = 1.38e-10",
+     "note": "Benchmark notebook fits 7.73e-11 from yaw acceleration (scales with the assumed Jz); code uses 7.74e-12; the two also differ in sign."
+    },
+    "rotor_inertia": {
+     "value": 5e-08,
+     "unit": "kg m^2",
+     "kind": "guess (hand fitted by the authors)",
+     "source": "graefe2026",
+     "where": "Table II"
+    },
+    "max_rotor_speed": {
+     "value": 2900,
+     "unit": "rad/s",
+     "kind": "measured",
+     "source": "graefe2026; bc_bl",
+     "where": "K = 2900 rad/s; datasheet 30 g per motor",
+     "conversion": "graefe polynomial at 2900 rad/s: 0.289 N = 29.5 g"
+    },
+    "min_rotor_speed": {
+     "value": 200,
+     "unit": "rad/s",
+     "kind": "guess"
+    },
+    "motor_tau_up": {
+     "value": 0.05,
+     "unit": "s",
+     "kind": "measured",
+     "source": "graefe2026",
+     "where": "Table II"
+    },
+    "motor_tau_down": {
+     "value": 0.05,
+     "unit": "s",
+     "kind": "measured",
+     "source": "graefe2026",
+     "where": "Table II, one value for both"
+    },
+    "zero_thrust_pitch": {
+     "value": 0.01,
+     "unit": "m/rad",
+     "kind": "guess",
+     "source": "bc_bl",
+     "where": "35 mm geometric pitch",
+     "conversion": "0.035/(2 pi) = 0.0056, times about 1.8 (ratio found in the Phantom fit)"
+    },
+    "rotor_drag": {
+     "value": 1.2e-06,
+     "unit": "N/(rad/s)/(m/s)",
+     "kind": "guess",
+     "source": "forster2015",
+     "where": "brushed value scaled by radius cubed",
+     "conversion": "7.0e-7*(0.0275/0.0231)^3 = 1.18e-6"
+    },
+    "translational_lift": {
+     "value": 0.0006,
+     "unit": "N/(m/s)^2",
+     "kind": "guess",
+     "source": "russell2016",
+     "where": "Phantom fit scaled by disc area",
+     "conversion": "0.0128*(0.0275/0.1194)^2 = 6.8e-4"
+    },
+    "drag_area": {
+     "value": [0.0015, 0.0015, 0.005],
+     "unit": "m^2",
+     "kind": "guess"
+    },
+    "skid_height": {
+     "value": 0.02,
+     "unit": "m",
+     "kind": "guess"
+    },
+    "battery.capacity_wh": {
+     "value": 1.295,
+     "unit": "Wh",
+     "kind": "computed from",
+     "source": "bc_bl; busetto2025",
+     "where": "350 mAh, 1 cell, 3.7 V",
+     "conversion": "0.35*3.7 = 1.295"
+    },
+    "battery.cells": {
+     "value": 1,
+     "unit": "-",
+     "kind": "measured",
+     "source": "busetto2025"
+    },
+    "battery.resistance": {
+     "value": 0.08,
+     "unit": "ohm",
+     "kind": "guess"
+    },
+    "battery.idle_power": {
+     "value": 1.0,
+     "unit": "W",
+     "kind": "guess"
+    },
+    "battery.efficiency": {
+     "value": 0.33,
+     "unit": "-",
+     "kind": "computed from datasheet flight time, with guessed idle power and 85 % usable",
+     "source": "bc_bl",
+     "where": "10 min at 34 g",
+     "conversion": "1.295 Wh*0.85*60/10 = 6.6 W; mech 4 kM w^3 at 34 g = 1.85 W; 1.85/(6.6-1) = 0.33"
+    },
+    "max_speed": {
+     "value": 3.0,
+     "unit": "m/s",
+     "kind": "guess",
+     "source": "busetto2025",
+     "where": "recorded flights reach 3.06 m/s"
+    },
+    "max_accel": {
+     "value": 8.0,
+     "unit": "m/s^2",
+     "kind": "guess",
+     "source": "busetto2025",
+     "where": "recorded up to 12.5 m/s^2"
+    },
+    "max_tilt": {
+     "value": 1.1,
+     "unit": "rad",
+     "kind": "guess",
+     "source": "busetto2025",
+     "where": "recorded up to 62.7 deg = 1.09 rad"
+    },
+    "max_climb": {
+     "value": 2.0,
+     "unit": "m/s",
+     "kind": "guess"
+    },
+    "max_descent": {
+     "value": 1.5,
+     "unit": "m/s",
+     "kind": "guess"
+    },
+    "response_time": {
+     "value": 0.25,
+     "unit": "s",
+     "kind": "guess"
+    },
+    "crash_speed": {
+     "value": 3.0,
+     "unit": "m/s",
+     "kind": "guess"
+    }
+   },
+   "published": {
+    "hover_speed": [
+     {
+      "value": 1722,
+      "unit": "rad/s",
+      "source": "bench_code",
+      "where": "from the flight-fitted kF"
+     }
+    ],
+    "thrust_to_weight": [
+     {
+      "value": 2.67,
+      "unit": "-",
+      "source": "bc_bl",
+      "where": "4 x 30 g at 45 g"
+     },
+     {
+      "value": 2.0,
+      "unit": "-",
+      "source": "bench_code",
+      "where": "value used in the baseline model"
+     }
+    ],
+    "hover_power": [],
+    "flight_time": [
+     {
+      "value": 10,
+      "unit": "min",
+      "source": "bc_bl",
+      "where": "at 34 g, not 45 g"
+     }
+    ]
+   }
+  },
+  "racing_5in": {
+   "label": "NeuroBEM / Agilicious class, 0.77 kg, 5.1 inch propellers",
+   "params": {
+    "mass": {
+     "value": 0.772,
+     "unit": "kg",
+     "kind": "measured",
+     "source": "nb_readme",
+     "where": "Predictions Data section",
+     "note": "Paper says 752 g (bauersfeld2021 sec. IV-B); kaufmann2022 0.768; sun2022 0.75. 0.772 taken because the dataset's residuals use it."
+    },
+    "inertia": {
+     "value": [0.0025, 0.0021, 0.0043],
+     "unit": "kg m^2",
+     "kind": "measured",
+     "source": "nb_readme; kaufmann2022; sun2022",
+     "where": "same in all three"
+    },
+    "rotor_count": {
+     "value": 4,
+     "unit": "-",
+     "kind": "measured",
+     "source": "bauersfeld2021"
+    },
+    "arm": {
+     "value": [0.078, 0.116],
+     "unit": "m",
+     "kind": "computed from measured; orientation inferred",
+     "source": "sun2022",
+     "where": "Table II: l = 0.14 m, angle 56 deg",
+     "conversion": "lever arms 0.14*cos56 = 0.078 m along the nose, 0.14*sin56 = 0.116 m to the side",
+     "note": "[along the nose, to the side] (spec amendments 2 and 12). Which is which is not stated in the source: inferred from Jx > Jy, more inertia about the nose axis needs the wider spread to the sides."
+    },
+    "radius": {
+     "value": 0.0648,
+     "unit": "m",
+     "kind": "measured",
+     "source": "foehn2022",
+     "where": "Table 2: 5.1 in three-blade propeller",
+     "conversion": "5.1*0.0254/2"
+    },
+    "thrust_coeff": {
+     "value": 1.563e-06,
+     "unit": "N/(rad/s)^2",
+     "kind": "measured",
+     "source": "kaufmann2022",
+     "where": "Table II (cl)",
+     "note": "sun2022 1.51e-6."
+    },
+    "torque_coeff": {
+     "value": 1.909e-08,
+     "unit": "N m/(rad/s)^2",
+     "kind": "measured",
+     "source": "kaufmann2022",
+     "where": "Table II (cd)",
+     "note": "sun2022 2.37e-8 (24 % higher). The kaufmann pair is taken so kT and kM come from one table."
+    },
+    "rotor_inertia": {
+     "value": 9e-06,
+     "unit": "kg m^2",
+     "kind": "guess",
+     "note": "5 g prop as a rod of radius 65 mm (7e-6) plus motor bell (2e-6)"
+    },
+    "max_rotor_speed": {
+     "value": 2300,
+     "unit": "rad/s",
+     "kind": "computed from measured static thrust",
+     "source": "bauersfeld2021",
+     "where": "about 33 N total",
+     "conversion": "sqrt(33/4/1.563e-6) = 2297",
+     "note": "foehn2022 quotes 4 x 9.5 N, which gives 2465 rad/s."
+    },
+    "min_rotor_speed": {
+     "value": 200,
+     "unit": "rad/s",
+     "kind": "guess"
+    },
+    "motor_tau_up": {
+     "value": 0.033,
+     "unit": "s",
+     "kind": "measured",
+     "source": "bauersfeld2021",
+     "where": "sec. IV-D, step response",
+     "note": "foehn2022 39.1 ms."
+    },
+    "motor_tau_down": {
+     "value": 0.033,
+     "unit": "s",
+     "kind": "measured",
+     "source": "bauersfeld2021",
+     "where": "one value for both"
+    },
+    "zero_thrust_pitch": {
+     "value": 0.024,
+     "unit": "m/rad",
+     "kind": "computed from published linear z drag",
+     "source": "sun2022; kaufmann2022",
+     "where": "kz = 0.42 and 0.15 kg/s, mean 0.285",
+     "conversion": "p = 4 kT w_hover / kz = 4*1.563e-6*1097/0.285 = 0.024",
+     "note": "The two give 0.016 and 0.045. Geometric 4.8 in pitch gives 0.019."
+    },
+    "rotor_drag": {
+     "value": 5.7e-05,
+     "unit": "N/(rad/s)/(m/s)",
+     "kind": "computed from published linear drag, airframe share removed with a guessed CdA",
+     "source": "sun2022; kaufmann2022; faessler2018",
+     "where": "0.26-0.30 N s/m in x,y",
+     "conversion": "(0.28*5 - 0.5*1.225*0.01*25) / (4*1097*5) = 5.7e-5",
+     "note": "faessler2018 (610 g, another frame): 0.425 and 0.256 1/s = 0.26 and 0.16 N s/m."
+    },
+    "translational_lift": {
+     "value": 0.0025,
+     "unit": "N/(m/s)^2",
+     "kind": "computed from measured",
+     "source": "sun2022",
+     "where": "kh = 0.01 kg/m for the whole drone",
+     "conversion": "0.01/4 per rotor",
+     "note": "faessler2018 kh = 0.009 1/m (mass normalised) = 0.0055 N/(m/s)^2 total on 610 g."
+    },
+    "drag_area": {
+     "value": [0.008, 0.01, 0.02],
+     "unit": "m^2",
+     "kind": "guess"
+    },
+    "skid_height": {
+     "value": 0.03,
+     "unit": "m",
+     "kind": "guess"
+    },
+    "battery.capacity_wh": {
+     "value": 26.6,
+     "unit": "Wh",
+     "kind": "computed from",
+     "source": "foehn2022",
+     "where": "1800 mAh, 4 cells",
+     "conversion": "1.8*14.8 = 26.6"
+    },
+    "battery.cells": {
+     "value": 4,
+     "unit": "-",
+     "kind": "measured",
+     "source": "foehn2022"
+    },
+    "battery.resistance": {
+     "value": 0.02,
+     "unit": "ohm",
+     "kind": "guess"
+    },
+    "battery.idle_power": {
+     "value": 15,
+     "unit": "W",
+     "kind": "guess",
+     "note": "Jetson TX2 and flight electronics"
+    },
+    "battery.efficiency": {
+     "value": 0.7,
+     "unit": "-",
+     "kind": "computed from maker figures",
+     "source": "foehn2022",
+     "where": "9.5 N at about 400 W per motor",
+     "conversion": "w = sqrt(9.5/1.563e-6) = 2465; kM w^3 = 286 W; 286/400 = 0.72",
+     "note": "Measured near full power; hover is likely lower."
+    },
+    "max_speed": {
+     "value": 20,
+     "unit": "m/s",
+     "kind": "measured (flown)",
+     "source": "bauersfeld2021",
+     "where": "test flights up to 19.8 m/s"
+    },
+    "max_accel": {
+     "value": 30,
+     "unit": "m/s^2",
+     "kind": "guess",
+     "source": "bauersfeld2021",
+     "where": "recorded up to 46.8"
+    },
+    "max_tilt": {
+     "value": 1.2,
+     "unit": "rad",
+     "kind": "guess"
+    },
+    "max_climb": {
+     "value": 10,
+     "unit": "m/s",
+     "kind": "guess"
+    },
+    "max_descent": {
+     "value": 5,
+     "unit": "m/s",
+     "kind": "guess"
+    },
+    "response_time": {
+     "value": 0.15,
+     "unit": "s",
+     "kind": "guess"
+    },
+    "crash_speed": {
+     "value": 5,
+     "unit": "m/s",
+     "kind": "guess"
+    }
+   },
+   "published": {
+    "hover_speed": [],
+    "thrust_to_weight": [
+     {
+      "value": 4.5,
+      "unit": "-",
+      "source": "bauersfeld2021",
+      "where": "33 N at 752 g"
+     }
+    ],
+    "hover_power": [],
+    "flight_time": []
+   }
+  },
+  "camera_phantom3": {
+   "label": "DJI Phantom 3 Advanced",
+   "params": {
+    "mass": {
+     "value": 1.28,
+     "unit": "kg",
+     "kind": "measured",
+     "source": "dji",
+     "where": "takeoff weight with battery and propellers",
+     "note": "russell2016 Table 1: 2.8 lb = 1.27 kg."
+    },
+    "inertia": {
+     "value": [0.0095, 0.0095, 0.017],
+     "unit": "kg m^2",
+     "kind": "guess",
+     "note": "no measurement found; four 65 g motor+prop at 0.125 m offsets give 0.0041/0.0041/0.0081, the body, battery and camera add the rest"
+    },
+    "rotor_count": {
+     "value": 4,
+     "unit": "-",
+     "kind": "measured",
+     "source": "russell2016",
+     "where": "Table 1"
+    },
+    "arm": {
+     "value": 0.177,
+     "unit": "m",
+     "kind": "computed from measured",
+     "source": "russell2016",
+     "where": "Table 1: 9.8 x 9.9 in between rotor centres",
+     "conversion": "sqrt((9.8*0.0254/2)^2+(9.9*0.0254/2)^2) = 0.177",
+     "note": "DJI: 350 mm diagonal = 0.175."
+    },
+    "radius": {
+     "value": 0.1194,
+     "unit": "m",
+     "kind": "measured",
+     "source": "russell2016",
+     "where": "Table 1: 9.4 in rotor",
+     "conversion": "9.4*0.0254/2"
+    },
+    "thrust_coeff": {
+     "value": 1.096e-05,
+     "unit": "N/(rad/s)^2",
+     "kind": "measured",
+     "source": "russell2016",
+     "where": "Fig. 37 p. 13, full vehicle hover thrust, read from the figure's vector data",
+     "conversion": "5000 rpm: 2.697 lb = 12.00 N; /4/523.6^2 = 1.094e-5; 5300 rpm: 1.098e-5",
+     "note": "Net of airframe download. Isolated rotor is about 8 % higher (Fig. 39)."
+    },
+    "torque_coeff": {
+     "value": 1.91e-07,
+     "unit": "N m/(rad/s)^2",
+     "kind": "measured",
+     "source": "russell2016",
+     "where": "Fig. 40 p. 14 mechanical power, checked with Fig. 42 figure of merit",
+     "conversion": "5000 rpm: 27.8 W / 523.6^3 = 1.94e-7; 5300 rpm: 1.86e-7"
+    },
+    "rotor_inertia": {
+     "value": 5e-05,
+     "unit": "kg m^2",
+     "kind": "guess",
+     "note": "10 g prop as a rod of radius 119 mm (4.8e-5) plus bell"
+    },
+    "max_rotor_speed": {
+     "value": 870,
+     "unit": "rad/s",
+     "kind": "guess",
+     "note": "about 8300 rpm; russell2016 measured up to 7500 rpm (785 rad/s) on a bench supply"
+    },
+    "min_rotor_speed": {
+     "value": 130,
+     "unit": "rad/s",
+     "kind": "guess"
+    },
+    "motor_tau_up": {
+     "value": 0.05,
+     "unit": "s",
+     "kind": "guess"
+    },
+    "motor_tau_down": {
+     "value": 0.07,
+     "unit": "s",
+     "kind": "guess"
+    },
+    "zero_thrust_pitch": {
+     "value": 0.036,
+     "unit": "m/rad",
+     "kind": "computed from measured (least-squares fit)",
+     "source": "russell2016",
+     "where": "Fig. 19 and 20 p. 9: lift and drag at 6.1 m/s, 7 pitch angles, 5 rotor speeds",
+     "conversion": "fit of kT/p, kh, kd to 70 values, RMS 0.25 N; ranges 0.036 to 0.049 with the pitch range and Cz used",
+     "note": "Geometric 5.0 in pitch gives 0.020; the fit includes the change of induced flow."
+    },
+    "rotor_drag": {
+     "value": 0.000125,
+     "unit": "N/(rad/s)/(m/s)",
+     "kind": "computed from measured (same fit)",
+     "source": "russell2016",
+     "where": "Fig. 20",
+     "conversion": "airframe drag (CdA x = 0.0197) removed before the fit"
+    },
+    "translational_lift": {
+     "value": 0.017,
+     "unit": "N/(m/s)^2",
+     "kind": "computed from measured (same fit)",
+     "source": "russell2016",
+     "where": "Fig. 19",
+     "note": "Fitted as 0.0128 with a pure v^2 law at 6.1 m/s, the only speed measured. Divided by 0.755, the factor of the levelled-off law there (spec, amendment 1, v0 = 5.35 m/s), so that 6.1 m/s still matches."
+    },
+    "drag_area": {
+     "value": [0.0197, 0.0197, 0.025],
+     "unit": "m^2",
+     "kind": "x measured; y guess (= x); z computed from measured by extrapolation",
+     "source": "russell2016",
+     "where": "Fig. 30 p. 11, bare airframe, q = 1.9 lb/ft^2",
+     "conversion": "x: 0.212 ft^2 = 0.0197 m^2. z: D/q at -40,+40 deg = 0.21, 0.26 ft^2; Cz = (0.235 - 0.212 cos^2 40)/sin^2 40 = 0.268 ft^2"
+    },
+    "skid_height": {
+     "value": 0.12,
+     "unit": "m",
+     "kind": "guess"
+    },
+    "battery.capacity_wh": {
+     "value": 68,
+     "unit": "Wh",
+     "kind": "measured",
+     "source": "dji"
+    },
+    "battery.cells": {
+     "value": 4,
+     "unit": "-",
+     "kind": "measured",
+     "source": "dji",
+     "where": "4S, 15.2 V"
+    },
+    "battery.resistance": {
+     "value": 0.05,
+     "unit": "ohm",
+     "kind": "guess"
+    },
+    "battery.idle_power": {
+     "value": 10,
+     "unit": "W",
+     "kind": "guess",
+     "note": "flight electronics, gimbal, camera, radio"
+    },
+    "battery.efficiency": {
+     "value": 0.73,
+     "unit": "-",
+     "kind": "measured (on the 3DR Iris+ motor and ESC, not DJI's)",
+     "source": "russell2016",
+     "where": "Fig. 40, 41 p. 14, at 5000-5300 rpm"
+    },
+    "max_speed": {
+     "value": 16,
+     "unit": "m/s",
+     "kind": "measured (maker)",
+     "source": "dji",
+     "where": "ATTI mode, no wind"
+    },
+    "max_accel": {
+     "value": 5,
+     "unit": "m/s^2",
+     "kind": "guess"
+    },
+    "max_tilt": {
+     "value": 0.611,
+     "unit": "rad",
+     "kind": "measured (maker)",
+     "source": "dji",
+     "where": "35 deg",
+     "conversion": "35*pi/180"
+    },
+    "max_climb": {
+     "value": 5,
+     "unit": "m/s",
+     "kind": "measured (maker)",
+     "source": "dji"
+    },
+    "max_descent": {
+     "value": 3,
+     "unit": "m/s",
+     "kind": "measured (maker)",
+     "source": "dji"
+    },
+    "response_time": {
+     "value": 0.5,
+     "unit": "s",
+     "kind": "guess"
+    },
+    "crash_speed": {
+     "value": 3,
+     "unit": "m/s",
+     "kind": "guess"
+    }
+   },
+   "published": {
+    "hover_speed": [
+     {
+      "value": 534,
+      "unit": "rad/s",
+      "source": "russell2016",
+      "where": "about 5100 rpm for 2.8 lb, Fig. 37; Table 2 lists 5300 rpm as the baseline"
+     }
+    ],
+    "thrust_to_weight": [
+     {
+      "value": 2.19,
+      "unit": "-",
+      "source": "russell2016",
+      "where": "lower bound: 6.19 lb measured at 7500 rpm"
+     }
+    ],
+    "hover_power": [
+     {
+      "value": 151,
+      "unit": "W",
+      "source": "dji",
+      "where": "68 Wh x 0.85 / 23 min, derived, not measured"
+     }
+    ],
+    "flight_time": [
+     {
+      "value": 23,
+      "unit": "min",
+      "source": "dji",
+      "where": "max flight time"
+     }
+    ]
+   },
+   "wind_tunnel": {
+    "source": "russell2016 Fig. 19 and 20, read from vector data",
+    "airspeed": 6.126,
+    "columns": [
+     "rpm",
+     "pitch_deg (negative nose down)",
+     "lift_N",
+     "drag_N"
+    ],
+    "rows": [
+     [4200, -40, 5.531, -3.17],
+     [4200, -30, 7.149, -2.51],
+     [4200, -20, 8.823, -1.436],
+     [4200, -10, 9.258, -0.004],
+     [4200, -5, 9.755, 0.781],
+     [4200, -2, 9.775, 1.304],
+     [4200, 0, 9.949, 1.687],
+     [4800, -40, 7.533, -4.628],
+     [4800, -30, 9.561, -3.668],
+     [4800, -20, 10.988, -2.036],
+     [4800, -10, 11.945, -0.262],
+     [4800, -5, 12.417, 0.804],
+     [4800, -2, 12.641, 1.463],
+     [4800, 0, 12.751, 1.943],
+     [5300, -40, 9.801, -6.406],
+     [5300, -30, 11.84, -4.788],
+     [5300, -20, 13.565, -2.766],
+     [5300, -10, 14.748, -0.495],
+     [5300, -5, 15.31, 0.792],
+     [5300, -2, 15.454, 1.598],
+     [5300, 0, 15.326, 2.166],
+     [5800, -40, 11.722, -7.929],
+     [5800, -30, 14.274, -5.949],
+     [5800, -20, 16.359, -3.502],
+     [5800, -10, 17.72, -0.607],
+     [5800, -5, 17.964, 0.839],
+     [5800, -2, 18.21, 1.798],
+     [5800, 0, 18.339, 2.478],
+     [6400, -40, 14.666, -10.137],
+     [6400, -30, 17.656, -7.612],
+     [6400, -20, 20.102, -4.555],
+     [6400, -10, 21.41, -0.913],
+     [6400, -5, 21.763, 0.862],
+     [6400, -2, 22.196, 1.903],
+     [6400, 0, 22.338, 2.724]
+    ]
+   }
+  }
+ }
+}

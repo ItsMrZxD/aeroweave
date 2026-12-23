@@ -1,4 +1,4 @@
-"""Tracker: detections in, steady tracks out (docs/p4c-spec.md, P4c).
+"""Tracker: detections in, steady tracks out (docs/guide.md).
 
 Follows what the sensors report, so that a protected zone can be watched: one
 confirmed track per drone through noise and short gaps, none for false alarms.
@@ -9,7 +9,7 @@ false tracks can confirm close to a sensor, where the short range makes the
 converted covariance small enough that random alarms gate together. Because confirmed
 tracks are matched before tentative ones, a confirmed ghost in that regime can also
 capture a real intruder's detection and starve its track, not merely add a spurious
-one (review 2, docs/review-2-response.md P5). Clutter-density gating (PDA) is the real
+one. Clutter-density gating (PDA) is the real
 remedy and is out of scope here; P4d's classifier and P4e's false-track metric deal
 with it downstream.
 

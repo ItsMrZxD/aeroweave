@@ -1,5 +1,5 @@
 // Scenario: the fixed part of a world, loaded once and never changed.
-// Format version 1, see docs/m1-spec.md section 1 and docs/m3-spec.md section 1.
+// Format version 1, see docs/design.md.
 #ifndef AW_SCENARIO_H
 #define AW_SCENARIO_H
 
@@ -15,6 +15,7 @@ namespace aw {
 
 const int    kPhysicsHz = 200;
 const double kDt = 1.0 / kPhysicsHz;  // s, one physics tick
+const int    kMaxRotors = 8;          // model 4
 
 struct RangeFinder {
     int    beams = 0;         // 0 = no range finder
@@ -24,6 +25,41 @@ struct RangeFinder {
     double p_short = 0.0;     // chance 0..1 of each kind of wrong reading
     double p_max = 0.0;
     double p_rand = 0.0;
+};
+
+// What only a model 4 drone type has (docs/model4.md section 2; "radius"
+// defaults to arm + rotor_radius there). The
+// defaults are a camera quad of about 1 kg with 8 inch propellers. "computed":
+// from the others or from textbook figures for that propeller; "guess": not
+// measured, to be replaced by sourced presets. mass is shared with model 3.
+struct Frame4 {
+    double inertia[3] = {0.007, 0.007, 0.012};  // kg m^2; guess (motors at the arm ends)
+    int    rotors = 4;                  // 4, 6 or 8, layout "x"
+    double arm = 0.17;                  // m, centre to hub; guess (330 mm class frame)
+    // "arm": [x, y], 4 rotors only: the lever arms along the nose and to the side,
+    // for a frame that is not square. 0 = arm at 45 degrees.
+    double arm_x = 0.0, arm_y = 0.0;
+    double rotor_radius = 0.1016;       // m, 8 inch propeller
+    double thrust_coeff = 5.3e-6;       // N s^2; computed, CT 0.1 for that propeller
+    double torque_coeff = 7.0e-8;       // N m s^2; computed, CP 0.04
+    double rotor_inertia = 3.0e-5;      // kg m^2; guess (propeller and motor bell)
+    double max_rotor_speed = 1100.0;    // rad/s; guess, thrust 2.6 x the weight
+    double min_rotor_speed = 100.0;     // rad/s; guess, idle
+    double zero_thrust_pitch = 0.022;   // m/rad; guess, from a 4.5 inch pitch
+    double rotor_drag = 6.0e-5;         // kg/rad; guess, 0.17 N per m/s at hover
+    double translational_lift = 0.002;  // N per (m/s)^2 and rotor, at low speed; guess
+    double drag_area[3] = {0.01, 0.01, 0.03};  // CdA, m^2; guess, falls at 23 m/s
+    double skid_height = 0.08;          // m; guess
+    bool   hold_yaw = false;            // "yaw": "hold"; default "travel"
+    // Controller gains; 0 = from the motors (section 3, amendment 6).
+    double k_rate = 0.0, k_att = 0.0, kv = 0.0;
+    // The "battery" block (section 7, amendment 27). Without one it never drains.
+    bool   battery = false;
+    double capacity_wh = 0.0;
+    double cells = 4.0;
+    double resistance = 0.0;  // ohm, the whole pack
+    double idle_power = 0.0;  // W, all but the rotors
+    double efficiency = 1.0;  // shaft power out of electric power
 };
 
 struct DroneType {
@@ -82,6 +118,8 @@ struct DroneType {
     double imu_accel_noise = 0.0;   // m/s^2, std dev per axis
     double imu_gyro_noise = 0.0;    // rad/s, std dev per axis
 
+    Frame4 frame;  // model 4 only
+
     // Beams of the range finder on model 3: all rows, and with down and up.
     int row_beams() const { return range.beams * static_cast<int>(range_rows.size()); }
     int all_beams() const {
@@ -113,6 +151,13 @@ struct WindZone {
     double   wind_z = 0.0;  // m/s, model 3
 };
 
+// One wave of model 4's turbulence: amp e cos(k.(x - U t) + phase + omega t),
+// U the steady wind at 10 m.
+struct Wave {
+    Vec3   k, e;  // wave vector (rad/m), direction of the velocity it gives
+    double amp = 0.0, phase = 0.0, omega = 0.0;  // m/s, rad, rad/s
+};
+
 struct Wind {
     bool   on = false;  // false = no wind at all
     Vec2   steady;      // m/s
@@ -120,6 +165,11 @@ struct Wind {
     double gust_strength = 0.0;  // m/s, std dev per axis; 0 = no gust draws
     double gust_time = 4.0;      // s
     std::vector<WindZone> zones;
+    // Model 4 only. There gust_strength and gust_time shape a field of waves
+    // that all drones share, and "waves" gives that field outright.
+    double roughness = 0.1;       // m, of the log profile; 0 = the same at every height
+    double gust_length = 20.0;    // m
+    std::vector<Wave> waves;
 };
 
 struct RadioZone {
@@ -172,7 +222,10 @@ bool fault_strength_ok(int32_t kind, double strength);
 
 struct Scenario {
     std::string name;
-    int     model = 2;  // engine model: 1 (as in 0.0.x), 2, or 3 (3D)
+    int     model = 2;  // engine model: 1 (as in 0.0.x), 2, 3 (3D) or 4 (3D, rigid body)
+    bool    three_d() const { return model >= 3; }
+    int     substeps = 4;          // model 4: parts of a physics tick
+    double  air_density = 1.225;   // model 4, kg/m^3
     double  width = 0.0;
     double  height = 0.0;
     double  ceiling = 50.0;        // m, model 3

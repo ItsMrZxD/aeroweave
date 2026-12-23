@@ -1,4 +1,4 @@
-"""Rasterise triangles and prisms into a voxel occupancy grid (docs/p2-spec.md, P2c).
+"""Rasterise triangles and prisms into a voxel occupancy grid (docs/guide.md).
 
 Cell (i, j, k) covers origin + (i, j, k) * cell, half-open: a surface exactly on the
 boundary between two cells belongs to the upper one only. A cell is solid where a

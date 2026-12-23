@@ -1,6 +1,6 @@
 // Faults: from the scenario (at a time, or by chance) and injected at run time.
 // They start and end at the start of a control step.
-// Rules: docs/m4-spec.md section 1.
+// Rules: docs/design.md.
 #include <algorithm>
 #include <cmath>
 
@@ -12,7 +12,8 @@ namespace {
 const double kTwoPi = 6.283185307179586476925286766559;
 
 bool has_beam(int32_t kind) {
-    return kind == AW_FAULT_RANGE_DEAD_BEAM || kind == AW_FAULT_RANGE_BURST;
+    return kind == AW_FAULT_RANGE_DEAD_BEAM || kind == AW_FAULT_RANGE_BURST ||
+           kind == AW_FAULT_ROTOR_FAILURE || kind == AW_FAULT_ROTOR_DAMAGE;
 }
 
 // Is `f` the same fault as (drone, kind, beam)? The beam only matters for the
@@ -27,7 +28,7 @@ bool same_fault(const ActiveFault& f, size_t drone, int32_t kind, int32_t beam) 
 int World::inject(const aw_fault* fault, std::string& error) {
     if (!fault) {
         error = "aw_inject: no fault given";
-    } else if (fault->kind < AW_FAULT_GPS_DROPOUT || fault->kind > AW_FAULT_BARO_DRIFT) {
+    } else if (fault->kind < AW_FAULT_GPS_DROPOUT || fault->kind > AW_FAULT_ROTOR_DAMAGE) {
         error = "aw_inject: unknown fault kind " + std::to_string(fault->kind);
     } else if (index_of(fault->drone_id) == drone_count()) {
         error = "aw_inject: unknown drone id " + std::to_string(fault->drone_id);
@@ -37,6 +38,11 @@ int World::inject(const aw_fault* fault, std::string& error) {
         error = "aw_inject: strength is out of range for this fault";
     } else if (has_beam(fault->kind) && fault->beam < 0) {
         error = "aw_inject: bad beam number";
+    } else if (fault->kind >= AW_FAULT_ROTOR_FAILURE && !model4()) {
+        error = "aw_inject: rotor faults need a model 4 world";
+    } else if (fault->kind >= AW_FAULT_ROTOR_FAILURE &&
+               fault->beam >= type_of(index_of(fault->drone_id)).frame.rotors) {
+        error = "aw_inject: the drone has no rotor " + std::to_string(fault->beam);
     } else {
         aw_fault f = *fault;
         f.pad = 0;
@@ -74,7 +80,7 @@ void World::start_fault(size_t i, int32_t kind, int32_t beam, double strength,
     if (already) return;
     emit(AW_EV_FAULT, scenario_.drones[i].id, -1, static_cast<double>(kind));
     if (kind != AW_FAULT_DRONE_FAILURE) return;
-    if (model3()) {
+    if (three_d()) {
         cut_motors(i);  // it falls, and is lost where it comes down
     } else {
         lose(i, AW_LOST_FAILURE);
@@ -210,14 +216,18 @@ void World::refresh_effects() {
             case AW_FAULT_BATTERY_DRAIN:    fx.battery = f.strength; break;
             case AW_FAULT_RANGE_BURST:      bursts_[i].push_back({f.beam, f.strength}); break;
             case AW_FAULT_BARO_DRIFT:       fx.baro_rate = f.strength; break;
+            case AW_FAULT_ROTOR_FAILURE:    fx.rotor_off[f.beam] = true; break;
+            case AW_FAULT_ROTOR_DAMAGE:     fx.rotor_health[f.beam] = f.strength; break;
             case AW_FAULT_GPS_JUMP: {
                 // The direction comes from the fault's own key, so it is the same
                 // however the run got here.
                 const double angle =
                     kTwoPi * uniform_keyed(state_.seed, kStreamGpsJump, f.source,
                                            scenario_.drones[i].id, f.start_step, 0);
-                fx.jump_x = f.strength * std::cos(angle);
-                fx.jump_y = f.strength * std::sin(angle);
+                double sine = 0.0, cosine = 0.0;
+                math_.sincos(angle, sine, cosine);
+                fx.jump_x = f.strength * cosine;
+                fx.jump_y = f.strength * sine;
                 break;
             }
             default: break;  // drone_failure acts once, when it starts

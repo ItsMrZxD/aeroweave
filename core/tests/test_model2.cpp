@@ -1,4 +1,4 @@
-// Engine model 2 and the options that came with it: docs/review-fix-2-spec.md,
+// Engine model 2 and the options that came with it: docs/design.md,
 // part A.
 #include <algorithm>
 #include <cmath>
@@ -70,8 +70,8 @@ void test_model_key() {
     CHECK(aw::load_scenario(scene(quad(), one)).model == 2);
     CHECK(aw::load_scenario(scene(quad(), one, kModel1)).model == 1);
     CHECK(aw::load_scenario(scene(quad(), one, model_key(2))).model == 2);
-    expect_scenario_error(scene(quad(), one, model_key(4)), "model must be 1, 2 or 3");
-    expect_scenario_error(scene(quad(), one, "\"model\":1.5,"), "model must be 1, 2 or 3");
+    expect_scenario_error(scene(quad(), one, model_key(5)), "model must be 1, 2, 3 or 4");
+    expect_scenario_error(scene(quad(), one, "\"model\":1.5,"), "model must be 1, 2, 3 or 4");
     expect_scenario_error(scene(quad(), one, "\"model\":\"2\","), "model must be a number");
 
     for (const int model : {1, 2}) {
@@ -81,11 +81,12 @@ void test_model_key() {
         aw_destroy(w);
     }
     CHECK(aw_model_version(nullptr) == AW_ERR_INVALID_ARG);
-    CHECK(std::string(aw_engine_version()) == "0.3.0");
+    CHECK(std::string(aw_engine_version()) == "0.4.0");
     const std::string build = aw_build_info();
     CHECK(build.find("ucrt") != std::string::npos ||
           build.find("msvcrt") != std::string::npos ||
-          build.find("glibc ") != std::string::npos);
+          build.find("glibc ") != std::string::npos ||
+          build.find("emscripten ") != std::string::npos);
 }
 
 /* ---- Wind and battery ---------------------------------------------------- */
@@ -167,7 +168,7 @@ void test_keyed() {
         const double u = aw::uniform_keyed(9, 3, 0, 1, k, 0);
         CHECK(u > 0.0 && u <= 1.0);
         sum += u;
-        const aw::Vec2 g = aw::gaussian_pair_keyed(9, 3, 0, 1, k, 1);
+        const aw::Vec2 g = aw::gaussian_pair_keyed(9, 3, 0, 1, k, 1, aw::Maths{});
         squares += g.x * g.x + g.y * g.y;
     }
     CHECK(near(sum / n, 0.5, 0.01));

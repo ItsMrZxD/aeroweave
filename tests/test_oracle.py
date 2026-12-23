@@ -1,4 +1,4 @@
-"""The temporal-logic oracles (docs/p5-spec.md, P5a)."""
+"""The temporal-logic oracles (docs/guide.md)."""
 
 import json
 import math

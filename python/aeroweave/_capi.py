@@ -3,9 +3,9 @@
 
 import ctypes
 
-API_VERSION = 11
+API_VERSION = 12
 
-AW_API_VERSION = 11
+AW_API_VERSION = 12
 AW_OK = 0
 AW_ERR_INVALID_ARG = -1
 AW_ERR_NOT_IMPLEMENTED = -2
@@ -17,6 +17,9 @@ AW_CMD_VELOCITY = 1
 AW_CMD_TURN = 2
 AW_CMD_VELOCITY3 = 3
 AW_CMD_TURN3 = 4
+AW_CMD_ATTITUDE = 5
+AW_CMD_RATES = 6
+AW_CMD_MOTORS = 7
 AW_DRONE_ACTIVE = 0
 AW_DRONE_CRASHED = 1
 AW_DRONE_LANDED = 2
@@ -47,6 +50,8 @@ AW_FAULT_BATTERY_DRAIN = 10
 AW_FAULT_GPS_JUMP = 11
 AW_FAULT_RANGE_BURST = 12
 AW_FAULT_BARO_DRIFT = 13
+AW_FAULT_ROTOR_FAILURE = 14
+AW_FAULT_ROTOR_DAMAGE = 15
 AW_LINK_RADIO = 0
 AW_LINK_UPLINK = 1
 AW_LINK_DOWNLINK = 2
@@ -71,7 +76,9 @@ AW_OVR_PERFECT_GROUND_LINK = 7
 AW_OVR_NO_FAULTS = 8
 AW_OVR_NO_WIND = 9
 AW_OVR_PERFECT_ALTITUDE = 10
+AW_OVR_NO_DOWNWASH = 11
 AW_IMU_PRESENT = 0x1
+AW_IMU_SPECIFIC_FORCE = 0x2
 
 
 class aw_command(ctypes.Structure):
@@ -271,6 +278,31 @@ class aw_imu_reading3(ctypes.Structure):
     ]
 
 
+class aw_state4(ctypes.Structure):
+    _fields_ = [
+        ("drone_id", ctypes.c_int32),
+        ("status", ctypes.c_int32),
+        ("qw", ctypes.c_double),
+        ("qx", ctypes.c_double),
+        ("qy", ctypes.c_double),
+        ("qz", ctypes.c_double),
+        ("wx", ctypes.c_double),
+        ("wy", ctypes.c_double),
+        ("wz", ctypes.c_double),
+        ("rotor0", ctypes.c_double),
+        ("rotor1", ctypes.c_double),
+        ("rotor2", ctypes.c_double),
+        ("rotor3", ctypes.c_double),
+        ("rotor4", ctypes.c_double),
+        ("rotor5", ctypes.c_double),
+        ("rotor6", ctypes.c_double),
+        ("rotor7", ctypes.c_double),
+        ("voltage", ctypes.c_double),
+        ("power", ctypes.c_double),
+        ("wake", ctypes.c_double),
+    ]
+
+
 STRUCTS = (
     aw_command,
     aw_obs,
@@ -289,6 +321,7 @@ STRUCTS = (
     aw_range3,
     aw_ground_obs3,
     aw_imu_reading3,
+    aw_state4,
 )
 
 # name: (restype, [argtypes])
@@ -392,6 +425,18 @@ SIGNATURES = {
     "aw_imu3": (
         ctypes.c_int,
         [ctypes.c_void_p, ctypes.POINTER(aw_imu_reading3), ctypes.c_int]),
+    "aw_truth4": (
+        ctypes.c_int,
+        [ctypes.c_void_p, ctypes.POINTER(aw_state4), ctypes.c_int]),
+    "aw_rotor_model": (
+        ctypes.c_int,
+        [ctypes.c_void_p, ctypes.c_int32, ctypes.POINTER(ctypes.c_double), ctypes.POINTER(ctypes.c_double), ctypes.POINTER(ctypes.c_double), ctypes.POINTER(ctypes.c_double), ctypes.POINTER(ctypes.c_double)]),
+    "aw_track_separation": (
+        ctypes.c_int,
+        [ctypes.c_void_p, ctypes.c_int]),
+    "aw_min_separation": (
+        ctypes.c_int,
+        [ctypes.c_void_p, ctypes.POINTER(ctypes.c_double), ctypes.c_int]),
     "aw_set_voxels": (
         ctypes.c_int,
         [ctypes.c_void_p, ctypes.c_double, ctypes.c_double, ctypes.c_double, ctypes.c_double, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_void_p, ctypes.c_int]),

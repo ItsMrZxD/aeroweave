@@ -1,4 +1,4 @@
-"""Independent-reference verification tests (review 2, docs/review-2-response.md C7)."""
+"""Independent-reference verification tests."""
 
 import itertools
 import math

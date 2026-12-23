@@ -1,0 +1,264 @@
+{
+  "format": 1,
+  "name": "rotor-lab",
+  "_comment": "Engine model 4: four real drones, each with its own weight, motors and battery, in a light turbulent wind.",
+  "model": 4,
+  "world": {
+    "width": 120,
+    "height": 80,
+    "ceiling": 40
+  },
+  "control_hz": 50,
+  "time_limit": 30,
+  "collisions": "crash",
+  "wind": {
+    "steady": [
+      2,
+      1
+    ],
+    "gust_strength": 0.5,
+    "gust_time": 4
+  },
+  "drone_types": {
+    "palm": {
+      "_comment": "Bitcraze Crazyflie 2.x, brushed. Where each number comes from: docs/guide.md, model 4.",
+      "rotors": {
+        "count": 4,
+        "arm": 0.046,
+        "radius": 0.0231
+      },
+      "battery": {
+        "capacity_wh": 0.925,
+        "cells": 1,
+        "resistance": 0.17,
+        "idle_power": 0.96,
+        "efficiency": 0.43
+      },
+      "mass": 0.027,
+      "inertia": [
+        1.657e-05,
+        1.666e-05,
+        2.926e-05
+      ],
+      "thrust_coeff": 2.17e-08,
+      "torque_coeff": 1.29e-10,
+      "rotor_inertia": 5e-08,
+      "max_rotor_speed": 2880,
+      "min_rotor_speed": 0,
+      "motor_tau_up": 0.065,
+      "motor_tau_down": 0.065,
+      "zero_thrust_pitch": 0.021,
+      "rotor_drag": 7e-07,
+      "translational_lift": 0.0004,
+      "drag_area": [
+        0.001,
+        0.001,
+        0.0035
+      ],
+      "skid_height": 0.012,
+      "max_speed": 3.0,
+      "max_accel": 5.0,
+      "max_tilt": 0.5,
+      "max_climb": 1.5,
+      "max_descent": 1.0,
+      "response_time": 0.3,
+      "crash_speed": 3.0
+    },
+    "palm_brushless": {
+      "_comment": "Crazyflie 2.1 Brushless as flown in the nano-drone benchmark. Where each number comes from: docs/guide.md, model 4.",
+      "rotors": {
+        "count": 4,
+        "arm": 0.05,
+        "radius": 0.0275
+      },
+      "battery": {
+        "capacity_wh": 1.295,
+        "cells": 1,
+        "resistance": 0.08,
+        "idle_power": 1.0,
+        "efficiency": 0.33
+      },
+      "mass": 0.045,
+      "inertia": [
+        2.3951e-05,
+        2.3951e-05,
+        3.2347e-05
+      ],
+      "thrust_coeff": 3.72e-08,
+      "torque_coeff": 1.38e-10,
+      "rotor_inertia": 5e-08,
+      "max_rotor_speed": 2900,
+      "min_rotor_speed": 200,
+      "motor_tau_up": 0.05,
+      "motor_tau_down": 0.05,
+      "zero_thrust_pitch": 0.01,
+      "rotor_drag": 1.2e-06,
+      "translational_lift": 0.0006,
+      "drag_area": [
+        0.0015,
+        0.0015,
+        0.005
+      ],
+      "skid_height": 0.02,
+      "max_speed": 3.0,
+      "max_accel": 8.0,
+      "max_tilt": 1.1,
+      "max_climb": 2.0,
+      "max_descent": 1.5,
+      "response_time": 0.25,
+      "crash_speed": 3.0
+    },
+    "racing": {
+      "_comment": "NeuroBEM / Agilicious class, 0.77 kg, 5.1 inch propellers. Where each number comes from: docs/guide.md, model 4.",
+      "rotors": {
+        "count": 4,
+        "arm": [
+          0.078,
+          0.116
+        ],
+        "radius": 0.0648
+      },
+      "battery": {
+        "capacity_wh": 26.6,
+        "cells": 4,
+        "resistance": 0.02,
+        "idle_power": 15,
+        "efficiency": 0.7
+      },
+      "mass": 0.772,
+      "inertia": [
+        0.0025,
+        0.0021,
+        0.0043
+      ],
+      "thrust_coeff": 1.563e-06,
+      "torque_coeff": 1.909e-08,
+      "rotor_inertia": 9e-06,
+      "max_rotor_speed": 2300,
+      "min_rotor_speed": 200,
+      "motor_tau_up": 0.033,
+      "motor_tau_down": 0.033,
+      "zero_thrust_pitch": 0.024,
+      "rotor_drag": 5.7e-05,
+      "translational_lift": 0.0025,
+      "drag_area": [
+        0.008,
+        0.01,
+        0.02
+      ],
+      "skid_height": 0.03,
+      "max_speed": 20,
+      "max_accel": 30,
+      "max_tilt": 1.2,
+      "max_climb": 10,
+      "max_descent": 5,
+      "response_time": 0.15,
+      "crash_speed": 5
+    },
+    "camera": {
+      "_comment": "DJI Phantom 3 Advanced. Where each number comes from: docs/guide.md, model 4.",
+      "rotors": {
+        "count": 4,
+        "arm": 0.177,
+        "radius": 0.1194
+      },
+      "battery": {
+        "capacity_wh": 68,
+        "cells": 4,
+        "resistance": 0.05,
+        "idle_power": 10,
+        "efficiency": 0.73
+      },
+      "mass": 1.28,
+      "inertia": [
+        0.0095,
+        0.0095,
+        0.017
+      ],
+      "thrust_coeff": 1.096e-05,
+      "torque_coeff": 1.91e-07,
+      "rotor_inertia": 5e-05,
+      "max_rotor_speed": 870,
+      "min_rotor_speed": 130,
+      "motor_tau_up": 0.05,
+      "motor_tau_down": 0.07,
+      "zero_thrust_pitch": 0.036,
+      "rotor_drag": 0.000125,
+      "translational_lift": 0.017,
+      "drag_area": [
+        0.0197,
+        0.0197,
+        0.025
+      ],
+      "skid_height": 0.12,
+      "max_speed": 16,
+      "max_accel": 5,
+      "max_tilt": 0.611,
+      "max_climb": 5,
+      "max_descent": 3,
+      "response_time": 0.5,
+      "crash_speed": 3
+    }
+  },
+  "drones": [
+    {
+      "id": 0,
+      "type": "palm",
+      "x": 20,
+      "y": 16,
+      "z": 10
+    },
+    {
+      "id": 1,
+      "type": "palm_brushless",
+      "x": 20,
+      "y": 32,
+      "z": 10
+    },
+    {
+      "id": 2,
+      "type": "racing",
+      "x": 20,
+      "y": 48,
+      "z": 10
+    },
+    {
+      "id": 3,
+      "type": "camera",
+      "x": 20,
+      "y": 64,
+      "z": 10
+    }
+  ],
+  "mission": {
+    "waypoints": [
+      {
+        "drone": 0,
+        "x": 50,
+        "y": 16,
+        "radius": 2
+      },
+      {
+        "drone": 1,
+        "x": 50,
+        "y": 32,
+        "radius": 2
+      },
+      {
+        "drone": 2,
+        "x": 50,
+        "y": 48,
+        "radius": 2
+      },
+      {
+        "drone": 3,
+        "x": 50,
+        "y": 64,
+        "radius": 2
+      }
+    ]
+  },
+  "end": {
+    "on_mission_done": true
+  }
+}

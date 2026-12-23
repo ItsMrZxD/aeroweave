@@ -55,6 +55,26 @@ class World(ABC):
         """{drone_id: (distance, ...)} from the last control step, None = dead beam."""
         return {}
 
+    def truth4(self):
+        """Model 4's attitude, rates and rotor speeds: a list of State4."""
+        raise EngineError("this engine has no model 4")
+
+    def rotor_model(self, drone_id, airspeed, rates, rotor_speeds):
+        """Model 4 only: (force, torque) on a drone for a given airspeed (body axes,
+        m/s), body rates (rad/s) and rotor speeds (rad/s). The world is not changed."""
+        raise EngineError("this engine has no model 4")
+
+    def track_separation(self, on=True):
+        """Measure min_separation() from now on, or stop. Off in a new world (it
+        costs time); flights are the same either way."""
+        raise EngineError("this engine does not measure it")
+
+    def min_separation(self):
+        """Per drone, in truth() order: the smallest gap (m) to another drone over
+        the physics ticks of the last step, None if there was no other. An error
+        unless track_separation() is on."""
+        raise EngineError("this engine does not measure it")
+
     def inject(self, kind, drone_id, duration=0.0, strength=None, beam=0):
         """Start a fault (code or name) at the start of the next step.
 
