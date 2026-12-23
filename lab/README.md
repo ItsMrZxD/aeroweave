@@ -22,6 +22,7 @@ The build stops if a file that decides a flight uses maths that differs between 
 | `src/link.js` | a run to a link and back; links are checked as untrusted |
 | `src/sandbox.js` | the visitor's own controller, in a Worker without network or access to the page |
 | `src/view.js`, `src/ui.js`, `src/page.html`, `src/lab.css` | the picture and the page |
+| `../viewer/drone-mesh.js` | the drone model, the same one the replay viewer draws |
 
 ## Test
 

@@ -20,6 +20,20 @@ sys.path.insert(0, str(ROOT / "tools"))
 from worldimport.readers import read_model
 
 
+def drop_floor_sheet(tris):
+    """Leaves out a model file's floor: level triangles (Z up) that reach far past
+    everything else. Left in, they hide the drone under a square and shrink it."""
+    def reach(ts):
+        pts = [p for t in ts for p in t]
+        return max(max(p[k] for p in pts) - min(p[k] for p in pts) for k in (0, 1))
+    whole = reach(tris)
+    def floor(t):
+        level = max(p[2] for p in t) - min(p[2] for p in t) <= whole * 1e-4
+        return level and reach([t]) > whole / 2
+    rest = [t for t in tris if not floor(t)]
+    return rest if rest and reach(rest) < whole / 2 else tris
+
+
 def build(path):
     model = read_model(pathlib.Path(path))
     tris = model.triangles
@@ -31,6 +45,10 @@ def build(path):
         x, y, z = p[0], p[1], p[2]
         return (x, -z, y) if y_up else (x, y, z)
     tris = [[to_z_up(p) for p in t] for t in tris]
+    total = len(tris)
+    tris = drop_floor_sheet(tris)
+    if len(tris) < total:
+        print(f"left out a floor sheet: {total - len(tris)} triangles")
     pts = [p for t in tris for p in t]
     lo = [min(p[k] for p in pts) for k in range(3)]
     hi = [max(p[k] for p in pts) for k in range(3)]

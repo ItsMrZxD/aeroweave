@@ -24,6 +24,7 @@ sys.path.insert(0, str(ROOT / "v3" / "phase0" / "web"))
 # In this order: each may use the ones before it.
 CORE = ("engine.js", "sha256.js", "scenes.js", "pilots.js", "run.js", "why.js", "link.js")
 PAGE = ("view.js", "sandbox.js", "ui.js")
+MESH = ROOT / "viewer" / "drone-mesh.js"      # the replay viewer's drone model, drawn here too
 # What ends up in a command must be the same everywhere: only these are exact.
 EXACT = {"sqrt", "abs", "min", "max", "floor", "ceil", "trunc", "sign", "imul"}
 CHECKED = ("scenes.js", "pilots.js", "run.js", "why.js")
@@ -87,7 +88,10 @@ def build_page():
     page = HERE / "src" / "page.html"
     if not page.exists():
         return None
-    script = "\n".join([core, *((HERE / "src" / n).read_text(encoding="utf-8") for n in PAGE)])
+    # The mesh comes after view.js: core_from_page.js cuts the page where view.js begins.
+    files = [HERE / "src" / n for n in PAGE]
+    files.insert(1, MESH)
+    script = "\n".join([core, *(f.read_text(encoding="utf-8") for f in files)])
     script = script.replace("</script", "<\\/script")
     text = page.read_text(encoding="utf-8")
     css = (HERE / "src" / "lab.css").read_text(encoding="utf-8")

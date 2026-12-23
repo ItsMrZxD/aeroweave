@@ -5,8 +5,11 @@
   const FOV = 0.8, TRAIL = 100;         // rad; steps of trail behind each drone
   const VERTEX = `#version 300 es
     layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec4 c;
-    uniform mat4 vp; out vec3 vn; out vec4 vc;
-    void main() { vn = n; vc = c; gl_Position = vp * vec4(p, 1.0); }`;
+    uniform mat4 vp, place; out vec3 vn; out vec4 vc;
+    void main() { vn = dot(n, n) > 0.0 ? normalize(mat3(place) * n) : n; vc = c;
+      gl_Position = vp * place * vec4(p, 1.0); }`;
+  const STILL = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+  const BLADES = 0.1;                   // drone-mesh.js: only the four propellers are above this
   const FRAGMENT = `#version 300 es
     precision mediump float; in vec3 vn; in vec4 vc; out vec4 o;
     void main() { float l = dot(vn, vn) < 0.1 ? 1.0
@@ -50,6 +53,34 @@
     }
   }
 
+  // The drone model, sorted into the body and the four propellers, so each can turn by itself.
+  // Every part: where it starts, how many corners, and for a propeller its hub and reach.
+  function parts(mesh) {
+    const body = [], blades = [[], [], [], []];
+    for (let t = 0; t < mesh.length; t += 18) {
+      const tri = mesh.subarray(t, t + 18);
+      const up = Math.min(tri[2], tri[8], tri[14]) > BLADES;
+      const to = up ? blades[(tri[0] > 0 ? 1 : 0) + (tri[1] > 0 ? 2 : 0)] : body;
+      to.push(...tri);
+    }
+    let start = 0;
+    const list = [body, ...blades].map(data => {
+      const count = data.length / 6, lo = [1, 1, 1], hi = [-1, -1, -1];
+      for (let k = 0; k < data.length; k += 6) {
+        for (let a = 0; a < 3; a++) {
+          lo[a] = Math.min(lo[a], data[k + a]);
+          hi[a] = Math.max(hi[a], data[k + a]);
+        }
+      }
+      const hub = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, hi[2]];
+      const reach = Math.hypot(hi[0] - lo[0], hi[1] - lo[1]) / 2;
+      const part = { start, count, hub, reach };
+      start += count;
+      return part;
+    });
+    return { data: new Float32Array([body, ...blades].flat()), body: list[0], rotors: list.slice(1) };
+  }
+
   // Shared by both pictures of a split.
   const camera = { yaw: -1.9, pitch: 0.42, zoom: 1, pan: [0, 0], follow: -1 };
 
@@ -79,6 +110,17 @@
       gl.linkProgram(program);
       this.program = program;
       this.vp = gl.getUniformLocation(program, "vp");
+      this.place = gl.getUniformLocation(program, "place");
+      // The model is sent once; its colour is one value for a whole part, set when drawn.
+      this.mesh = parts(window.AW_DRONE_MESH);
+      this.model = gl.createVertexArray();
+      gl.bindVertexArray(this.model);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, this.mesh.data, gl.STATIC_DRAW);
+      [0, 1].forEach(k => {
+        gl.enableVertexAttribArray(k);
+        gl.vertexAttribPointer(k, 3, gl.FLOAT, false, 24, 12 * k);
+      });
       this.buffer = gl.createBuffer();
       this.vao = gl.createVertexArray();
       gl.bindVertexArray(this.vao);
@@ -88,7 +130,7 @@
         gl.vertexAttribPointer(k, size, gl.FLOAT, false, 40, at);
       });
       this.solid = new Soup();      // ground and buildings
-      this.bodies = new Soup();     // drones
+      this.discs = new Soup();      // the blur of each propeller
       this.lines = new Soup();
     }
 
@@ -160,7 +202,8 @@
 
       const gl = this.gl, solid = this.solid, lines = this.lines;
       solid.clear();
-      this.bodies.clear();
+      this.discs.clear();
+      const drones = [];
       lines.clear();
       const ground = rgb("--ground"), grid = rgb("--grid"), block = rgb("--block");
       const reach = radius * 2.2;
@@ -197,7 +240,7 @@
         const depth = dot([eye[0] - p[0], eye[1] - p[1], eye[2] - p[2]], back);
         const size = Math.max(run.scenario.drone_types[run.scenario.drones[i].type].rotors.arm * 1.7,
           (w < 500 ? 12 : 17) * pixel * depth);     // never too small to see
-        this.drone(p, f.subarray(k + 3, k + 7), size, colour, gone ? 0 : spin * 23 + i);
+        drones.push(this.drone(p, f.subarray(k + 3, k + 7), size, colour, gone ? 0 : spin * 23 + i));
         lines.line(p, [p[0], p[1], 0], [...colour.slice(0, 3), 0.35]);
         for (let t = Math.max(1, step - TRAIL); t <= step; t++) {
           const a = run.frames[t - 1], b = run.frames[t], fade = 0.7 * (1 - (step - t) / TRAIL);
@@ -215,9 +258,10 @@
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       gl.useProgram(this.program);
       gl.uniformMatrix4fv(this.vp, false, vp);
-      gl.bindVertexArray(this.vao);
-      gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
       const put = (soup, mode) => {
+        gl.bindVertexArray(this.vao);
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
+        gl.uniformMatrix4fv(this.place, false, STILL);
         gl.bufferData(gl.ARRAY_BUFFER, soup.data.subarray(0, soup.n), gl.STREAM_DRAW);
         gl.drawArrays(mode, 0, soup.n / 10);
       };
@@ -228,47 +272,63 @@
       gl.depthMask(false);
       gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA);
       gl.blendColor(0, 0, 0, 0.3);
-      put(this.bodies, gl.TRIANGLES);
+      this.paint(drones);
+      put(this.discs, gl.TRIANGLES);
       gl.depthFunc(gl.LESS);
       gl.depthMask(true);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-      put(this.bodies, gl.TRIANGLES);
+      this.paint(drones);
+      put(this.discs, gl.TRIANGLES);
     }
 
+    paint(drones) {
+      const gl = this.gl, nose = rgb("--nose");
+      gl.bindVertexArray(this.model);
+      const part = (shape, place, colour) => {
+        gl.vertexAttrib4fv(2, colour);
+        gl.uniformMatrix4fv(this.place, false, place);
+        gl.drawArrays(gl.TRIANGLES, shape.start, shape.count);
+      };
+      for (const d of drones) {
+        part(this.mesh.body, d.body, d.colour);
+        this.mesh.rotors.forEach((rotor, r) => part(rotor, d.rotors[r], nose));
+      }
+    }
+
+    // Where the model's parts go for one drone, and the blur of its propellers.
     drone(p, q, size, colour, turn) {
       const [w, x, y, z] = q;
-      const X = [1 - 2 * (y * y + z * z), 2 * (x * y + w * z), 2 * (x * z - w * y)];
-      const Y = [2 * (x * y - w * z), 1 - 2 * (x * x + z * z), 2 * (y * z + w * x)];
+      // The model's lamps, its front, are at -x, so its x and y run against the drone's.
+      const X = [-(1 - 2 * (y * y + z * z)), -2 * (x * y + w * z), -2 * (x * z - w * y)];
+      const Y = [-2 * (x * y - w * z), -(1 - 2 * (x * x + z * z)), -2 * (y * z + w * x)];
       const Z = [2 * (x * z + w * y), 2 * (y * z - w * x), 1 - 2 * (x * x + y * y)];
-      const to = (a, b, c) => [0, 1, 2].map(k => p[k] + size * (a * X[k] + b * Y[k] + c * Z[k]));
-      const s = this.bodies;
-      s.quad(to(0.3, 0.16, 0.1), to(-0.3, 0.16, 0.1), to(-0.3, -0.16, 0.1), to(0.3, -0.16, 0.1), Z, colour);
-      s.quad(to(0.3, 0.16, -0.1), to(-0.3, 0.16, -0.1), to(-0.3, -0.16, -0.1), to(0.3, -0.16, -0.1),
-        Z.map(v => -v), colour);
-      for (const g of [1, -1]) {
-        s.quad(to(0.3, 0.16 * g, 0.1), to(-0.3, 0.16 * g, 0.1), to(-0.3, 0.16 * g, -0.1), to(0.3, 0.16 * g, -0.1),
-          Y.map(v => v * g), colour);
-        s.quad(to(0.3 * g, 0.16, 0.1), to(0.3 * g, -0.16, 0.1), to(0.3 * g, -0.16, -0.1), to(0.3 * g, 0.16, -0.1),
-          X.map(v => v * g), colour);
-      }
-      const nose = rgb("--nose");
-      s.quad(to(0.42, 0.05, 0.05), to(0.3, 0.12, 0.05), to(0.3, -0.12, 0.05), to(0.42, -0.05, 0.05), Z, nose);
-      for (let r = 0; r < 4; r++) {
-        const a = Math.PI / 4 + r * Math.PI / 2, cx = 0.62 * Math.cos(a), cy = 0.62 * Math.sin(a);
-        const side = 0.035;
-        s.quad(to(side * Math.sin(a), -side * Math.cos(a), 0.04), to(cx + side * Math.sin(a), cy - side * Math.cos(a), 0.04),
-          to(cx - side * Math.sin(a), cy + side * Math.cos(a), 0.04), to(-side * Math.sin(a), side * Math.cos(a), 0.04),
-          Z, colour);
+      // A part turned by `a` about the upright line through (cx, cy) of the model.
+      const turned = (cx, cy, a) => {
+        const cos = Math.cos(a), sin = Math.sin(a);
+        const tx = cx - cx * cos + cy * sin, ty = cy - cx * sin - cy * cos;
+        const m = new Float32Array(16);
+        for (let k = 0; k < 3; k++) {
+          m[k] = size * (cos * X[k] + sin * Y[k]);
+          m[4 + k] = size * (cos * Y[k] - sin * X[k]);
+          m[8 + k] = size * Z[k];
+          m[12 + k] = p[k] + size * (tx * X[k] + ty * Y[k]);
+        }
+        m[15] = 1;
+        return m;
+      };
+      const disc = [...colour.slice(0, 3), 0.25];
+      for (const { hub: [cx, cy, cz], reach } of this.mesh.rotors) {
+        const at = (u, v) => [0, 1, 2].map(k =>
+          p[k] + size * ((cx + reach * u) * X[k] + (cy + reach * v) * Y[k] + cz * Z[k]));
         for (let k = 0; k < 12; k++) {
-          const a0 = k * Math.PI / 6, a1 = a0 + Math.PI / 6, disc = [...colour.slice(0, 3), 0.3];
+          const a0 = k * Math.PI / 6, a1 = a0 + Math.PI / 6;
           for (const [u, v] of [[0, 0], [Math.cos(a0), Math.sin(a0)], [Math.cos(a1), Math.sin(a1)]]) {
-            s.corner(...to(cx + 0.36 * u, cy + 0.36 * v, 0.12), 0, 0, 0, disc);
+            this.discs.corner(...at(u, v), 0, 0, 0, disc);
           }
         }
-        const b = turn * (r % 2 ? -1 : 1), bx = 0.36 * Math.cos(b), by = 0.36 * Math.sin(b);
-        s.quad(to(cx + bx - by * 0.1, cy + by + bx * 0.1, 0.13), to(cx + bx + by * 0.1, cy + by - bx * 0.1, 0.13),
-          to(cx - bx + by * 0.1, cy - by - bx * 0.1, 0.13), to(cx - bx - by * 0.1, cy - by + bx * 0.1, 0.13), Z, nose);
       }
+      return { colour, body: turned(0, 0, 0),
+        rotors: this.mesh.rotors.map(({ hub }, r) => turned(hub[0], hub[1], turn * (r % 3 ? -1 : 1))) };
     }
 
     drawFlat(run, step, picked, w, h, dpr, radius) {
