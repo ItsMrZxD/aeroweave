@@ -2,6 +2,14 @@
   <img src="docs/assets/aeroweave-logo.png" alt="AEROWEAVE" width="560">
 </p>
 
+<p align="center"><b>A virtual laboratory for testing autonomous drone and swarm algorithms.</b></p>
+
+<p align="center">
+  <a href="https://itsmrzxd.github.io/aeroweave/">Try it in your browser</a> &nbsp;|&nbsp;
+  <a href="media/aeroweave-launch.mp4">Watch the launch video</a> &nbsp;|&nbsp;
+  <a href="docs/guide.md">Read the user guide</a>
+</p>
+
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-blue.svg" alt="Python 3.10+">
@@ -10,139 +18,178 @@
   <a href="https://github.com/ItsMrZxD/aeroweave/actions/workflows/ci.yml"><img src="https://github.com/ItsMrZxD/aeroweave/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 </p>
 
-# AEROWEAVE
-
-AEROWEAVE is a drone and swarm simulator for testing control code: you write a controller in Python,
-a C++ engine flies it, and the same seed gives the same flight.
-
 ![Ten simulated drones fly through one point and crash](media/lab.gif)
 
-**[Open the lab](https://itsmrzxd.github.io/aeroweave/)** in your browser. It starts flying, and there is nothing to install.
-The same page is in this repository as `lab/dist/lab.html`.
+Drone software has to work when the GPS drops out, the wind picks up and twenty other drones want the same
+airspace. Finding out with real drones is slow and expensive. AEROWEAVE does it in simulation: you write the
+controller in Python, a C++ engine flies one drone or a thousand, and every failure can be flown again exactly
+as it happened.
 
-[Launch video](media/aeroweave-launch.mp4)
+The project has three main parts:
 
-## Three claims
+- **Drone simulator.** Fly a drone or a swarm in 2D or 3D with noisy sensors, radio, wind, obstacles and
+  faults. Compare controllers over many runs, find out why a flight failed, and search for situations that
+  break your code.
+- **Defense lab.** Protect a zone against intruder drones. Simulated radar, cameras and microphones detect
+  them, a tracker follows them, and defenders intercept. The score is how many got through.
+- **Autonomy assurance layer.** Write down what your drone must always do, test it under planned faults, and
+  get evidence that someone else can check. It also tells you if a new version is worse than the last one.
 
-All three are about the simulator. No real drone was flown.
+## Try it now
 
-### The same simulated flight in every browser and system we tried, to the last bit
+[Open the lab](https://itsmrzxd.github.io/aeroweave/). It runs the real engine inside a web page, so there is
+nothing to install. Cut a motor, turn off the GPS, then ask why the drone crashed.
 
-On engine model 4, the 20 test flights of the lab give the same fingerprint in Chrome, Edge and Firefox
-and on the engine built for Windows. In Chrome and Firefox on Windows and Linux machines, 20 of 20 match too.
+You can also [open this crash](https://itsmrzxd.github.io/aeroweave/#v1.WyJjcm9zc2luZyIsMTAsMSwic3RyYWlnaHQiLFszLDQwLDAuOF0sW10sW10sMCw2MDAsImMyNGJmNTFiZTlkNyJd).
+Your browser flies all ten drones again from the start and checks that the flight has the same fingerprint.
 
-Limit: this is model 4, on ordinary PC processors. Models 1 to 3 use the system's maths library, and their
-runs differ between Windows and Linux. Safari, phones and ARM processors were not tried.
+## Results
 
-Check: open [the lab](https://itsmrzxd.github.io/aeroweave/), then add this to the end of its address. The page flies the flight again
-and says whether the fingerprint is the same.
+| Question | Result in simulation | Read more |
+|---|---|---|
+| Can a flight be repeated exactly? | On the newest drone model, 20 of 20 test flights match in Chrome and Firefox on Windows and Linux | [How it was checked](docs/how-it-was-checked.md) |
+| Can simple rules prevent crashes between drones that don't know each other? | Three rules cut crashes from 1,591 to 390 of 6,400 drones | [The rulebook](docs/rulebook.md) |
+| Can a safety layer keep a bad controller from crashing? | 0 touches in 6,600 flights that tried to cause one, with a mathematical proof behind the method | [The shield](docs/shield.md) |
 
-```text
-#v1.WyJjcm9zc2luZyIsMTAsMSwic3RyYWlnaHQiLFszLDQwLDAuOF0sW10sW10sMCw2MDAsImMyNGJmNTFiZTlkNyJd
-```
+Each result has limits, and they matter:
 
-Or compare all 20 flights on your own engine (see [Install](#install); needs Node):
+- **Repeating a flight:** the older models 1 to 3 give the same run only on the same system. Windows and Linux
+  differ. Phones, Safari and ARM processors were not tried.
+- **The rulebook:** the gain depends on traffic. It was 53 % fewer crashes in the loosest traffic and 78 % in the
+  tightest, in two test places. See it on [the rulebook page](https://itsmrzxd.github.io/aeroweave/rulebook.html).
+- **The shield:** the proof covers models 2 and 3, one kind of drone, light wind, a good position reading and no
+  faults. It does not carry over to the newest model, and nobody outside the project has reviewed it.
 
-```powershell
-pwsh -NoProfile -File build.ps1
-node lab/test/core_from_page.js
-node --test lab/test/test_core.js
-node lab/test/cases.js
-python lab/test/native_check.py
-```
+## How it is built
 
-### Three rules cut crashes between simulated strangers by half to three quarters
+- **Engine:** about 9,000 lines of C++17 behind a plain C interface. The same code is compiled for Windows, Linux
+  and the browser (WebAssembly).
+- **Python side:** about 17,000 lines for running, measuring and explaining flights. It uses only the standard
+  library.
+- **Drone models:** four, from a simple 2D point to a rigid body on spinning rotors with a battery, contact,
+  downwash and turbulence. The newest one was compared with recorded flights of two real drones.
+- **Statistics:** results come with 95 % confidence intervals, and two controllers are compared on the same seeds.
+- **Tests:** over 1,000 Python tests and about 850,000 checks in C++, on Windows and Linux. Every push runs all but
+  the slowest, and once a week everything runs. Over 100 stored fingerprints show if an old flight changes by a
+  single bit.
+- **Failures are written down too.** [How it was checked](docs/how-it-was-checked.md) lists what missed its
+  target and where the physics is wrong.
 
-In one exam, flown once, 6,400 simulated drones an arm flew through two places the rules had never seen.
-With no rules 1,591 crashed. With the three rules 390 crashed, 75 % fewer (95 % interval 74 to 77).
+## What it does not show
 
-Limit: it depends on how crowded it is. The same places, flown again later, gave 53 % fewer in the loosest traffic
-and 78 % in the tightest. Two places only, and every drone has to sense its neighbours within 25 m.
-
-Check: open [the rulebook page](https://itsmrzxd.github.io/aeroweave/rulebook.html), or fly part of the exam again:
-
-```powershell
-python v3/phase3/again.py
-```
-
-### A shield that kept simulated drones from crashing, with a proof behind it
-
-A layer under any controller that sends velocities. For engine models 2 and 3 there is a proof that the method
-keeps a drone off walls and other shielded drones. The program that flies it is tested: 0 touches in 6,600
-hostile flights.
-
-Limit: one kind of drone, a position reading within 0.70 m (the engine's default sensors are worse, and it refuses
-them), wind of at most 2 m/s (model 2) or 1 m/s and level (model 3), no faults, one shared book of reserved space.
-Nobody outside this project has reviewed the proof. It does not carry over to model 4. Safe is not the same as
-arriving: drones that fly straight across a circle block each other.
-
-Check: two programs check the proof's numbers in exact fractions. The one for model 2 is 249 lines.
-
-```powershell
-python v3/phase4/checker.py
-python v3/phase4/checker3.py
-```
-
-[How the shield works, and how to use it](docs/shield.md).
-
-## What it is not
-
-It is a simulator. There is no evidence from real flights of your drone, and nothing here is a
-certification. Its forces were compared with recorded flights of two real drones; what that showed, good
-and bad, is in [how it was checked](docs/how-it-was-checked.md).
+AEROWEAVE tests decisions, in simulation. No real drone has been flown with it, and nothing here is a
+certification. The newest model predicts turning forces badly at high speed, and its downwash is too strong at a
+distance.
 
 Controllers are ordinary Python and run with your own rights, with no sandbox. Only run controllers you trust.
 
 ## Install
 
 You need Windows or Linux, **g++** on `PATH` (tested with 16.2, `-std=c++17`), **Python 3.10+** with no extra
-packages, and **PowerShell 7** (`pwsh`), which runs the build. Node is only needed for the lab's test.
+packages, and **PowerShell 7** (`pwsh`), which runs the build on both systems.
 
 ```powershell
 pwsh -NoProfile -File build.ps1
-```
-
-## Your first controller
-
-A controller is a class with `reset()` and `step()`. `step()` gets what one drone senses and returns a
-command. Save this in the repository root as `east.py`:
-
-```python
-# east.py
-import sys
-
-sys.path.insert(0, "python")
-from aeroweave import Command, DroneController, run
-
-
-class East(DroneController):
-    def step(self, obs):
-        return Command.velocity(3.0, 0.0)
-
-
-result = run("scenarios/one-drone-waypoint.json", East)
-print(result.verdict, result.path)
-```
-
-The first line below says `fail`, because `East` never looks for its waypoint. The demo in the second one does:
-
-```powershell
-python east.py
 python examples/go_to_waypoint.py
 ```
 
-[Getting started](docs/start.md) goes on from here: a first swarm, your own controller, an experiment and
-reading a crash.
+The second line flies one drone and prints a folder inside `runs/`. To watch the flight, open
+`viewer/index.html` in Chrome or Edge, press **Open folder** and pick that folder.
 
-## More
+Then try twenty drones that cross paths, first without and then with collision avoidance:
 
-- [User guide](docs/guide.md): controllers, scenarios, models, faults, experiments, failure search, viewer
-- [Design notes](docs/design.md) and [speed notes](docs/scale.md)
-- [How it was checked](docs/how-it-was-checked.md), with what failed
-- [The shield](docs/shield.md) and [the rulebook](docs/rulebook.md)
-- [Counter-drone defense lab](docs/guide.md#15-defense-lab): protect a zone against simulated intruders
-- [Assurance layer](docs/guide.md#13-assurance-layer): requirements, fault schedules and evidence you can fly again
-- [Release notes](docs/release-notes.md)
+```powershell
+python examples/compare_crossing.py
+```
+
+[Getting started](docs/start.md) goes on from here, step by step.
+
+## Your first controller
+
+A controller is a class with `reset()` and `step()`. `step()` gets what the drone senses and returns a command.
+This one flies straight at each waypoint. Save it in the repository root:
+
+```python
+import math
+import sys
+
+sys.path.insert(0, "python")
+from aeroweave import Command, DroneController, OBS_POSITION, run
+
+
+class GoToWaypoint(DroneController):
+    def reset(self, drone_id, info):
+        self.waypoints = list(info["waypoints"])
+        self.max_speed = info["drone_type"].get("max_speed", 10.0)
+
+    def step(self, obs):
+        if not obs.flags & OBS_POSITION:      # no GPS this step
+            return Command.hold()
+        while self.waypoints:
+            x, y, radius = self.waypoints[0]
+            distance = math.hypot(x - obs.x, y - obs.y)
+            if distance > radius:
+                speed = min(self.max_speed, distance)
+                return Command.velocity((x - obs.x) / distance * speed, (y - obs.y) / distance * speed)
+            self.waypoints.pop(0)             # reached, take the next one
+        return Command.hold()
+
+
+result = run("scenarios/one-drone-waypoint.json", GoToWaypoint, seed=0)
+print(result.verdict, result.path)
+```
+
+## What you can do with it
+
+| Goal | Start here |
+|---|---|
+| Fly a swarm | `python examples/flocking.py`, `python examples/formation.py` |
+| Fly in 3D | `python examples/crossing_3d.py` |
+| Test a controller under every fault | `python examples/stress_test.py` |
+| Compare two controllers over many seeds | `python run_experiment.py experiments/crossing-naive-vs-orca.json` |
+| Search for situations that break one | `python run_search.py searches/orca-crossing.json` |
+| Build a world, or import a 3D model | `editor/index.html`, `python examples/import_proof.py` |
+| Train your own AI pilot | `python examples/train_pilot.py --out runs/pilot.json`, then `python examples/fly_pilot.py runs/pilot.json` |
+| Defend a zone | `python examples/defend.py` |
+| Find the gap in a defense and close it | `python examples/defense_blindspot.py` |
+| Send your own intruder | `python examples/byo_attacker.py` |
+| Collect evidence and check it again | `python examples/assurance_proof.py` |
+
+The failure search, the defense gap and the evidence demo can take 10 minutes or more. The sample comparison
+has strict rules, so expect most of them to say FAIL: it shows how the report works.
+
+The guide lists [every example and its limits](docs/guide.md#9-example-controllers).
+
+## Project layout
+
+| Folder | What is in it |
+|---|---|
+| `core/` | C++ engine, its C interface and its tests |
+| `python/aeroweave/` | Python package: runs, metrics, experiments, explanations, search, defense, assurance |
+| `lab/` | The browser lab |
+| `examples/`, `scenarios/` | Ready controllers and worlds to fly them in |
+| `experiments/`, `searches/` | Ready experiments and failure searches |
+| `specs/`, `profiles/`, `assurance/` | Requirements and the cases they are tested on |
+| `editor/`, `worlds/`, `tools/` | World builder, sample worlds and import tools |
+| `viewer/` | Replay viewer in one HTML file |
+| `v3/` | The work behind the rulebook, the shield and the newest drone model |
+
+## Run the checks
+
+```powershell
+pwsh -NoProfile -File build.ps1 -Test
+python -m unittest discover -s tests
+```
+
+The second command takes long. Setting `AW_FAST=1` leaves out the slowest tests.
+
+## Documentation
+
+- [Getting started](docs/start.md) and the [user guide](docs/guide.md)
+- [Defense lab](docs/guide.md#15-defense-lab) and [assurance layer](docs/guide.md#13-assurance-layer)
+- [The rulebook](docs/rulebook.md) and [the shield](docs/shield.md)
+- [How it was checked](docs/how-it-was-checked.md), [design notes](docs/design.md) and [speed notes](docs/scale.md)
+- [The newest drone model](docs/model4.md) and the [release notes](docs/release-notes.md)
 
 ## License
 
